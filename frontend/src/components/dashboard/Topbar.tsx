@@ -70,7 +70,7 @@ function Navigation() {
 
   return (
     <>
-      <header className="h-16 sticky top-0 z-30 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 backdrop-blur-xl bg-[#06070A]/80 border-b border-white/[0.08]">
+      <header className="h-16 sticky top-0 z-30 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 backdrop-blur-xl bg-[#111118]/95 border-b border-white/[0.08]">
         {/* Left: Mobile Menu Button + Search Trigger */}
         <div className="flex items-center gap-3 flex-1 max-w-md">
           <button
@@ -213,7 +213,7 @@ function Navigation() {
             >
               <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
                 <span className="font-semibold text-base text-white">
-                  Twin<span className="text-indigo-400">Labs</span>
+                  TwinLabs
                 </span>
                 <button
                   type="button"

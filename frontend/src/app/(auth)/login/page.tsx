@@ -1,19 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FadeUp } from "@/components/animation/MotionWrappers";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { login, loginDemo, requestLoginOtp, verifyLoginOtp } from "@/lib/api";
 import { saveToken } from "@/lib/auth";
 import { KeyRound, MailCheck, Sparkles } from "lucide-react";
-
-const AuthVaultBackdrop3D = dynamic(
-  () => import("@/components/three/AuthVaultBackdrop3D"),
-  { ssr: false }
-);
 
 export default function LoginPage() {
   const router = useRouter();
@@ -84,18 +76,18 @@ export default function LoginPage() {
     "w-full bg-[#06070A] border border-white/10 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-400/60 transition-colors text-white placeholder-slate-500 text-sm font-medium";
 
   return (
-    <div className="relative min-h-screen aurora-bg text-white flex items-center justify-center p-6 overflow-hidden">
-      <AuthVaultBackdrop3D />
+    <div className="relative min-h-screen bg-[#111118] text-white flex items-center justify-center p-6 overflow-hidden">
 
-      <FadeUp>
-        <div className="relative z-10 w-full max-w-md overflow-hidden aurora-panel rounded-2xl p-8 sm:p-10 shadow-2xl">
+
+
+        <div className="relative z-10 w-full max-w-md overflow-hidden bg-[#1b1a25] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
 
           {/* Header */}
           <div className="text-center mb-6 space-y-2">
             <Link
               href="/"
-              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 hover:opacity-80 transition-opacity"
+              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-[#c8bfff] hover:opacity-80 transition-opacity"
             >
               TwinLabs
             </Link>
@@ -104,8 +96,8 @@ export default function LoginPage() {
             </h1>
             <p className="text-sm text-slate-400">
               {step === 1
-                ? "Sign in to your local-first AI Twin."
-                : "Enter your 6-digit verification code (printed in terminal during local dev)."}
+                ? "Pick up where you left off."
+                : "Enter your 6-digit verification code."}
             </p>
           </div>
 
@@ -124,7 +116,7 @@ export default function LoginPage() {
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                <MailCheck size={13} /> 2-Step OTP
+                <MailCheck size={13} /> Email code
               </button>
               <button
                 type="button"
@@ -138,7 +130,7 @@ export default function LoginPage() {
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                <KeyRound size={13} /> Instant Login
+                <KeyRound size={13} /> Password only
               </button>
             </div>
           )}
@@ -191,20 +183,19 @@ export default function LoginPage() {
                 </p>
               )}
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={loading}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
+                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
               >
                 {loading
                   ? mode === "direct"
                     ? "Signing in..."
                     : "Sending code..."
                   : mode === "direct"
-                  ? "Sign In Instantly"
-                  : "Continue with OTP"}
-              </motion.button>
+                  ? "Sign in"
+                  : "Send email code"}
+              </button>
             </form>
           )}
 
@@ -232,14 +223,13 @@ export default function LoginPage() {
                 </p>
               )}
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Verifying..." : "Verify & Sign In"}
-              </motion.button>
+              </button>
 
               <button
                 type="button"
@@ -256,18 +246,17 @@ export default function LoginPage() {
           )}
 
           <div className="mt-5 pt-5 border-t border-white/[0.08]">
-            <motion.button
+            <button
               type="button"
               onClick={() => void handleDemoLogin()}
               disabled={demoLoading}
-              whileTap={{ scale: 0.98 }}
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm font-semibold py-3 transition-colors disabled:opacity-50"
             >
               <Sparkles size={15} />
-              {demoLoading ? "Launching demo workspace..." : "Try 1-Click Live Demo"}
-            </motion.button>
+              {demoLoading ? "Launching demo workspace..." : "Try a demo account"}
+            </button>
             <p className="text-center text-[11px] font-mono text-slate-500 mt-2">
-              No signup or OTP required · pre-seeded workspace
+              Explore with sample chats and tasks
             </p>
           </div>
 
@@ -281,7 +270,7 @@ export default function LoginPage() {
             </Link>
           </p>
         </div>
-      </FadeUp>
+
     </div>
   );
 }

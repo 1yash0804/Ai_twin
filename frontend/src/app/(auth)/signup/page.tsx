@@ -1,9 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FadeUp } from "@/components/animation/MotionWrappers";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -14,11 +11,6 @@ import {
 } from "@/lib/api";
 import { saveToken } from "@/lib/auth";
 import { MailCheck, Zap } from "lucide-react";
-
-const AuthVaultBackdrop3D = dynamic(
-  () => import("@/components/three/AuthVaultBackdrop3D"),
-  { ssr: false }
-);
 
 export default function SignupPage() {
   const router = useRouter();
@@ -83,18 +75,18 @@ export default function SignupPage() {
     "w-full bg-[#06070A] border border-white/10 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-400/60 transition-colors text-white placeholder-slate-500 text-sm font-medium";
 
   return (
-    <div className="relative min-h-screen aurora-bg text-white flex items-center justify-center p-6 overflow-hidden">
-      <AuthVaultBackdrop3D />
+    <div className="relative min-h-screen bg-[#111118] text-white flex items-center justify-center p-6 overflow-hidden">
 
-      <FadeUp>
-        <div className="relative z-10 w-full max-w-md overflow-hidden aurora-panel rounded-2xl p-8 sm:p-10 shadow-2xl">
+
+
+        <div className="relative z-10 w-full max-w-md overflow-hidden bg-[#1b1a25] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
 
           {/* Header */}
           <div className="text-center mb-6 space-y-2">
             <Link
               href="/"
-              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 hover:opacity-80 transition-opacity"
+              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-[#c8bfff] hover:opacity-80 transition-opacity"
             >
               TwinLabs
             </Link>
@@ -103,7 +95,7 @@ export default function SignupPage() {
             </h1>
             <p className="text-sm text-slate-400">
               {step === 1
-                ? "Connect Telegram & WhatsApp to your encrypted AI Twin."
+                ? "Choose which chats to connect after signing up."
                 : `Enter the 6-digit code sent to ${email}.`}
             </p>
           </div>
@@ -122,7 +114,7 @@ export default function SignupPage() {
                     : "text-slate-400 hover:text-white"
                 }`}
               >
-                <MailCheck size={13} /> Email OTP
+                <MailCheck size={13} /> Email code
               </button>
               <button
                 type="button"
@@ -202,11 +194,10 @@ export default function SignupPage() {
                 </p>
               )}
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={loading}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
+                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
               >
                 {loading
                   ? mode === "instant"
@@ -214,8 +205,8 @@ export default function SignupPage() {
                     : "Sending code..."
                   : mode === "instant"
                   ? "Create Account Instantly"
-                  : "Continue with OTP"}
-              </motion.button>
+                  : "Send email code"}
+              </button>
             </form>
           )}
 
@@ -243,14 +234,13 @@ export default function SignupPage() {
                 </p>
               )}
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Verifying..." : "Create Account"}
-              </motion.button>
+              </button>
 
               <button
                 type="button"
@@ -276,7 +266,7 @@ export default function SignupPage() {
             </Link>
           </p>
         </div>
-      </FadeUp>
+
     </div>
   );
 }

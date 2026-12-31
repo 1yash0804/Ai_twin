@@ -1,12 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeUp } from "@/components/animation/MotionWrappers";
 import {
-  fetchMeStats,
   fetchMeMemories,
   fetchMeTasks,
   streamChatWithTwin,
@@ -36,16 +34,6 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-
-const NeuralTwinOrb3D = dynamic(
-  () => import("@/components/three/NeuralTwinOrb3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-20 h-20 rounded-2xl bg-white/[0.04] animate-pulse" />
-    ),
-  }
-);
 
 type Message = {
   id: string;
@@ -86,14 +74,7 @@ export default function TwinPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [memories, setMemories] = useState<Memory[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [stats, setStats] = useState({
-    messages_responded: 0,
-    tasks_extracted: 0,
-    memories_created: 0,
-  });
   const [loading, setLoading] = useState(true);
-  const [username, setUsername] = useState("you");
-
   // Document ingestion state
   const [uploadingDoc, setUploadingDoc] = useState(false);
   const [docStatus, setDocStatus] = useState<{
@@ -113,30 +94,21 @@ export default function TwinPage() {
       return;
     }
 
-    const stored = localStorage.getItem("username");
-    if (stored) setUsername(stored);
-
     syncVaultFromServer(token)
       .catch(() => null)
       .then(() =>
         Promise.all([
-          fetchMeStats(token),
           fetchMeMemories(token),
           fetchMeTasks(token),
           getLocalMemories(),
           getLocalTasks(),
         ])
       )
-      .then(([s, m, t, localM, localT]) => {
+      .then(([m, t, localM, localT]) => {
         const allM = [...localM, ...m];
         const allT = [...localT, ...t];
         allMemoriesRef.current = allM;
         allTasksRef.current = allT;
-        setStats({
-          messages_responded: s.messages_responded,
-          tasks_extracted: Math.max(s.tasks_extracted, allT.length),
-          memories_created: Math.max(s.memories_created, allM.length),
-        });
         setMemories(allM.slice(0, 8));
         setTasks(
           allT
@@ -262,7 +234,6 @@ export default function TwinPage() {
   };
 
   const pendingCount = tasks.length;
-  const matchScore = Math.min(62 + Math.floor(memories.length * 2.5), 97);
 
   return (
     <div className="min-h-full p-6 lg:p-8">
@@ -279,75 +250,29 @@ export default function TwinPage() {
               </span>
             </div>
             <h1 className="text-3xl font-semibold tracking-tight text-white mb-1">
-              Your Digital Twin
+              Ask Twin
             </h1>
             <p className="text-sm text-slate-400 max-w-xl">
-              Context-aware over your local vault tasks, long-term memories, style
-              samples, and uploaded PDF/TXT documents.
+              Ask about your tasks, find a saved detail or draft a reply.
             </p>
           </div>
         </FadeUp>
 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-6">
-          {/* Left: 3D Reactive Identity + Chat */}
+          {/* Conversation */}
           <div className="flex flex-col gap-4">
-            {/* Twin Identity Banner with Live Reactive 3D Neural Orb */}
-            <FadeUp delay={0.04}>
-              <div className="rounded-2xl aurora-panel p-4 sm:p-5 flex items-center gap-4 sm:gap-5 relative overflow-hidden">
-                <div className="h-[1px] absolute top-0 inset-x-0 bg-gradient-to-r from-transparent via-indigo-400/45 to-transparent" />
-
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#06070A]/90 border border-white/10 shrink-0 overflow-hidden">
-                  <NeuralTwinOrb3D
-                    active={sending}
-                    nodeCount={memories.length + tasks.length}
-                    className="w-full h-full"
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <p className="text-base font-semibold text-white">
-                      {username}&apos;s AI Twin
-                    </p>
-                    <span
-                      className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-                        sending
-                          ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/35"
-                          : "bg-indigo-500/15 text-indigo-300 border-indigo-400/30"
-                      }`}
-                    >
-                      {sending ? "synthesizing..." : "online"}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Synced with {stats.memories_created} memories &amp;{" "}
-                    {stats.tasks_extracted} extracted commitments.
-                  </p>
-                </div>
-
-                <div className="text-right shrink-0 hidden sm:block">
-                  <p className="text-2xl font-mono font-bold text-white">
-                    {loading ? "—" : `${matchScore}%`}
-                  </p>
-                  <p className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
-                    style fidelity
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
-
             {/* Chat Window */}
             <FadeUp delay={0.08}>
               <div
                 className="rounded-2xl aurora-panel flex flex-col overflow-hidden"
-                style={{ height: "510px" }}
+                style={{ height: "clamp(420px, 65dvh, 750px)" }}
               >
                 {/* Chat Header */}
                 <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#06070A]/40">
                   <div className="flex items-center gap-2">
                     <Sparkles size={13} className="text-indigo-400" />
                     <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
-                      Encrypted Neural Session
+                      Conversation
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
