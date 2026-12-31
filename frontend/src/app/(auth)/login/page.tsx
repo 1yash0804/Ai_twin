@@ -1,35 +1,62 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FadeUp } from "@/components/animation/MotionWrappers";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { requestLoginOtp, verifyLoginOtp } from "@/lib/api";
+import { login, loginDemo, requestLoginOtp, verifyLoginOtp } from "@/lib/api";
 import { saveToken } from "@/lib/auth";
+import { KeyRound, MailCheck, Sparkles } from "lucide-react";
+
+const AuthVaultBackdrop3D = dynamic(
+  () => import("@/components/three/AuthVaultBackdrop3D"),
+  { ssr: false }
+);
 
 export default function LoginPage() {
   const router = useRouter();
 
-  // Step 1 fields
+  const [mode, setMode] = useState<"otp" | "direct">("otp");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
-  // Step 2 field
   const [otp, setOtp] = useState("");
 
   const [step, setStep] = useState<1 | 2>(1);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
-  // Step 1 — validate credentials, send OTP
-  const handleRequestOtp = async (e: FormEvent<HTMLFormElement>) => {
+  const handleDemoLogin = async () => {
+    setError(null);
+    setDemoLoading(true);
+    try {
+      const session = await loginDemo();
+      saveToken(session.access_token);
+      localStorage.setItem("username", session.username);
+      router.push("/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start demo session");
+    } finally {
+      setDemoLoading(false);
+    }
+  };
+
+  const handlePrimarySubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
     try {
-      await requestLoginOtp(username, password);
-      setStep(2);
+      if (mode === "direct") {
+        const session = await login(username, password);
+        saveToken(session.access_token);
+        localStorage.setItem("username", username);
+        router.push("/dashboard");
+      } else {
+        await requestLoginOtp(username, password);
+        setStep(2);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in");
     } finally {
@@ -37,7 +64,6 @@ export default function LoginPage() {
     }
   };
 
-  // Step 2 — verify OTP, get token, redirect
   const handleVerifyOtp = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
@@ -45,6 +71,7 @@ export default function LoginPage() {
     try {
       const session = await verifyLoginOtp(username, otp);
       saveToken(session.access_token);
+      localStorage.setItem("username", username);
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Verification failed");
@@ -53,39 +80,86 @@ export default function LoginPage() {
     }
   };
 
+  const inputCls =
+    "w-full bg-[#06070A] border border-white/10 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-400/60 transition-colors text-white placeholder-slate-500 text-sm font-medium";
+
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+    <div className="relative min-h-screen aurora-bg text-white flex items-center justify-center p-6 overflow-hidden">
+      <AuthVaultBackdrop3D />
+
       <FadeUp>
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-[2.5rem] p-12 shadow-2xl shadow-slate-200/50">
+        <div className="relative z-10 w-full max-w-md overflow-hidden aurora-panel rounded-2xl p-8 sm:p-10 shadow-2xl">
+          <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
 
           {/* Header */}
-          <div className="text-center mb-10 space-y-4">
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+          <div className="text-center mb-6 space-y-2">
+            <Link
+              href="/"
+              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-emerald-400 hover:opacity-80 transition-opacity"
+            >
+              TwinLabs
+            </Link>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
               {step === 1 ? "Welcome back" : "Check your email"}
             </h1>
-            <p className="text-slate-500 font-medium">
+            <p className="text-sm text-slate-400">
               {step === 1
-                ? "Sign in to your AI Twin account."
-                : `We sent a 6-digit code to your registered email. Enter it below.`}
+                ? "Sign in to your local-first AI Twin."
+                : "Enter your 6-digit verification code (printed in terminal during local dev)."}
             </p>
           </div>
 
-          {/* Step indicator */}
-          <div className="flex items-center gap-3 mb-10">
-            {[1, 2].map((s) => (
-              <div
-                key={s}
-                className={`flex-1 h-1.5 rounded-full transition-all duration-500 ${s <= step ? "bg-indigo-600" : "bg-slate-100"
-                  }`}
-              />
-            ))}
-          </div>
-
-          {/* Step 1 — Credentials */}
+          {/* Auth Mode Switcher (Step 1) */}
           {step === 1 && (
-            <form className="space-y-6" onSubmit={handleRequestOtp}>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">
+            <div className="grid grid-cols-2 p-1 mb-6 rounded-xl bg-[#06070A] border border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("otp");
+                  setError(null);
+                }}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                  mode === "otp"
+                    ? "bg-white text-[#06070A]"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <MailCheck size={13} /> 2-Step OTP
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("direct");
+                  setError(null);
+                }}
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                  mode === "direct"
+                    ? "bg-white text-[#06070A]"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                <KeyRound size={13} /> Instant Login
+              </button>
+            </div>
+          )}
+
+          {mode === "otp" && (
+            <div className="flex items-center gap-2.5 mb-6">
+              {[1, 2].map((s) => (
+                <div
+                  key={s}
+                  className={`flex-1 h-1 rounded-full transition-all duration-300 ${
+                    s <= step ? "bg-emerald-400" : "bg-white/10"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+
+          {step === 1 && (
+            <form className="space-y-4" onSubmit={handlePrimarySubmit}>
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
                   Username
                 </label>
                 <input
@@ -94,11 +168,11 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 outline-none focus:border-indigo-600 transition-colors text-slate-900 font-medium"
+                  className={inputCls}
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
                   Password
                 </label>
                 <input
@@ -107,29 +181,37 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 outline-none focus:border-indigo-600 transition-colors text-slate-900 font-medium"
+                  className={inputCls}
                 />
               </div>
 
-              {error && <p className="text-sm font-semibold text-rose-600">{error}</p>}
+              {error && (
+                <p className="text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
+                  {error}
+                </p>
+              )}
 
               <motion.button
                 type="submit"
                 disabled={loading}
-                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-indigo-600 text-white font-bold py-5 rounded-2xl shadow-xl shadow-indigo-600/20 hover:bg-indigo-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
               >
-                {loading ? "Sending code..." : "Continue"}
+                {loading
+                  ? mode === "direct"
+                    ? "Signing in..."
+                    : "Sending code..."
+                  : mode === "direct"
+                  ? "Sign In Instantly"
+                  : "Continue with OTP"}
               </motion.button>
             </form>
           )}
 
-          {/* Step 2 — OTP entry */}
           {step === 2 && (
-            <form className="space-y-6" onSubmit={handleVerifyOtp}>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">
+            <form className="space-y-5" onSubmit={handleVerifyOtp}>
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
                   Verification Code
                 </label>
                 <input
@@ -140,35 +222,61 @@ export default function LoginPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 outline-none focus:border-indigo-600 transition-colors text-slate-900 font-bold text-2xl tracking-[0.5em] text-center"
+                  className="w-full bg-[#06070A] border border-white/10 rounded-xl px-5 py-4 outline-none focus:border-emerald-400/60 transition-colors text-white font-mono font-bold text-2xl tracking-[0.5em] text-center"
                 />
               </div>
 
-              {error && <p className="text-sm font-semibold text-rose-600">{error}</p>}
+              {error && (
+                <p className="text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
+                  {error}
+                </p>
+              )}
 
               <motion.button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-indigo-600 text-white font-bold py-5 rounded-2xl shadow-xl shadow-indigo-600/20 hover:bg-indigo-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-white text-[#06070A] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Verifying..." : "Sign In"}
+                {loading ? "Verifying..." : "Verify & Sign In"}
               </motion.button>
 
               <button
                 type="button"
-                onClick={() => { setStep(1); setError(null); setOtp(""); }}
-                className="w-full text-sm font-semibold text-slate-400 hover:text-slate-700 transition-colors"
+                onClick={() => {
+                  setStep(1);
+                  setError(null);
+                  setOtp("");
+                }}
+                className="w-full text-xs font-mono text-slate-400 hover:text-white transition-colors"
               >
                 ← Back and resend
               </button>
             </form>
           )}
 
-          <p className="text-center mt-10 text-sm font-medium text-slate-500">
+          <div className="mt-5 pt-5 border-t border-white/[0.08]">
+            <motion.button
+              type="button"
+              onClick={() => void handleDemoLogin()}
+              disabled={demoLoading}
+              whileTap={{ scale: 0.98 }}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm font-semibold py-3 transition-colors disabled:opacity-50"
+            >
+              <Sparkles size={15} />
+              {demoLoading ? "Launching demo workspace..." : "Try 1-Click Live Demo"}
+            </motion.button>
+            <p className="text-center text-[11px] font-mono text-slate-500 mt-2">
+              No signup or OTP required · pre-seeded workspace
+            </p>
+          </div>
+
+          <p className="text-center mt-5 text-xs text-slate-400">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-indigo-600 font-bold hover:text-indigo-700">
+            <Link
+              href="/signup"
+              className="text-white font-semibold hover:underline"
+            >
               Sign up
             </Link>
           </p>

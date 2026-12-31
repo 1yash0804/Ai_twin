@@ -2,17 +2,15 @@ import Navbar from "@/components/marketing/Navbar";
 import Footer from "@/components/marketing/Footer";
 
 export default function MarketingLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <div className="flex flex-col min-h-screen bg-white">
-            <Navbar />
-            <main className="flex-1 pt-16">
-                {children}
-            </main>
-            <Footer />
-        </div>
-    );
+  return (
+    <div className="flex flex-col min-h-screen bg-[#070708] text-white selection:bg-white/20 selection:text-white">
+      <Navbar />
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </div>
+  );
 }

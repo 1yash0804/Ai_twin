@@ -10,3 +10,16 @@ build/
 database.db
 # Misc
 Pictures/
+
+# Local secrets & sessions
+.env.local
+whatsapp_bridge/auth_sessions/
+*.session
+*.session-journal
+
+# Video render caches & duplicate exports (keep frontend/public/videos/*.mp4)
+**/.hyperframes/
+TwinLabs_Intro_30s.mp4
+connect_guide_video/*.mp4
+intro_video/*.mp4
+

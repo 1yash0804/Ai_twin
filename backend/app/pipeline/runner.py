@@ -64,15 +64,24 @@ def process_pipeline_message(message: NormalizedMessage, session: Session) -> Pi
         score_priority=max(commitment_confidence, task_confidence),
     )
 
+    from datetime import datetime
+    from sqlmodel import select
+    from app.models import User
+
+    user = session.exec(select(User).where(User.username == message.user_id)).first()
+    vault_mode = bool(user and user.vault_enabled)
+
     raw_payload = message.metadata.get("raw_payload", message.metadata)
     inbound = InboundMessage(
         organization_id=message.organization_id,
         user_id=message.user_id,
         source=message.source,
         external_message_id=message.external_message_id,
-        raw_payload=json.dumps(raw_payload),
-        normalized_payload=message.model_dump_json(),
+        raw_payload="[vault_mode_redacted]" if vault_mode else json.dumps(raw_payload),
+        normalized_payload="[vault_mode_redacted]" if vault_mode else message.model_dump_json(),
         status="processed",
+        raw_payload_purged=vault_mode,
+        purged_at=datetime.utcnow() if vault_mode else None,
     )
     session.add(inbound)
 
@@ -83,7 +92,7 @@ def process_pipeline_message(message: NormalizedMessage, session: Session) -> Pi
             message_id=result.message_id,
             commitment_detected=result.commitment_detected,
             confidence_score=result.commitment_confidence_score,
-            subject=message.text[:200],
+            subject="[vault_mode_redacted]" if vault_mode else message.text[:200],
         )
     )
 

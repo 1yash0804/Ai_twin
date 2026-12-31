@@ -1,19 +1,15 @@
-import Hero from "@/components/marketing/Hero";
-import Problem from "@/components/marketing/Problem";
-import Solution from "@/components/marketing/Solution";
-import Capabilities from "@/components/marketing/Capabilities";
-import WhoFor from "@/components/marketing/WhoFor";
+import ScrollStage3D from "@/components/marketing/ScrollStage3D";
+import PostScrollSandbox from "@/components/marketing/PostScrollSandbox";
+import HowItWorksFlow from "@/components/marketing/HowItWorksFlow";
 import FinalCTA from "@/components/marketing/FinalCTA";
 
 export default function MarketingPage() {
-    return (
-        <div className="relative">
-            <Hero />
-            <Problem />
-            <Solution />
-            <Capabilities />
-            <WhoFor />
-            <FinalCTA />
-        </div>
-    );
+  return (
+    <div className="bg-[#070708] text-white">
+      <ScrollStage3D />
+      <PostScrollSandbox />
+      <HowItWorksFlow />
+      <FinalCTA />
+    </div>
+  );
 }

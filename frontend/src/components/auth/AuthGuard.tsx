@@ -6,16 +6,23 @@ import { ReactNode, useEffect, useState } from "react";
 
 export default function AuthGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [token] = useState<string | null>(() => getToken());
+  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
+    const token = getToken();
     if (!token) {
       router.replace("/login");
+    } else {
+      setAuthorized(true);
     }
-  }, [token, router]);
+  }, [router]);
 
-  if (!token) {
-    return <div className="p-8 text-sm font-semibold text-slate-500">Loading workspace...</div>;
+  if (!authorized) {
+    return (
+      <div className="min-h-screen bg-[#06070A] flex items-center justify-center p-8 text-sm font-semibold text-slate-400">
+        Loading workspace...
+      </div>
+    );
   }
 
   return <>{children}</>;

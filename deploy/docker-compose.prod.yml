@@ -1,0 +1,72 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
+    restart: unless-stopped
+
+  api-1: &api-common
+    build: ../backend
+    environment:
+      ENVIRONMENT: production
+      RUN_BACKGROUND_WORKERS: "false"
+      ENABLE_TELEGRAM_POLLING: "false"
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+      DATABASE_URL: postgresql+psycopg://twinlabs:${POSTGRES_PASSWORD:-change_me}@postgres:5432/twinlabs
+      REDIS_URL: redis://redis:6379/0
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost:3000}
+      LANGCHAIN_TRACING_V2: "false"
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  api-2:
+    <<: *api-common
+
+  # Dedicated singleton worker for APScheduler purge/digest + Telegram polling
+  worker:
+    <<: *api-common
+    environment:
+      ENVIRONMENT: production
+      RUN_BACKGROUND_WORKERS: "true"
+      ENABLE_TELEGRAM_POLLING: ${ENABLE_TELEGRAM_POLLING:-false}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+      DATABASE_URL: postgresql+psycopg://twinlabs:${POSTGRES_PASSWORD:-change_me}@postgres:5432/twinlabs
+      REDIS_URL: redis://redis:6379/0
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
+      LANGCHAIN_TRACING_V2: "false"
+
+  # Async document ingestion queue worker
+  celery-worker:
+    <<: *api-common
+    command: ["celery", "-A", "app.core.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: twinlabs
+      POSTGRES_USER: twinlabs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

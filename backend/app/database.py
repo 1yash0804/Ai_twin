@@ -1,7 +1,10 @@
 import os
+import re
 
 from sqlalchemy import inspect, text
 from sqlmodel import SQLModel, Session, create_engine
+
+_IDENT_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
 # Prefer externally-provided database URLs (Railway/Postgres in production).
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./database.db")
@@ -13,7 +16,9 @@ engine = create_engine(DATABASE_URL, connect_args=connect_args)
 
 
 def _add_column_if_missing(table_name: str, column_name: str, ddl: str):
-    """Best-effort SQLite schema patch for existing local databases."""
+    """Best-effort SQLite/Postgres schema patch with strict identifier validation."""
+    if not _IDENT_RE.match(table_name) or not _IDENT_RE.match(column_name):
+        raise ValueError(f"Unsafe SQL identifier: {table_name}.{column_name}")
     inspector = inspect(engine)
     if not inspector.has_table(table_name):
         return
@@ -31,11 +36,55 @@ def _add_column_if_missing(table_name: str, column_name: str, ddl: str):
 def create_db_and_tables():
     SQLModel.metadata.create_all(engine)
 
-    # Backward-compatible schema updates for existing SQLite files.
+    # Backward-compatible schema updates for existing databases.
+    bool_false = "FALSE" if not is_sqlite else "0"
+    bool_true = "TRUE" if not is_sqlite else "1"
     _add_column_if_missing("memory", "source", "source VARCHAR DEFAULT 'chat'")
     _add_column_if_missing("tasks", "title", "title VARCHAR")
     _add_column_if_missing("tasks", "priority", "priority VARCHAR DEFAULT 'medium'")
     _add_column_if_missing("tasks", "confidence_score", "confidence_score FLOAT DEFAULT 0.0")
+
+    user_table = '"user"' if not is_sqlite else "user"
+    for col, ddl in [
+        ("display_name", "display_name VARCHAR"),
+        ("persona_bio", "persona_bio TEXT"),
+        ("bot_paused", f"bot_paused BOOLEAN DEFAULT {bool_false}"),
+        ("daily_digest_enabled", f"daily_digest_enabled BOOLEAN DEFAULT {bool_true}"),
+        ("privacy_consent_at", "privacy_consent_at TIMESTAMP"),
+        ("telegram_chat_id", "telegram_chat_id VARCHAR"),
+        ("telegram_connect_token", "telegram_connect_token VARCHAR"),
+        ("telegram_connect_token_at", "telegram_connect_token_at TIMESTAMP"),
+        ("whatsapp_phone", "whatsapp_phone VARCHAR"),
+        ("vault_public_key_pem", "vault_public_key_pem TEXT"),
+        ("vault_enabled", f"vault_enabled BOOLEAN DEFAULT {bool_false}"),
+        ("role", "role VARCHAR DEFAULT 'user'"),
+    ]:
+        try:
+            inspector = inspect(engine)
+            if inspector.has_table("user"):
+                existing = {c["name"] for c in inspector.get_columns("user")}
+                if col not in existing:
+                    with engine.begin() as conn:
+                        conn.execute(text(f"ALTER TABLE {user_table} ADD COLUMN {ddl}"))
+        except Exception:
+            pass
+
+    _add_column_if_missing("userchannelconfig", "draft_mode_enabled", f"draft_mode_enabled BOOLEAN DEFAULT {bool_true}")
+    _add_column_if_missing("inboundmessage", "purged_at", "purged_at TIMESTAMP")
+    _add_column_if_missing("inboundmessage", "raw_payload_purged", f"raw_payload_purged BOOLEAN DEFAULT {bool_false}")
+
+    # Idempotent performance indexes for common tenant + recency queries
+    for index_ddl in [
+        "CREATE INDEX IF NOT EXISTS ix_memory_user_id ON memory (user_id)",
+        "CREATE INDEX IF NOT EXISTS ix_memory_created_at ON memory (created_at)",
+        "CREATE INDEX IF NOT EXISTS ix_tasks_created_at ON tasks (created_at)",
+        "CREATE INDEX IF NOT EXISTS ix_inboundmessage_created_at ON inboundmessage (created_at)",
+    ]:
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(index_ddl))
+        except Exception:
+            pass
 
 
 # 4. The Session Generator

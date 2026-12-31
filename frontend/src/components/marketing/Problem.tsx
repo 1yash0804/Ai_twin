@@ -1,5 +1,5 @@
 "use client";
-import { FadeUp } from "@/components/animation/MotionWrappers";
+import { FadeUp, SlideIn } from "@/components/animation/MotionWrappers";
 
 const problems = [
     {
@@ -62,11 +62,30 @@ export default function Problem() {
                             </div>
                         </FadeUp>
                         <FadeUp delay={0.1}>
-                            <p className="text-base text-stone-500 font-medium leading-relaxed lg:pb-2">
-                                Telegram and WhatsApp are where real work happens — but they were
-                                never built for it. Every commitment, deadline, and approval gets
-                                swallowed by the feed.
-                            </p>
+                            <div className="space-y-4">
+                                <p className="text-base text-stone-600 font-medium leading-relaxed">
+                                    Telegram and WhatsApp are where real work happens — but they were
+                                    never built for it. Every commitment, deadline, and approval gets
+                                    swallowed by the feed.
+                                </p>
+                                {/* Compact unread chaos visual */}
+                                <div className="rounded-2xl bg-white border border-stone-200 p-4 shadow-sm flex items-center justify-between gap-4">
+                                    <div className="space-y-1">
+                                        <p className="text-xs font-bold text-stone-900">
+                                            CS-401 · Founders · Wholesale Clients
+                                        </p>
+                                        <p className="text-[11px] text-stone-400 font-medium">
+                                            14 voice notes · 9 deadlines · 3 missed follow-ups
+                                        </p>
+                                    </div>
+                                    <span
+                                        className="px-3 py-1.5 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-md shadow-rose-500/25 shrink-0"
+                                        style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                                    >
+                                        247 unread
+                                    </span>
+                                </div>
+                            </div>
                         </FadeUp>
                     </div>
                 </div>
@@ -77,15 +96,15 @@ export default function Problem() {
                 <div className="max-w-5xl mx-auto px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-stone-100 rounded-2xl overflow-hidden border border-stone-200">
                         {problems.map((p, i) => (
-                            <FadeUp key={i} delay={i * 0.07}>
+                            <SlideIn key={i} direction={i % 2 === 0 ? "left" : "right"} delay={i * 0.06}>
                                 <div className="
-                  group bg-white p-7 flex items-start gap-5
+                  group bg-white p-7 flex items-start gap-5 h-full
                   hover:bg-stone-50 transition-colors duration-200
                   cursor-default
                 ">
                                     {/* Number */}
                                     <span
-                                        className="text-[25px] font-bold text-stone-300 shrink-0 mt-1 w-6"
+                                        className="text-lg font-bold text-stone-300 group-hover:text-indigo-500 transition-colors shrink-0 mt-0.5 w-7"
                                         style={{ fontFamily: "'JetBrains Mono', monospace" }}
                                     >
                                         {p.num}
@@ -94,15 +113,12 @@ export default function Problem() {
                                         <p className="text-sm font-bold text-stone-900 mb-1.5 leading-snug">
                                             {p.title}
                                         </p>
-                                        <p className="text-sm text-stone-400 font-medium leading-relaxed">
+                                        <p className="text-sm text-stone-500 font-medium leading-relaxed">
                                             {p.detail}
                                         </p>
                                     </div>
-                                    {/* Emoji fades in on hover */}
-                                    <span className="text-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 shrink-0">
-                                    </span>
                                 </div>
-                            </FadeUp>
+                            </SlideIn>
                         ))}
                     </div>
                 </div>
@@ -115,10 +131,10 @@ export default function Problem() {
                         <div className="flex items-start gap-6">
                             <div className="w-1 self-stretch bg-stone-200 rounded-full shrink-0" />
                             <p
-                                className="text-2xl lg:text-3xl text-stone-600 leading-snug tracking-tight italic"
+                                className="text-2xl lg:text-3xl text-stone-700 leading-snug tracking-tight italic"
                                 style={{ fontFamily: "'DM Serif Display', serif" }}
                             >
-                                &ldquo;The information existed.<br />BUT The system did not.&rdquo;
+                                &ldquo;The information existed.<br />The system did not.&rdquo;
                             </p>
                         </div>
                     </FadeUp>

@@ -1,0 +1,81 @@
+name: TwinLabs CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    name: Backend (pytest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      ENVIRONMENT: test
+      SECRET_KEY: ci-test-secret-key-not-for-production-use-0123456789
+      ENABLE_TELEGRAM_POLLING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Run offline extraction evaluation
+        run: python evals/eval_extraction.py --mode offline
+
+  frontend:
+    name: Frontend (typecheck, lint, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: ESLint changed core files
+        run: >
+          npx eslint
+          src/lib/api.ts
+          src/lib/vault.ts
+          src/components/ui/VideoModal.tsx
+          "src/app/(auth)/login/page.tsx"
+          src/components/marketing/ScrollStage3D.tsx
+          src/components/marketing/FinalCTA.tsx
+          "src/app/(app)/dashboard/telegram/page.tsx"
+          "src/app/(app)/dashboard/twin/page.tsx"
+          "src/app/(app)/dashboard/page.tsx"
+          "src/app/(app)/dashboard/tasks/page.tsx"
+
+      - name: Production build
+        run: npm run build

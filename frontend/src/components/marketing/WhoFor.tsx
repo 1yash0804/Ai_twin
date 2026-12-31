@@ -1,136 +1,114 @@
 "use client";
-import { FadeUp } from "@/components/animation/MotionWrappers";
-import { Check, X } from "lucide-react";
 
-const segments = [
-    {
-        title: "Agencies &\nConsultants",
-        emoji: "🏢",
-        desc: "Running multiple client accounts through Telegram. Every thread a different project.",
-        traits: ["High message volume", "Multiple client threads", "Client accountability needed"],
-        accent: "border-indigo-200 hover:border-indigo-300",
-        tag: "bg-indigo-50 text-indigo-600 border-indigo-200",
-        tagLabel: "Perfect fit",
-    },
-    {
-        title: "Operational\nLeaders",
-        emoji: "📋",
-        desc: "Managing a team over chat. Information gets buried. Accountability slips.",
-        traits: ["Team oversight at scale", "Process bottlenecks", "Decision tracking needed"],
-        accent: "border-violet-200 hover:border-violet-300",
-        tag: "bg-violet-50 text-violet-600 border-violet-200",
-        tagLabel: "Perfect fit",
-    },
-    {
-        title: "Solopreneurs",
-        emoji: "⚡",
-        desc: "One person running everything. Chat is the whole business. Brain is the CRM.",
-        traits: ["Solo bandwidth limits", "Every message matters", "No room for error"],
-        accent: "border-emerald-200 hover:border-emerald-300",
-        tag: "bg-emerald-50 text-emerald-600 border-emerald-200",
-        tagLabel: "Perfect fit",
-    },
-];
+import { motion } from "framer-motion";
+import { Check, GraduationCap, Rocket, Store } from "lucide-react";
+import { SpotlightCard } from "./SpotlightCard";
 
-const notFor = [
-    "Casual personal messaging",
-    "Teams with dedicated project managers",
-    "Businesses not using chat for operations",
+const SEGMENTS = [
+  {
+    title: "Students & Club Leads",
+    icon: GraduationCap,
+    accent: "text-indigo-400 bg-indigo-500/15 border-indigo-400/30",
+    desc: "Never miss an assignment deadline, lab update, or club announcement buried across 20+ class groups.",
+    points: [
+      "Extracts exam & project due dates automatically",
+      "Transcribes long lecture & peer voice notes",
+      "Keeps every class commitment in one board",
+    ],
+  },
+  {
+    title: "Founders & Builders",
+    icon: Rocket,
+    accent: "text-violet-400 bg-violet-500/15 border-violet-400/30",
+    desc: "Turn fast-moving co-founder threads, investor DMs, and user feedback into crisp daily execution.",
+    points: [
+      "Captures investor & hiring follow-ups instantly",
+      "Remembers stakeholder preferences automatically",
+      "Drafts replies in your exact voice via LoRA",
+    ],
+  },
+  {
+    title: "Small Business Owners",
+    icon: Store,
+    accent: "text-emerald-400 bg-emerald-500/15 border-emerald-400/30",
+    desc: "Manage client orders, invoices, and suppliers over WhatsApp and Telegram without dropping a lead.",
+    points: [
+      "Extracts orders & invoice deadlines from voice notes",
+      "Daily digest so zero customers are forgotten",
+      "Local-First Vault keeps client data private",
+    ],
+  },
 ];
 
 export default function WhoFor() {
-    return (
-        <section className="py-28 bg-white border-b border-stone-200" id="who">
-            <div className="max-w-6xl mx-auto px-6 lg:px-8">
+  return (
+    <section id="use-cases" className="py-16 lg:py-20">
+      <div className="max-w-6xl mx-auto px-6 space-y-10">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div className="space-y-2">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-indigo-400">
+              Built For
+            </p>
+            <h2 className="text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+              Designed for people who live in chat.
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-400 max-w-sm">
+            One-click Telegram &amp; WhatsApp setup. Zero behavior change required.
+          </p>
+        </motion.div>
 
-                {/* Header */}
-                <div className="max-w-2xl mb-20">
-                    <FadeUp>
-                        <p className="text-[25px] font-bold uppercase tracking-[0.2em] text-indigo-600 mb-4"
-                            style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                            Who it's for
-                        </p>
-                    </FadeUp>
-                    <FadeUp delay={0.07}>
-                        <h2 className="text-4xl lg:text-5xl text-stone-900 leading-[1.08] tracking-tight mb-5"
-                            style={{ fontFamily: "'DM Serif Display', serif" }}>
-                            Built for people who<br />
-                            <em className="not-italic text-stone-400">run their world through chat.</em>
-                        </h2>
-                    </FadeUp>
-                    <FadeUp delay={0.12}>
-                        <p className="text-base text-stone-500 font-medium leading-relaxed">
-                            If your business happens inside Telegram threads, TwinLabs was made for you.
-                        </p>
-                    </FadeUp>
-                </div>
-
-                {/* Segment cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-                    {segments.map((s, i) => (
-                        <FadeUp key={i} delay={i * 0.09}>
-                            <div className={`
-                group bg-white border rounded-2xl p-7
-                hover:shadow-xl hover:shadow-stone-200/60 hover:-translate-y-1
-                transition-all duration-300 h-full flex flex-col gap-6
-                ${s.accent}
-              `}>
-                                {/* Top row */}
-                                <div className="flex items-start justify-between gap-3">
-                                    <span className="text-3xl">{s.emoji}</span>
-                                    <span className={`text-[9px] font-bold uppercase tracking-widest
-                    px-2 py-1 rounded-md border ${s.tag}`}>
-                                        {s.tagLabel}
-                                    </span>
-                                </div>
-
-                                {/* Title */}
-                                <div>
-                                    <h3 className="text-lg font-bold text-stone-900 leading-tight tracking-tight whitespace-pre-line mb-2">
-                                        {s.title}
-                                    </h3>
-                                    <p className="text-sm text-stone-400 font-medium leading-relaxed">
-                                        {s.desc}
-                                    </p>
-                                </div>
-
-                                {/* Traits */}
-                                <ul className="space-y-2.5 mt-auto">
-                                    {s.traits.map((t, idx) => (
-                                        <li key={idx} className="flex items-center gap-2.5 text-sm font-medium text-stone-600">
-                                            <Check size={13} className="text-emerald-500 shrink-0" strokeWidth={2.5} />
-                                            {t}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </FadeUp>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {SEGMENTS.map((seg, i) => (
+            <motion.div
+              key={seg.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.06, ease: "easeOut" }}
+            >
+              <SpotlightCard className="p-6 h-full">
+                <div className="flex flex-col h-full gap-5">
+                  <div
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center ${seg.accent}`}
+                  >
+                    <seg.icon size={18} />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-base font-semibold tracking-tight text-white">
+                      {seg.title}
+                    </h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      {seg.desc}
+                    </p>
+                  </div>
+                  <ul className="space-y-2 mt-auto pt-4 border-t border-white/10">
+                    {seg.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2 text-xs text-zinc-300"
+                      >
+                        <Check
+                          size={13}
+                          className="text-emerald-400 shrink-0 mt-0.5"
+                          strokeWidth={2.5}
+                        />
+                        <span>{pt}</span>
+                      </li>
                     ))}
+                  </ul>
                 </div>
-
-                {/* Not for section */}
-                <FadeUp delay={0.3}>
-                    <div className="flex flex-col sm:flex-row items-start gap-6
-            border border-stone-200 bg-stone-50 rounded-2xl p-6">
-                        <div className="shrink-0">
-                            <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-stone-400"
-                                style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                                Not for
-                            </span>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            {notFor.map((item, i) => (
-                                <div key={i} className="flex items-center gap-2 px-3 py-2
-                  bg-white border border-stone-200 rounded-lg">
-                                    <X size={11} className="text-stone-300 shrink-0" strokeWidth={2.5} />
-                                    <span className="text-xs font-semibold text-stone-400">{item}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </FadeUp>
-
-            </div>
-        </section>
-    );
+              </SpotlightCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

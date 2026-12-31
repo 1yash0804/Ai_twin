@@ -37,7 +37,7 @@ def extract_and_save(user_id: str, message_text: str, source: str = "chat"):
     with Session(engine) as session:
         if extraction.tasks:
             for task in extraction.tasks:
-               new_task = Task(
+                new_task = Task(
                     user_id=user_id,
                     title=task.description,
                     description=task.description,
@@ -47,7 +47,7 @@ def extract_and_save(user_id: str, message_text: str, source: str = "chat"):
                     source=source,
                     confidence_score=0.85,
                 )
-            session.add(new_task)
+                session.add(new_task)
 
         if extraction.facts:
             from app.core.vector_store import get_vector_store

@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>TwinLabs — Connect Telegram &amp; WhatsApp (36s Guide)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #070708;
+        --surface: #0b0d12;
+        --surface-card: #11131a;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --ink: #ffffff;
+        --muted: #94a3b8;
+        --subtle: #cbd5e1;
+        --emerald: #10b981;
+        --sky: #38bdf8;
+        --iris: #818cf8;
+        --amber: #f59e0b;
+        --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", "Consolas", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .bg-dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 35%, transparent 100%);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .glow {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(130px);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .glow-sky {
+        width: 720px;
+        height: 440px;
+        background: rgba(56, 189, 248, 0.13);
+      }
+
+      .glow-emerald {
+        width: 760px;
+        height: 460px;
+        background: rgba(16, 185, 129, 0.14);
+      }
+
+      /* Persistent HUD */
+      .hud-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 92px;
+        padding: 0 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(7, 7, 8, 0.65);
+        z-index: 60;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #070708;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-labs {
+        color: var(--iris);
+      }
+
+      .chapter-stack {
+        position: relative;
+        width: 400px;
+        height: 24px;
+        text-align: right;
+      }
+
+      .chapter-label {
+        position: absolute;
+        right: 0;
+        top: 0;
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+        opacity: 0;
+      }
+
+      .chapter-label.sky { color: var(--sky); }
+      .chapter-label.emerald { color: var(--emerald); }
+
+      .progress-track {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.06);
+        z-index: 65;
+      }
+
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--sky), var(--emerald), var(--iris));
+      }
+
+      /* Scenes */
+      .scene {
+        position: absolute;
+        inset: 0;
+        padding: 128px 92px 68px;
+        opacity: 0;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 9999px;
+        display: inline-block;
+      }
+
+      .headline-lg {
+        font-size: 62px;
+        font-weight: 600;
+        line-height: 1.07;
+        letter-spacing: -0.036em;
+        margin-top: 18px;
+      }
+
+      .copy-lg {
+        font-size: 24px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin-top: 18px;
+        max-width: 560px;
+      }
+
+      .split {
+        height: 100%;
+        display: grid;
+        grid-template-columns: 0.86fr 1.14fr;
+        gap: 64px;
+        align-items: center;
+      }
+
+      /* Animated cursor (pure x/y transforms) */
+      .cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        z-index: 55;
+        pointer-events: none;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+        opacity: 0;
+      }
+
+      .ripple {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 9999px;
+        border: 2.5px solid var(--sky);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 52;
+      }
+
+      /* ─── SCENE 1: INTRO ─── */
+      .s1-center {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .s1-title {
+        font-size: 92px;
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.044em;
+        opacity: 0;
+      }
+
+      .s1-title .muted {
+        color: #94a3b8;
+      }
+
+      .s1-strip {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        background: rgba(11, 13, 18, 0.72);
+        opacity: 0;
+      }
+
+      .s1-pill {
+        padding: 24px 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        text-align: left;
+      }
+
+      .s1-pill + .s1-pill {
+        border-left: 1px solid var(--line);
+      }
+
+      .s1-pill-k {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .s1-pill-v {
+        font-size: 24px;
+        font-weight: 600;
+        color: #f8fafc;
+        letter-spacing: -0.02em;
+      }
+
+      /* ─── STEP LIST (Left Column) ─── */
+      .step-list {
+        margin-top: 34px;
+        border-top: 1px solid var(--line);
+      }
+
+      .step-item {
+        position: relative;
+        padding: 24px 20px 24px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .step-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        opacity: 0.2;
+      }
+
+      .step-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .step-name {
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .step-desc {
+        margin-top: 8px;
+        padding-left: 38px;
+        font-size: 20px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      /* ─── UI MOCKUP PANEL ─── */
+      .ui-panel {
+        position: relative;
+        width: 920px;
+        border-radius: 18px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+      }
+
+      .ui-panel-bar {
+        height: 60px;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--subtle);
+      }
+
+      .ui-body {
+        position: relative;
+        padding: 36px 40px 40px;
+      }
+
+      /* Scene 2 Buttons */
+      .tg-action-row {
+        position: relative;
+        height: 64px;
+      }
+
+      .btn-connect {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 62px;
+        padding: 0 30px;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #070708;
+        font-size: 20px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.01em;
+      }
+
+      .tg-connected-group {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        opacity: 0;
+      }
+
+      .badge-connected {
+        height: 62px;
+        padding: 0 26px;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.13);
+        border: 1px solid rgba(16, 185, 129, 0.42);
+        color: #34d399;
+        font-family: var(--font-mono);
+        font-size: 17px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .btn-groups {
+        height: 62px;
+        padding: 0 26px;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #070708;
+        font-size: 20px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      /* Telegram Native Group Picker Sheet */
+      .tg-picker-sheet {
+        margin-top: 28px;
+        border-radius: 14px;
+        background: #0f1724;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        overflow: hidden;
+        opacity: 0;
+      }
+
+      .tg-picker-head {
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        color: var(--sky);
+        text-transform: uppercase;
+      }
+
+      .tg-picker-row {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .tg-picker-row:last-child {
+        border-bottom: none;
+      }
+
+      .tg-picker-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+
+      .tg-picker-sub {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .tg-check-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 9999px;
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: transparent;
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      /* ─── SCENE 3: TOGGLE PANEL ─── */
+      .chat-row {
+        padding: 26px 40px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        opacity: 0;
+      }
+
+      .chat-row:last-child {
+        border-bottom: none;
+      }
+
+      .chat-row-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 9999px;
+        background: var(--emerald);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      }
+
+      .chat-row-name {
+        font-size: 25px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      .chat-row-meta {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+
+      .toggle-track {
+        position: relative;
+        width: 72px;
+        height: 38px;
+        border-radius: 9999px;
+        background: rgba(16, 185, 129, 0.88);
+        border: 1px solid rgba(52, 211, 153, 0.6);
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .toggle-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        background: #ffffff;
+        transform: translateX(34px);
+      }
+
+      /* ─── SCENE 4: WHATSAPP ─── */
+      .wa-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        width: 920px;
+      }
+
+      .wa-input-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .wa-input-box {
+        flex: 1;
+        height: 64px;
+        padding: 0 24px;
+        border-radius: 12px;
+        background: #070708;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        color: #ffffff;
+        letter-spacing: 0.04em;
+      }
+
+      .wa-cursor-caret {
+        display: inline-block;
+        width: 2px;
+        height: 28px;
+        background: var(--emerald);
+        margin-left: 4px;
+      }
+
+      .wa-btn {
+        height: 64px;
+        padding: 0 32px;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #070708;
+        font-size: 20px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .wa-linked {
+        margin-left: 8px;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        color: #34d399;
+        opacity: 0;
+        white-space: nowrap;
+      }
+
+      .wa-flow-card {
+        padding: 32px 36px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: grid;
+        grid-template-columns: 1fr 140px 300px;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+      }
+
+      .wa-voice-bubble {
+        border-left: 3px solid var(--emerald);
+        padding: 8px 0 8px 22px;
+      }
+
+      .wa-voice-k {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        color: var(--emerald);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .wa-voice-txt {
+        font-size: 21px;
+        line-height: 1.4;
+        color: #f8fafc;
+      }
+
+      .whisper-box {
+        padding: 18px 22px;
+        border-left: 2px solid var(--amber);
+        background: rgba(245, 158, 11, 0.06);
+      }
+
+      .whisper-k {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        color: var(--amber);
+        text-transform: uppercase;
+      }
+
+      .whisper-v {
+        font-size: 20px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-top: 6px;
+      }
+
+      .whisper-meta {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: #cbd5e1;
+        margin-top: 6px;
+      }
+
+      /* ─── SCENE 5: LEDGER & OUTRO ─── */
+      .s5-ledger-wrap {
+        position: absolute;
+        inset: 128px 96px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      .s5-ledger-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 36px;
+        opacity: 0;
+      }
+
+      .ledger {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ledger-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 240px 1fr 270px;
+        align-items: center;
+        gap: 36px;
+        padding: 36px 36px 36px 44px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(11, 13, 18, 0.65);
+        opacity: 0;
+      }
+
+      .ledger-row:last-child {
+        border-bottom: none;
+      }
+
+      .ledger-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+      }
+
+      .ledger-k {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .ledger-text {
+        font-size: 30px;
+        font-weight: 500;
+        color: #f8fafc;
+        letter-spacing: -0.02em;
+      }
+
+      .ledger-r {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .ledger-r span {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+        color: var(--subtle);
+        font-weight: 500;
+      }
+
+      .s5-outro {
+        position: absolute;
+        inset: 92px 96px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 28px;
+        opacity: 0;
+      }
+
+      .outro-lockup {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+
+      .outro-mark {
+        width: 66px;
+        height: 66px;
+        border-radius: 16px;
+        background: #ffffff;
+        color: #070708;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 800;
+      }
+
+      .outro-title {
+        font-size: 80px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.042em;
+      }
+
+      .outro-spec {
+        font-family: var(--font-mono);
+        font-size: 19px;
+        letter-spacing: 0.14em;
+        color: #cbd5e1;
+        text-transform: uppercase;
+      }
+
+      .outro-cta {
+        margin-top: 10px;
+        padding: 20px 48px;
+        border-radius: 9999px;
+        background: #ffffff;
+        color: #070708;
+        font-size: 25px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="36"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="bg-dots"></div>
+      <div class="glow glow-sky" data-layout-allow-overflow style="top: -130px; left: -90px;"></div>
+      <div class="glow glow-emerald" data-layout-allow-overflow style="bottom: -140px; right: -80px;"></div>
+
+      <!-- Persistent Top HUD -->
+      <header class="hud-top">
+        <div class="brand">
+          <div class="brand-mark">TL</div>
+          <span>Twin<span class="brand-labs">Labs</span></span>
+        </div>
+        <div class="chapter-stack">
+          <span id="ch-1" class="chapter-label">Setup Guide</span>
+          <span id="ch-2" class="chapter-label sky">Part 01 · Telegram</span>
+          <span id="ch-3" class="chapter-label sky">Part 01 · Chat Controls</span>
+          <span id="ch-4" class="chapter-label emerald">Part 02 · WhatsApp</span>
+          <span id="ch-5" class="chapter-label emerald">Connected · Local Vault</span>
+        </div>
+      </header>
+
+      <!-- Progress Hairline -->
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- ═══ SCENE 1 (0.0s – 4.5s): INTRO ═══ -->
+      <section id="scene-1" class="scene">
+        <div class="s1-center">
+          <p id="s1-eye" class="eyebrow" style="opacity: 0;">
+            <span class="dot" style="background: var(--emerald);"></span>
+            Quick Setup Guide · 30 Seconds
+          </p>
+          <h1 id="s1-title" class="s1-title">
+            Connect Telegram &amp; WhatsApp.<br />
+            <span class="muted">Two taps. Zero exports.</span>
+          </h1>
+          <div id="s1-strip" class="s1-strip">
+            <div class="s1-pill">
+              <span class="s1-pill-k" style="color: var(--sky);">Part 01 · Telegram</span>
+              <span class="s1-pill-v">Bot Link + Native Group Picker</span>
+            </div>
+            <div class="s1-pill">
+              <span class="s1-pill-k" style="color: var(--emerald);">Part 02 · WhatsApp</span>
+              <span class="s1-pill-v">Cloud Number + Voice Notes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SCENE 2 (4.5s – 12.5s): TELEGRAM CONNECT & GROUP PICKER ═══ -->
+      <section id="scene-2" class="scene">
+        <div class="split">
+          <div id="s2-left" style="opacity: 0;">
+            <p class="eyebrow" style="color: var(--sky);">
+              <span class="dot" style="background: var(--sky);"></span>
+              Part 01 / Telegram
+            </p>
+            <h2 class="headline-lg">
+              One click to link.<br />Pick any group.
+            </h2>
+
+            <div class="step-list">
+              <div id="s2-step1" class="step-item">
+                <span id="s2-bar1" class="step-bar" style="background: var(--sky); opacity: 1;"></span>
+                <div class="step-head">
+                  <span class="step-num" style="color: var(--sky);">01</span>
+                  <span class="step-name">Tap &ldquo;Connect Telegram&rdquo;</span>
+                </div>
+                <p class="step-desc">Opens @twinyashbot — tap Start once to pair.</p>
+              </div>
+              <div id="s2-step2" class="step-item">
+                <span id="s2-bar2" class="step-bar" style="background: var(--emerald);"></span>
+                <div class="step-head">
+                  <span class="step-num" style="color: var(--emerald);">02</span>
+                  <span class="step-name">Tap &ldquo;+ Select Groups&rdquo;</span>
+                </div>
+                <p class="step-desc">Telegram opens its native chat picker automatically.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-panel" id="s2-panel" style="opacity: 0;">
+            <div class="ui-panel-bar">
+              <span>TwinLabs · Quick Connect</span>
+              <span style="color: var(--sky);">Telegram Bot API</span>
+            </div>
+            <div class="ui-body" style="min-height: 500px;">
+              <div class="tg-action-row">
+                <div id="btn-tg-connect" class="btn-connect">
+                  <span>Connect Telegram</span>
+                  <span>↗</span>
+                </div>
+                <div id="tg-connected-group" class="tg-connected-group">
+                  <div class="badge-connected">
+                    <span>✓</span>
+                    <span>Telegram Connected</span>
+                  </div>
+                  <div id="btn-tg-groups" class="btn-groups">
+                    <span>+ Select Groups</span>
+                    <span>↗</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Native Telegram Group Picker Preview -->
+              <div id="tg-picker" class="tg-picker-sheet">
+                <div class="tg-picker-head">
+                  <span>Telegram · Select Groups for @twinyashbot</span>
+                  <span>Native Picker</span>
+                </div>
+                <div class="tg-picker-row">
+                  <div>
+                    <p class="tg-picker-title">CS-401 ML Group</p>
+                    <p class="tg-picker-sub">SUPERGROUP · 48 MEMBERS</p>
+                  </div>
+                  <div id="pick-1" class="tg-check-circle">✓</div>
+                </div>
+                <div class="tg-picker-row">
+                  <div>
+                    <p class="tg-picker-title">Founder Sync</p>
+                    <p class="tg-picker-sub">GROUP · 6 MEMBERS</p>
+                  </div>
+                  <div id="pick-2" class="tg-check-circle">✓</div>
+                </div>
+                <div class="tg-picker-row">
+                  <div>
+                    <p class="tg-picker-title">Design Sprint</p>
+                    <p class="tg-picker-sub">GROUP · 12 MEMBERS</p>
+                  </div>
+                  <div id="pick-3" class="tg-check-circle"></div>
+                </div>
+              </div>
+
+              <!-- Click Ripple & Pointer inside #s2-panel -->
+              <div id="s2-ripple" class="ripple"></div>
+              <svg id="s2-cursor" class="cursor" viewBox="0 0 28 28">
+                <path
+                  d="M4 3 L4 22 L9.5 17 L13.8 25 L17 23.4 L12.8 15.5 L20.5 15.5 Z"
+                  fill="#ffffff"
+                  stroke="#070708"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SCENE 3 (12.5s – 19.5s): TELEGRAM GROUP TOGGLE ═══ -->
+      <section id="scene-3" class="scene">
+        <div class="split">
+          <div id="s3-left" style="opacity: 0;">
+            <p class="eyebrow" style="color: var(--sky);">
+              <span class="dot" style="background: var(--sky);"></span>
+              03 / Control Every Chat
+            </p>
+            <h2 class="headline-lg">
+              Toggle extraction ON or OFF anytime.
+            </h2>
+            <p class="copy-lg">
+              Added groups sync live in your dashboard — pause noisy chats in one click.
+            </p>
+            <p style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 16px; line-height: 1.55; color: var(--subtle);">
+              TIP: For private 1-on-1 DMs, forward any message or voice note directly to @twinyashbot.
+            </p>
+          </div>
+
+          <div id="s3-panel" class="ui-panel" style="opacity: 0;">
+            <div class="ui-panel-bar">
+              <span>Active Extraction Chats</span>
+              <span id="s3-count" style="color: var(--emerald);">3 / 3 Active</span>
+            </div>
+
+            <div style="position: relative;">
+              <div id="s3-row-1" class="chat-row">
+                <div class="chat-row-left">
+                  <span class="status-dot"></span>
+                  <div>
+                    <p class="chat-row-name">CS-401 ML Group</p>
+                    <p class="chat-row-meta">
+                      SUPERGROUP · <span style="color: var(--emerald);">EXTRACTING</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="toggle-track">
+                  <div class="toggle-thumb"></div>
+                </div>
+              </div>
+
+              <div id="s3-row-2" class="chat-row">
+                <div class="chat-row-left">
+                  <span class="status-dot"></span>
+                  <div>
+                    <p class="chat-row-name">Founder Sync</p>
+                    <p class="chat-row-meta">
+                      GROUP · <span style="color: var(--emerald);">EXTRACTING</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="toggle-track">
+                  <div class="toggle-thumb"></div>
+                </div>
+              </div>
+
+              <div id="s3-row-3" class="chat-row">
+                <div class="chat-row-left">
+                  <span id="s3-dot-3" class="status-dot"></span>
+                  <div>
+                    <p class="chat-row-name">Weekend Hangout</p>
+                    <p class="chat-row-meta">
+                      GROUP · <span id="s3-state-3" style="color: var(--emerald);">EXTRACTING</span>
+                    </p>
+                  </div>
+                </div>
+                <div id="s3-track-3" class="toggle-track">
+                  <div id="s3-thumb-3" class="toggle-thumb"></div>
+                </div>
+              </div>
+
+              <div id="s3-ripple" class="ripple" style="border-color: var(--emerald);"></div>
+              <svg id="s3-cursor" class="cursor" viewBox="0 0 28 28">
+                <path
+                  d="M4 3 L4 22 L9.5 17 L13.8 25 L17 23.4 L12.8 15.5 L20.5 15.5 Z"
+                  fill="#ffffff"
+                  stroke="#070708"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SCENE 4 (19.5s – 28.0s): WHATSAPP CLOUD API ═══ -->
+      <section id="scene-4" class="scene">
+        <div class="split">
+          <div id="s4-left" style="opacity: 0;">
+            <p class="eyebrow" style="color: var(--emerald);">
+              <span class="dot" style="background: var(--emerald);"></span>
+              Part 02 / WhatsApp
+            </p>
+            <h2 class="headline-lg">
+              Link your number.<br />Forward any chat.
+            </h2>
+
+            <div class="step-list">
+              <div class="step-item">
+                <span class="step-bar" style="background: var(--emerald); opacity: 1;"></span>
+                <div class="step-head">
+                  <span class="step-num" style="color: var(--emerald);">01</span>
+                  <span class="step-name">Save your WhatsApp number</span>
+                </div>
+                <p class="step-desc">Enter your number once in Quick Connect &amp; tap Connect.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-bar" style="background: var(--amber); opacity: 1;"></span>
+                <div class="step-head">
+                  <span class="step-num" style="color: var(--amber);">02</span>
+                  <span class="step-name">Forward DMs or voice notes</span>
+                </div>
+                <p class="step-desc">Groq Whisper transcribes audio and extracts every task.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-stack">
+            <div id="s4-panel" class="ui-panel" style="opacity: 0;">
+              <div class="ui-panel-bar">
+                <span>Quick Connect · WhatsApp</span>
+                <span style="color: var(--emerald);">Cloud API</span>
+              </div>
+              <div class="ui-body" style="position: relative;">
+                <div class="wa-input-row">
+                  <div class="wa-input-box">
+                    <span id="wa-typed"></span>
+                    <span id="wa-caret" class="wa-cursor-caret"></span>
+                  </div>
+                  <div id="wa-connect-btn" class="wa-btn">Connect</div>
+                  <span id="wa-linked" class="wa-linked">✓ Linked</span>
+                </div>
+
+                <div id="s4-ripple" class="ripple" style="border-color: var(--emerald);"></div>
+                <svg id="s4-cursor" class="cursor" viewBox="0 0 28 28">
+                  <path
+                    d="M4 3 L4 22 L9.5 17 L13.8 25 L17 23.4 L12.8 15.5 L20.5 15.5 Z"
+                    fill="#ffffff"
+                    stroke="#070708"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div id="wa-flow" class="wa-flow-card">
+              <div class="wa-voice-bubble">
+                <p class="wa-voice-k">Forwarded Voice Note · 0:14</p>
+                <p class="wa-voice-txt">
+                  &ldquo;Confirm 50 boxes for Tue AM and send the revised GST invoice.&rdquo;
+                </p>
+              </div>
+
+              <svg viewBox="0 0 140 40" style="width: 140px; height: 40px; overflow: visible;">
+                <line x1="0" y1="20" x2="140" y2="20" stroke="rgba(16,185,129,0.5)" stroke-width="2.5" stroke-dasharray="6 6" />
+                <circle id="wa-pkt-1" cx="0" cy="20" r="6" fill="#10b981" opacity="0" />
+                <circle id="wa-pkt-2" cx="0" cy="20" r="4.5" fill="#fbbf24" opacity="0" />
+              </svg>
+
+              <div class="whisper-box">
+                <p class="whisper-k">Groq Whisper v3 Turbo</p>
+                <p class="whisper-v">Transcribed &amp; Parsed</p>
+                <p class="whisper-meta">312ms · Task + Memory</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SCENE 5 (28.0s – 36.0s): UNIFIED LEDGER & OUTRO ═══ -->
+      <section id="scene-5" class="scene">
+        <div id="s5-ledger-wrap" class="s5-ledger-wrap">
+          <div id="s5-ledger-head" class="s5-ledger-head">
+            <div>
+              <p class="eyebrow" style="color: var(--emerald);">
+                <span class="dot" style="background: var(--emerald);"></span>
+                Both Channels · One Pipeline
+              </p>
+              <h2 class="headline-lg" style="margin-top: 12px; font-size: 56px;">
+                Structured locally. Nothing left on server.
+              </h2>
+            </div>
+            <p style="font-family: var(--font-mono); font-size: 16px; color: var(--emerald); white-space: nowrap;">
+              RSA-2048 LOCAL VAULT · 0B STORED
+            </p>
+          </div>
+
+          <div class="ledger">
+            <div id="s5-row-1" class="ledger-row">
+              <span class="ledger-bar" style="background: var(--amber);"></span>
+              <span class="ledger-k" style="color: var(--amber);">01 · Task</span>
+              <p class="ledger-text">Send revised GST invoice &amp; confirm 50 boxes</p>
+              <div class="ledger-r" style="color: var(--amber);">
+                Tue AM
+                <span>96% confidence</span>
+              </div>
+            </div>
+            <div id="s5-row-2" class="ledger-row">
+              <span class="ledger-bar" style="background: var(--iris);"></span>
+              <span class="ledger-k" style="color: var(--iris);">02 · Memory</span>
+              <p class="ledger-text">Priya orders 50 boxes every Tuesday morning.</p>
+              <div class="ledger-r" style="color: var(--iris);">
+                Local Vault
+                <span>IndexedDB</span>
+              </div>
+            </div>
+            <div id="s5-row-3" class="ledger-row">
+              <span class="ledger-bar" style="background: var(--emerald);"></span>
+              <span class="ledger-k" style="color: var(--emerald);">03 · Draft Reply</span>
+              <p class="ledger-text">&ldquo;Confirmed for Tuesday — invoice coming in 15 mins.&rdquo;</p>
+              <div class="ledger-r" style="color: var(--emerald);">
+                Draft Mode
+                <span>Approve to send</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s5-outro" class="s5-outro">
+          <div class="outro-lockup">
+            <div class="outro-mark">TL</div>
+            <span>Twin<span style="color: var(--iris);">Labs</span></span>
+          </div>
+          <h2 class="outro-title">
+            Telegram &amp; WhatsApp,<br />
+            <span style="color: #94a3b8;">synced locally.</span>
+          </h2>
+          <p class="outro-spec">
+            1-Click Connect &nbsp;·&nbsp; Per-Group Toggles &nbsp;·&nbsp; Draft-and-Approve
+          </p>
+          <div id="outro-cta" class="outro-cta">
+            <span>Open Dashboard</span>
+            <span>→</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Continuous 36s bottom progress hairline
+      tl.to("#progress-fill", { scaleX: 1, duration: 36, ease: "none" }, 0);
+
+      function showChapter(id, start, end) {
+        tl.to(id, { opacity: 1, duration: 0.35, ease: "power2.out" }, start);
+        if (end !== null) {
+          tl.to(id, { opacity: 0, duration: 0.25, ease: "power2.in" }, end);
+        }
+      }
+
+      function clickRipple(selector, x, y, start, isFirst = false) {
+        tl.fromTo(
+          selector,
+          { x: x - 28, y: y - 28, scale: 0.3, opacity: 0 },
+          {
+            x: x - 28,
+            y: y - 28,
+            scale: 1.5,
+            opacity: 0.9,
+            duration: 0.08,
+            ease: "none",
+            immediateRender: isFirst,
+          },
+          start
+        );
+        tl.to(
+          selector,
+          { scale: 1.8, opacity: 0, duration: 0.45, ease: "power2.out" },
+          start + 0.08
+        );
+      }
+
+      // ─── SCENE 1 (0.0s – 4.5s): INTRO ───
+      tl.set("#scene-1", { opacity: 1 }, 0);
+      showChapter("#ch-1", 0.1, 4.2);
+      tl.fromTo("#s1-eye", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+      tl.fromTo("#s1-title", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out" }, 0.45);
+      tl.fromTo("#s1-strip", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.95);
+      tl.to("#scene-1", { opacity: 0, duration: 0.35, ease: "power2.in" }, 4.15);
+
+      // ─── SCENE 2 (4.5s – 12.5s): TELEGRAM CONNECT & NATIVE GROUP PICKER ───
+      tl.set("#scene-2", { opacity: 1 }, 4.5);
+      showChapter("#ch-2", 4.55, 12.2);
+      tl.fromTo("#s2-left", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 4.65);
+      tl.fromTo("#s2-panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 4.8);
+
+      // Cursor clicks "Connect Telegram" (inside #s2-panel .ui-body)
+      tl.fromTo("#s2-cursor", { x: 460, y: 220, opacity: 0 }, { x: 170, y: 70, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 5.2);
+      tl.to("#btn-tg-connect", { scale: 0.94, duration: 0.12, ease: "power2.out" }, 5.95);
+      clickRipple("#s2-ripple", 170, 70, 5.98, true);
+      tl.to("#btn-tg-connect", { opacity: 0, scale: 0.95, duration: 0.25, ease: "power2.in" }, 6.18);
+      tl.fromTo("#tg-connected-group", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.38, ease: "power3.out" }, 6.32);
+
+      // Highlight Step 02 on left
+      tl.to("#s2-bar1", { opacity: 0.2, duration: 0.3 }, 8.0);
+      tl.to("#s2-bar2", { opacity: 1, duration: 0.3 }, 8.0);
+
+      // Cursor clicks "+ Select Groups"
+      tl.to("#s2-cursor", { x: 465, y: 72, duration: 0.55, ease: "power2.inOut" }, 7.9);
+      tl.to("#btn-tg-groups", { scale: 0.94, duration: 0.12, ease: "power2.out" }, 8.55);
+      tl.to("#btn-tg-groups", { scale: 1, duration: 0.18, ease: "power2.out" }, 8.67);
+      clickRipple("#s2-ripple", 465, 72, 8.58);
+
+      // Native Telegram Picker slides in & checks 2 groups
+      tl.fromTo("#tg-picker", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.8);
+      tl.to("#s2-cursor", { x: 842, y: 226, duration: 0.5, ease: "power2.inOut" }, 9.25);
+      tl.to("#pick-1", { backgroundColor: "#10b981", borderColor: "#10b981", color: "#070708", duration: 0.2 }, 9.8);
+      clickRipple("#s2-ripple", 842, 226, 9.8);
+
+      tl.to("#s2-cursor", { x: 842, y: 318, duration: 0.45, ease: "power2.inOut" }, 10.2);
+      tl.to("#pick-2", { backgroundColor: "#10b981", borderColor: "#10b981", color: "#070708", duration: 0.2 }, 10.72);
+      clickRipple("#s2-ripple", 842, 318, 10.72);
+
+      tl.to("#scene-2", { opacity: 0, duration: 0.35, ease: "power2.in" }, 12.15);
+
+      // ─── SCENE 3 (12.5s – 19.5s): ACTIVE EXTRACTION CHATS TOGGLE ───
+      tl.set("#scene-3", { opacity: 1 }, 12.5);
+      showChapter("#ch-3", 12.55, 19.2);
+      tl.fromTo("#s3-left", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 12.65);
+      tl.fromTo("#s3-panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.8);
+
+      tl.fromTo("#s3-row-1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 13.05);
+      tl.fromTo("#s3-row-2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 13.25);
+      tl.fromTo("#s3-row-3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 13.45);
+
+      // Cursor clicks toggle switch on row 3 (Weekend Hangout)
+      tl.fromTo("#s3-cursor", { x: 640, y: 180, opacity: 0 }, { x: 844, y: 274, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 14.55);
+      clickRipple("#s3-ripple", 844, 274, 15.32, true);
+
+      const s3State = document.getElementById("s3-state-3");
+      const s3Count = document.getElementById("s3-count");
+      const toggleObj = { val: 0 };
+      tl.to("#s3-thumb-3", { x: 0, duration: 0.25, ease: "power2.inOut" }, 15.35);
+      tl.to("#s3-track-3", { backgroundColor: "rgba(255,255,255,0.12)", borderColor: "rgba(255,255,255,0.2)", duration: 0.25 }, 15.35);
+      tl.to("#s3-dot-3", { backgroundColor: "#64748b", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.25 }, 15.35);
+      tl.to(
+        toggleObj,
+        {
+          val: 1,
+          duration: 0.05,
+          onUpdate: () => {
+            const isMuted = toggleObj.val >= 0.5;
+            s3State.textContent = isMuted ? "PAUSED" : "EXTRACTING";
+            s3State.style.color = isMuted ? "#94a3b8" : "#10b981";
+            s3Count.textContent = isMuted ? "2 / 3 Active" : "3 / 3 Active";
+          },
+        },
+        15.4
+      );
+      tl.to("#scene-3", { opacity: 0, duration: 0.35, ease: "power2.in" }, 19.15);
+
+      // ─── SCENE 4 (19.5s – 28.0s): WHATSAPP LINK & VOICE NOTE ───
+      tl.set("#scene-4", { opacity: 1 }, 19.5);
+      showChapter("#ch-4", 19.55, 27.7);
+      tl.fromTo("#s4-left", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 19.65);
+      tl.fromTo("#s4-panel", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 19.8);
+
+      // Type phone number seek-safely
+      const phoneStr = "+91 98765 43210";
+      const waTyped = document.getElementById("wa-typed");
+      const typeState = { len: 0 };
+      tl.to(
+        typeState,
+        {
+          len: phoneStr.length,
+          duration: 1.45,
+          ease: "none",
+          onUpdate: () => {
+            waTyped.textContent = phoneStr.slice(0, Math.round(typeState.len));
+          },
+        },
+        20.5
+      );
+      tl.to("#wa-caret", { opacity: 0, duration: 0.25, repeat: 5, yoyo: true }, 20.4);
+
+      // Click Connect button
+      tl.fromTo("#s4-cursor", { x: 480, y: 120, opacity: 0 }, { x: 744, y: 68, opacity: 1, duration: 0.55, ease: "power2.inOut" }, 22.0);
+      tl.to("#wa-connect-btn", { scale: 0.94, duration: 0.12, ease: "power2.out" }, 22.62);
+      tl.to("#wa-connect-btn", { scale: 1, duration: 0.18, ease: "power2.out" }, 22.74);
+      clickRipple("#s4-ripple", 744, 68, 22.65, true);
+      tl.to("#wa-linked", { opacity: 1, duration: 0.35, ease: "power2.out" }, 22.8);
+
+      // Forwarded voice note + Whisper stream
+      tl.fromTo("#wa-flow", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 23.35);
+
+      function linearPacket(sel, start, dur, repeats) {
+        const el = document.querySelector(sel);
+        for (let r = 0; r < repeats; r++) {
+          const obj = { t: 0 };
+          tl.fromTo(
+            obj,
+            { t: 0 },
+            {
+              t: 1,
+              duration: dur,
+              ease: "power1.inOut",
+              immediateRender: r === 0,
+              onUpdate: () => {
+                el.setAttribute("cx", (obj.t * 140).toFixed(1));
+                el.setAttribute("opacity", Math.sin(obj.t * Math.PI).toFixed(2));
+              },
+            },
+            start + r * (dur + 0.15)
+          );
+        }
+      }
+      linearPacket("#wa-pkt-1", 23.8, 1.0, 3);
+      linearPacket("#wa-pkt-2", 24.3, 1.0, 3);
+
+      tl.to("#scene-4", { opacity: 0, duration: 0.35, ease: "power2.in" }, 27.65);
+
+      // ─── SCENE 5 (28.0s – 36.0s): UNIFIED LEDGER & OUTRO ───
+      tl.set("#scene-5", { opacity: 1 }, 28.0);
+      showChapter("#ch-5", 28.05, null);
+
+      tl.fromTo("#s5-ledger-head", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 28.15);
+      tl.fromTo("#s5-row-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 28.55);
+      tl.fromTo("#s5-row-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 29.05);
+      tl.fromTo("#s5-row-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 29.55);
+
+      tl.to("#s5-ledger-wrap", { opacity: 0, y: -16, duration: 0.4, ease: "power2.in" }, 31.85);
+      tl.fromTo("#s5-outro", { opacity: 0, y: 22, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 32.2);
+      tl.to("#outro-cta", { scale: 1.04, duration: 1.0, repeat: 2, yoyo: true, ease: "sine.inOut" }, 33.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
