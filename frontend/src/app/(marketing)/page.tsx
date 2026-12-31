@@ -1,76 +1,48 @@
 import Link from "next/link";
-import { ArrowRight, LockKeyhole, Send, MessageCircle, Mic, Languages, ListChecks, Link2, MessageSquareText, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ChatExample from "@/components/marketing/ChatExample";
-import Image from "next/image";
-import MessageReel from "@/components/marketing/MessageReel";
-import ProductTour, { WatchDemo } from "@/components/marketing/ProductTour";
-
-const steps = [
-  {icon:Link2, title:"Choose a chat", text:"Add the bot to a Telegram group, or link your personal account and select the chats you want to include."},
-  {icon:MessageSquareText, title:"Talk as usual", text:"Make plans in English or Hinglish. TwinLabs looks for promises, deadlines and details as messages arrive."},
-  {icon:ListChecks, title:"Open your inbox", text:"Review what was saved, check the due dates and tick off completed work. Ask Twin when you need more context."}
-];
+import SkyGallery from "@/components/marketing/SkyGallery";
 
 export default function MarketingPage() {
   return (
     <>
-      <section className="sunrise">
-        <div className="sky">
-          <Image src="/twin-sunrise.webp" alt="" fill unoptimized priority sizes="100vw" />
+      <section className="sky">
+        <div className="clouds" aria-hidden="true"/>
+        <div className="sky-title">
+          <h1>Your chats,<br/>remembered.</h1>
+          <p>TwinLabs turns Telegram and WhatsApp conversations into tasks, saves details worth remembering and drafts replies for you to review.</p>
         </div>
-        <div className="site-wrap headline">
-          <p className="signal"><span/> Personal AI for Telegram &amp; WhatsApp</p>
-          <h1>Your chats.<br/><em>Your Twin.</em></h1>
-          <p className="pitch">Keep talking. Your Twin remembers the details, tracks your promises and helps you reply.</p>
-          <div className="actions">
-            <Link href="/signup" className="primary">Create your Twin <ArrowRight size={18}/></Link>
-            <WatchDemo/>
-          </div>
-        </div>
-        <MessageReel/>
       </section>
-      <div className="site-wrap">
-        <div className="platforms">
-          <span><Send className="text-sky-400"/>Telegram</span>
-          <span><MessageCircle className="text-emerald-400"/>WhatsApp</span>
-          <span><Mic className="text-pink-300"/>Voice notes</span>
-          <span><Languages className="text-violet-300"/>English &amp; Hinglish</span>
+      <SkyGallery/>
+      <section id="sandbox" className="sky-width sky-play">
+        <div>
+          <p className="caption">01 &nbsp; / &nbsp; Playground</p>
+          <h2>Say it your way.</h2>
+          <p>Try the same idea in English or Hinglish. Switch languages, check the deadline, then tap the task to mark it done.</p>
+          <p>Use the demo account to explore with sample chats before linking your own.</p>
         </div>
-      </div>
-      <ProductTour/>
-      <div className="site-wrap">
-        <section id="sandbox" className="playground">
-          <div>
-            <p className="eyebrow">Try it yourself</p>
-            <h2>Same promise.<br/>Different words.</h2>
-            <p className="mt-5 mb-8 text-zinc-300 text-lg leading-relaxed">Switch between English and Hinglish to see how a casual message becomes a task with a deadline.</p>
-            <p className="text-sm text-zinc-400">These examples use sample messages. You can explore the demo without linking your own account.</p>
-          </div>
-          <ChatExample/>
-        </section>
-        <section id="how-it-works" className="py-20">
-          <p className="eyebrow">How it works</p>
-          <h2>From chat to checklist</h2>
-          <ol className="grid md:grid-cols-3 gap-5 mt-10">
-            {steps.map((step,i)=><li key={step.title} className="step">
-              <div className="flex items-center justify-between mb-9"><step.icon size={28}/><span className="font-mono opacity-70">0{i+1}</span></div>
-              <h3 className="text-xl font-semibold text-white">{step.title}</h3>
-              <p className="mt-3 text-zinc-300 leading-relaxed">{step.text}</p>
-            </li>)}
-          </ol>
-        </section>
-        <section id="vault" className="flex flex-wrap sm:flex-nowrap gap-6 items-center pb-20">
-          <ShieldCheck className="shrink-0 text-[#a3efd7]" size={46} strokeWidth={1.3}/>
-          <div>
-            <h3 className="font-semibold text-xl">You choose what to share</h3>
-            <p className="text-zinc-400 mt-2 max-w-3xl leading-relaxed">Enabled messages can be processed by external AI services. Get permission before adding a group. Pause chats in Connections and manage encrypted storage in Settings.</p>
-          </div>
-          <LockKeyhole className="hidden lg:block text-zinc-500 ml-auto" size={24}/>
-        </section>
-      </div>
-      <section className="closing">
-        <h2>What did you promise today?</h2>
-        <Link href="/signup" className="primary mt-8">Create your Twin <ArrowRight size={18}/></Link>
+        <ChatExample/>
+      </section>
+      <section className="sky-width guide" id="how-it-works">
+        <div><p className="caption">02 &nbsp; / &nbsp; Getting started</p><h2>Good to know.</h2></div>
+        <div>
+          <details open><summary>How do I connect a group?</summary>
+            <p>Open Connections and choose Link Telegram bot. Tap Start in Telegram, then return to TwinLabs and select a group. Make sure everyone agrees before adding the bot.</p>
+          </details>
+          <details><summary>Can I choose individual chats?</summary>
+            <p>Yes. In Connections, open Personal Telegram &amp; WhatsApp and link your account. Chat names sync first. Turn on only the conversations you want processed.</p>
+          </details>
+          <details id="vault"><summary>Who processes my messages?</summary>
+            <p>Messages from enabled chats can go to external AI services. Pause chats in Connections and manage encrypted storage in Settings.</p>
+          </details>
+          <details><summary>Where do I find my tasks?</summary>
+            <p>Open your Inbox to check new tasks and deadlines. Go to Tasks to approve uncertain items or see work you have finished.</p>
+          </details>
+        </div>
+      </section>
+      <section className="sky-end">
+        <h2>Start with one chat.</h2>
+        <Link className="ink" href="/signup">Create your Twin <ArrowUpRight size={19}/></Link>
       </section>
     </>
   );

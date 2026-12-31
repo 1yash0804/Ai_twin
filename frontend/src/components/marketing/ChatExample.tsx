@@ -35,26 +35,26 @@ export default function ChatExample() {
   }
 
   return (
-    <section className="min-w-0 rounded-[28px] bg-[#edeafc] text-[#252139] p-5 sm:p-8">
+    <section className="min-w-0 rounded-[28px] bg-[#e3f4ff] text-black p-5 sm:p-8">
       <div className="flex justify-between items-center flex-wrap gap-3">
         <span className="font-semibold text-sm">Example chat</span>
-        <div className="flex rounded-full p-1 bg-[#ded9f3] text-xs">
+        <div className="flex rounded-full p-1 bg-[#c3e7ff] text-xs">
           {examples.map((ex,i)=><button key={ex.tab} aria-pressed={index===i} onClick={()=>{setIndex(i);setDone(false);}}
             className={"rounded-full px-3 py-2 font-medium " + (index===i ? "bg-white shadow-sm" : "")}>{ex.tab}</button>)}
         </div>
       </div>
       <div className="mt-8 flex gap-3 items-start">
-        <span className="rounded-full bg-[#6552ab] text-white w-10 h-10 shrink-0 grid place-items-center"><MessageCircle size={20}/></span>
+        <span className="rounded-full bg-[#057cbd] text-white w-10 h-10 shrink-0 grid place-items-center"><MessageCircle size={20}/></span>
         <div className="bg-white rounded-2xl rounded-tl-sm px-5 py-4 mr-2">
-          <p className="text-xs font-semibold text-[#6552ab] mb-1">You &middot; Project team</p>
+          <p className="text-xs font-semibold text-[#076396] mb-1">You &middot; Project team</p>
           <p className="leading-relaxed">{example.message}</p>
         </div>
       </div>
-      <div className="flex items-center gap-2 my-5 pl-3 text-xs font-medium text-[#625583]"><ArrowDown size={17}/> TwinLabs adds a task</div>
-      <button aria-pressed={done} onClick={()=>setDone(!done)} className="flex w-full items-center gap-4 p-5 text-left rounded-2xl bg-[#242034] text-white shadow-lg hover:bg-[#302a48]">
+      <div className="flex items-center gap-2 my-5 pl-3 text-xs font-medium text-[#124668]"><ArrowDown size={17}/> TwinLabs adds a task</div>
+      <button aria-pressed={done} onClick={()=>setDone(!done)} className="flex w-full items-center gap-4 p-5 text-left rounded-2xl bg-[#111] text-white shadow-lg hover:bg-[#302a48]">
         <span className={"border rounded-full w-6 h-6 shrink-0 grid place-items-center "+(done ? "bg-[#bce9d0] text-black":"border-white/60")}>{done && <Check size={16}/>}</span>
         <span><span className={done ? "line-through text-zinc-400" : "font-medium"}>{example.task}</span>
-          <span className="flex items-center gap-1.5 mt-2 text-xs text-[#d4caff]"><Clock3 size={13}/>{done ? "Done. Tap to undo" : example.due}</span>
+          <span className="flex items-center gap-1.5 mt-2 text-xs text-[#abe0ff]"><Clock3 size={13}/>{done ? "Done. Tap to undo" : example.due}</span>
         </span>
       </button>
       <div className="flex flex-wrap gap-4 justify-between items-center mt-8 text-sm">

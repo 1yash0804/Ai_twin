@@ -1,30 +1,32 @@
 import Link from "next/link";
-import { Layers2, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./landing.css";
+
+function Mark() {
+  return <svg viewBox="0 0 24 20" width="29" height="25" fill="currentColor" aria-hidden="true">
+    <path d="M2 1h13v2h2v8h-2v2H8v2H6v2H4v-4H2v-2H0V3h2zM19 6h3v2h2v8h-2v4h-2v-2h-2v-2h-8v-1h7v-2h2z"/>
+    <path fill="white" d="M4 6h2v2H4zm4 0h2v2H8zm4 0h2v2h-2z"/>
+  </svg>;
+}
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="landing min-h-screen text-[#faf9ff] selection:bg-indigo-400/35">
-      <header className="site-wrap flex h-20 relative z-10 items-center justify-between gap-3">
-        <Link href="/" className="inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <Layers2 className="text-[#ffae88]" size={27}/>TwinLabs
-        </Link>
-        <nav className="hidden lg:flex gap-9 text-sm text-zinc-300">
-          <a href="#product">Product tour</a>
-          <a href="#sandbox">Try it</a>
-          <a href="#how-it-works">How it works</a>
+    <div className="twin-site" id="top">
+      <header className="sky-nav sky-width">
+        <nav aria-label="Main navigation">
+          <Link href="/" className="brand"><Mark/>TwinLabs</Link>
+          <a href="#product">Tour</a>
+          <a href="#sandbox">Play</a>
           <a href="#vault">Privacy</a>
         </nav>
-        <div className="flex items-center gap-3 sm:gap-6 text-sm font-medium">
+        <div className="sky-links">
           <Link href="/login">Log in</Link>
-          <Link href="/signup" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/25 backdrop-blur-md px-3 sm:px-5 py-2.5 hover:bg-white/10">Get started<ArrowUpRight size={15} className="hidden sm:block"/></Link>
+          <Link className="ink" href="/signup">Get started <ArrowUpRight size={18}/></Link>
         </div>
       </header>
       <main>{children}</main>
-      <footer className="site-wrap py-8 flex flex-wrap gap-5 justify-between text-sm text-zinc-400">
-        <span className="flex gap-2 items-center text-white font-semibold"><Layers2 size={18}/> TwinLabs</span>
-        <a href="#product">Product tour</a><a href="#vault">Privacy</a><Link href="/login">Open workspace &rarr;</Link>
-      </footer>
+      <footer className="sky-width"><a className="brand" href="#top"><Mark/>TwinLabs</a><Link href="/login">Log in</Link><a href="#top">Back to top &uarr;</a></footer>
     </div>
   );
 }
