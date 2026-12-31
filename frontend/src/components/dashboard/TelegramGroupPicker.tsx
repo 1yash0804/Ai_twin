@@ -33,7 +33,7 @@ export function TelegramGroupPicker({
   const [togglingId, setTogglingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const lastCountRef = useRef(0);
+  const activeIds = useRef(new Set<string>());
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) {
@@ -46,7 +46,7 @@ export function TelegramGroupPicker({
     if (!token) return [];
     const list = await fetchTelegramChats(token);
     setChats(list);
-    lastCountRef.current = list.length;
+    activeIds.current = new Set(list.filter(c => !c.muted).map(c => c.chat_id));
     return list;
   }, [token]);
 
@@ -57,7 +57,7 @@ export function TelegramGroupPicker({
       .then((list) => {
         if (!active) return;
         setChats(list);
-        lastCountRef.current = list.length;
+        activeIds.current = new Set(list.filter(c => !c.muted).map(c => c.chat_id));
         setError(null);
       })
       .catch((err) => {
@@ -80,20 +80,21 @@ export function TelegramGroupPicker({
     if (!token) return;
     stopPolling();
     setWaitingForGroup(true);
-    const baseline = lastCountRef.current;
+    const baseline = activeIds.current;
     const startedAt = Date.now();
 
     pollRef.current = setInterval(async () => {
       if (Date.now() - startedAt > 120_000) {
         stopPolling();
         setWaitingForGroup(false);
+        setError("No new group detected. Check the bot was added, then send /link in that group and refresh.");
         return;
       }
       try {
         const list = await fetchTelegramChats(token);
         setChats(list);
-        if (list.length > baseline) {
-          lastCountRef.current = list.length;
+        if (list.some(c => !c.muted && !baseline.has(c.chat_id))) {
+          activeIds.current = new Set(list.filter(c => !c.muted).map(c => c.chat_id));
           setWaitingForGroup(false);
           stopPolling();
         }
@@ -146,6 +147,10 @@ export function TelegramGroupPicker({
     );
     try {
       const updated = await updateTelegramChat(token, chat.id, nextMuted);
+      const ids = new Set(activeIds.current);
+      if (updated.muted) ids.delete(updated.chat_id);
+      else ids.add(updated.chat_id);
+      activeIds.current = ids;
       setChats((prev) =>
         prev.map((item) => (item.id === updated.id ? updated : item))
       );

@@ -49,7 +49,7 @@ const inputCls =
   "w-full rounded-xl px-3.5 py-2.5 text-xs outline-none border transition-colors bg-[#06070A] border-white/10 text-white placeholder-slate-500 focus:border-indigo-400/60";
 
 export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
-  const [activeTab, setActiveTab] = useState<"whatsapp" | "telegram">("whatsapp");
+  const [activeTab, setActiveTab] = useState<"whatsapp" | "telegram">("telegram");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -69,7 +69,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
   const [tgBusy, setTgBusy] = useState(false);
 
   // Monitored Chats Allowlist
-  const [chats, setChats] = useState<MonitoredChat[]>([]);
+  const [allChats, setChats] = useState<MonitoredChat[]>([]);
   const [chatFilter, setChatFilter] = useState<"all" | "private" | "group">("all");
   const [chatSearch, setChatSearch] = useState("");
   const debouncedSearch = useDebounce(chatSearch, 200);
@@ -82,14 +82,18 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
 
   const providerKey = activeTab === "whatsapp" ? "whatsapp_bridge" : "telegram_mtproto";
 
+  const chats = useMemo(() => allChats.filter(c => c.provider === providerKey), [allChats, providerKey]);
+  const latest = chats.filter(c => c.enabled && c.last_message_at)
+    .map(c => c.last_message_at!).sort().at(-1);
+
   const loadChats = useCallback(
     async (provider: string) => {
       if (!token) return;
       try {
         const list = await fetchPersonalChats(token, provider);
-        setChats(list);
+        setChats(prev => [...prev.filter(c => c.provider !== provider), ...list]);
       } catch {
-        // silent fallback
+        setError("Could not load conversations. Retry with Sync.");
       }
     },
     [token]
@@ -103,6 +107,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
     ]);
     if (wa) setWaStatus(wa);
     if (tg) setTgStatus(tg);
+    else setError("Telegram status unavailable. Refresh the page to retry.");
   }, [token]);
 
   useEffect(() => {
@@ -121,14 +126,15 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
       waStatus &&
       ["starting", "qr", "reconnecting"].includes(waStatus.status);
     const shouldPollTg =
-      activeTab === "telegram" && tgStatus && tgStatus.status === "qr_pending";
+      activeTab === "telegram" && tgStatus && ["qr_pending", "reconnecting"].includes(tgStatus.status);
 
     if (!shouldPollWa && !shouldPollTg) return;
 
+    let cancelled = false;
     pollTimerRef.current = setInterval(async () => {
       if (shouldPollWa) {
         const next = await fetchPersonalWhatsAppStatus(token).catch(() => null);
-        if (next) {
+        if (next && !cancelled) {
           setWaStatus(next);
           if (next.status === "connected") {
             setNotice("WhatsApp linked! Toggle which 1-on-1 chats or groups to monitor below.");
@@ -142,7 +148,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
       }
       if (shouldPollTg) {
         const next = await pollPersonalTelegramQr(token).catch(() => null);
-        if (next) {
+        if (next && !cancelled) {
           setTgStatus((prev) => ({
             configured: prev?.configured ?? true,
             ...next,
@@ -157,6 +163,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
     }, 2500);
 
     return () => {
+      cancelled = true;
       if (pollTimerRef.current) clearInterval(pollTimerRef.current);
     };
   }, [activeTab, waStatus, tgStatus, token, loadChats, onChanged]);
@@ -299,11 +306,11 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
     try {
       if (activeTab === "whatsapp") {
         const res = await syncPersonalWhatsAppChats(token);
-        setChats(res.chats);
+        setChats(prev => [...prev.filter(c => c.provider !== providerKey), ...res.chats]);
         setNotice(`Synced ${res.synced} WhatsApp chats.`);
       } else {
         const res = await syncPersonalTelegramChats(token);
-        setChats(res.chats);
+        setChats(prev => [...prev.filter(c => c.provider !== providerKey), ...res.chats]);
         setNotice(`Synced ${res.synced} Telegram dialogs.`);
       }
     } catch (err) {
@@ -315,7 +322,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
 
   const handleToggleChat = async (chat: MonitoredChat) => {
     const nextEnabled = !chat.enabled;
-    const previous = chats;
+
     setChats((prev) =>
       prev.map((c) => (c.id === chat.id ? { ...c, enabled: nextEnabled } : c))
     );
@@ -323,7 +330,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
       const updated = await togglePersonalChat(token, chat.id, nextEnabled);
       setChats((prev) => prev.map((c) => (c.id === chat.id ? updated : c)));
     } catch (err) {
-      setChats(previous);
+      setChats(prev => prev.map(c => c.id === chat.id ? chat : c));
       setError(err instanceof Error ? err.message : "Failed to update chat toggle");
     }
   };
@@ -343,6 +350,16 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
     activeTab === "whatsapp"
       ? waStatus?.status === "connected"
       : tgStatus?.status === "connected";
+
+  useEffect(() => {
+    if (!isConnected) return;
+    const timer = setInterval(() => {
+      if (document.hidden || waBusy || tgBusy || syncing) return;
+      void loadStatuses();
+      void loadChats(providerKey);
+    }, 20000);
+    return () => clearInterval(timer);
+  }, [isConnected, loadStatuses, loadChats, providerKey, waBusy, tgBusy, syncing]);
 
   // Auto-poll chats briefly right after linking if none have populated yet
   useEffect(() => {
@@ -388,10 +405,10 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-white">
-              Personal 1-on-1 Chats &amp; Groups
+              Personal accounts
             </span>
             <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
-              <Lock size={10} /> Opt-in Allowlist
+              <Lock size={10} /> Opt-in
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -403,21 +420,10 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
           <button
             type="button"
             onClick={() => {
-              setActiveTab("whatsapp");
-              setError(null);
-            }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-              activeTab === "whatsapp"
-                ? "bg-emerald-500 text-[#06070A]"
-                : "text-slate-400 hover:text-white"
-            }`}
-          >
-            <MessageCircle size={13} />
-            WhatsApp Personal QR
-          </button>
-          <button
-            type="button"
-            onClick={() => {
+              void loadStatuses();
+              setNotice(null);
+              setChatSearch("");
+              setChatFilter("all");
               setActiveTab("telegram");
               setError(null);
             }}
@@ -428,7 +434,26 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             }`}
           >
             <Send size={13} />
-            Telegram Personal
+            Telegram
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void loadStatuses();
+              setNotice(null);
+              setChatSearch("");
+              setChatFilter("all");
+              setActiveTab("whatsapp");
+              setError(null);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              activeTab === "whatsapp"
+                ? "bg-emerald-500 text-[#06070A]"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <MessageCircle size={13} />
+            WhatsApp
           </button>
         </div>
       </div>
@@ -446,6 +471,20 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             <span>{notice}</span>
           </div>
         )}
+
+        <div role="status" className="space-y-1 text-xs leading-5 text-slate-300">
+          {isConnected ? (
+            <>
+              <p className="font-semibold text-emerald-300">Account linked &middot; {enabledCount} chats enabled</p>
+              {enabledCount === 0 ? "Choose a chat below to start receiving messages." :
+                latest ? "Last message received " + new Date(/Z|[+-]\d\d:\d\d$/.test(latest) ? latest : latest + "Z").toLocaleString()
+                : "Waiting for a message in an enabled chat. Check here after the next message."}
+            </>
+          ) : activeTab === "telegram" ? (
+            tgStatus?.error || (tgStatus?.status === "reconnecting" ? "Reconnecting to Telegram..." :
+              "Linking gives TwinLabs a Telegram account session. Chat names sync first. Only enabled chats are processed. For group-only access, use the bot below.")
+          ) : "Link WhatsApp as a device, then choose which conversations to process."}
+        </div>
 
         {/* WHATSAPP TAB */}
         {activeTab === "whatsapp" && (
@@ -468,7 +507,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     ? "Local WhatsApp bridge offline (port 8010)"
                     : waStatus?.status === "qr"
                     ? "Waiting for phone scan..."
-                    : "Not linked"}
+                    : tgStatus?.status === "reconnecting" ? "Reconnecting..." : "Not linked"}
                 </span>
               </div>
 
@@ -545,7 +584,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     ? "2-step verification password required"
                     : tgStatus?.status === "qr_pending"
                     ? "Waiting for Telegram QR scan..."
-                    : "Not linked"}
+                    : tgStatus?.status === "reconnecting" ? "Reconnecting..." : "Not linked"}
                 </span>
               </div>
 
@@ -563,7 +602,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                   <button
                     type="button"
                     onClick={handleTgDisconnect}
-                    disabled={tgBusy}
+                    disabled={tgBusy || !tgStatus}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs font-semibold hover:bg-rose-500/20"
                   >
                     <LogOut size={12} />
@@ -575,11 +614,11 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
 
             {tgStatus?.status !== "connected" && (
               <div className="space-y-4">
-                {!tgStatus?.configured && (
+                {tgStatus?.configured === false && (
                   <div className="rounded-xl bg-[#0B0D13] border border-sky-400/25 p-4 space-y-3">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <p className="text-xs font-semibold text-white">
-                        One-time Telegram API Credentials (free, 60 seconds)
+                        Telegram app credentials required on this server
                       </p>
                       <a
                         href="https://my.telegram.org"
@@ -620,7 +659,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     />
                     <button
                       type="submit"
-                      disabled={tgBusy}
+                      disabled={tgBusy || !tgStatus}
                       className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
                     >
                       Verify
@@ -658,7 +697,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         <button
                           type="button"
                           onClick={handleTgQrStart}
-                          disabled={tgBusy}
+                          disabled={tgBusy || !tgStatus}
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-500 text-[#06070A] text-xs font-semibold hover:bg-sky-400 disabled:opacity-50"
                         >
                           <QrCode size={13} />
@@ -666,9 +705,10 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         </button>
                         {tgStatus?.status === "qr_pending" && tgStatus.qr_url && (
                           <QrCodeCard
+                            key={tgStatus.qr_url}
                             value={tgStatus.qr_url}
                             title="Scan with Telegram"
-                            subtitle="Open Telegram → Settings → Devices → Link Desktop Device, then scan this QR code. Your session is encrypted at rest with AES-256-GCM."
+                            subtitle="Open Telegram → Settings → Devices → Link Desktop Device, then scan this QR code. The code refreshes automatically while you wait."
                           />
                         )}
                       </div>
@@ -683,7 +723,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         />
                         <button
                           type="submit"
-                          disabled={tgBusy}
+                          disabled={tgBusy || !tgStatus}
                           className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
                         >
                           Send Code
@@ -700,7 +740,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         />
                         <button
                           type="submit"
-                          disabled={tgBusy}
+                          disabled={tgBusy || !tgStatus}
                           className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
                         >
                           Connect

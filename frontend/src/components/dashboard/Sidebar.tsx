@@ -20,7 +20,7 @@ export const DASHBOARD_NAV_ITEMS = [
   { label: "Commitments", href: "/dashboard/tasks", icon: CheckSquare },
   { label: "Client Memory", href: "/dashboard/memory", icon: Brain },
   { label: "AI Twin", href: "/dashboard/twin", icon: Sparkles },
-  { label: "Channels & Chats", href: "/dashboard/telegram", icon: Send },
+  { label: "Connections", href: "/dashboard/telegram", icon: Send },
   { label: "Activity Log", href: "/dashboard/activity", icon: Activity },
   { label: "Settings & Vault", href: "/dashboard/settings", icon: Settings },
 ];

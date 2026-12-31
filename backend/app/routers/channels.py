@@ -128,6 +128,9 @@ async def handle_bot_command(
         text = head.split("@", 1)[0] + (" " + rest if rest else "")
 
     if text.startswith("/start") and chat_type in ("group", "supergroup"):
+        # Native group pairing is handled by the membership update.
+        if text.split()[1:] == ["true"]:
+            return True
         await send_telegram_message(
             chat_id,
             "👋 To connect: open me in a private chat and press Start from your dashboard link.\n"
@@ -166,7 +169,7 @@ async def handle_bot_command(
                     await send_telegram_message(
                         chat_id,
                         f"✅ Connected to TwinLabs account '{linked_user.username}'! TwinLabs is now active.\n\n"
-                        "Add me to any group chat and send a message (or /link) to start extracting tasks & memories.\n\n"
+                        "Choose Select Groups in TwinLabs and add me to a group. Use /link only if the group does not appear.\n\n"
                         "Commands:\n"
                         "/status — see your data\n"
                         "/pause — stop processing\n"

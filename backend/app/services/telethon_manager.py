@@ -162,18 +162,13 @@ class TelethonManager:
             await old.disconnect()
         self._clients[user_id] = client
         self._attach_listener(user_id, client)
-        await self.sync_dialogs(user_id)
+        try:
+            await self.sync_dialogs(user_id)
+        except Exception:
+            logger.warning("Telegram linked but chat sync needs retry for %s", user_id)
         return label
 
-    async def start_qr_login(
-        self,
-        user_id: str,
-        api_id: int | None = None,
-        api_hash: str | None = None,
-    ) -> dict:
-        resolved_id, resolved_hash = self._get_creds(user_id, api_id, api_hash)
-
-        # Cancel any previous pending QR watcher for this user
+    async def _cancel_pending(self, user_id: str) -> None:
         prev = self._pending_qr.pop(user_id, None)
         if prev:
             task = prev.get("task")
@@ -186,6 +181,19 @@ class TelethonManager:
                 except Exception:
                     pass
 
+        phone = self._pending_phone.pop(user_id, None)
+        if phone:
+            await phone["client"].disconnect()
+
+    async def start_qr_login(
+        self,
+        user_id: str,
+        api_id: int | None = None,
+        api_hash: str | None = None,
+    ) -> dict:
+        resolved_id, resolved_hash = self._get_creds(user_id, api_id, api_hash)
+
+        await self._cancel_pending(user_id)
         client = TelegramClient(StringSession(), resolved_id, resolved_hash)
         await client.connect()
         qr_login = await client.qr_login()
@@ -206,11 +214,21 @@ class TelethonManager:
 
         async def _watch_qr():
             try:
-                await qr_login.wait(timeout=180)
+                # Telethon derives the timeout from the actual token expiration.
+                for attempt in range(4):
+                    try:
+                        await qr_login.wait()
+                        break
+                    except asyncio.TimeoutError:
+                        if attempt == 3:
+                            raise
+                        await qr_login.recreate()
+                        state["qr_url"] = qr_login.url
                 label = await self._finalize_connection(user_id, client)
                 state["status"] = "connected"
                 state["qr_url"] = None
                 state["account_label"] = label
+                self._pending_qr.pop(user_id, None)
             except SessionPasswordNeededError:
                 state["status"] = "2fa_required"
                 state["qr_url"] = None
@@ -220,7 +238,12 @@ class TelethonManager:
                 pass
             except Exception as exc:
                 state["status"] = "error"
-                state["error"] = str(exc) or "QR login expired. Please generate a new QR code."
+                state["qr_url"] = None
+                state["error"] = ("QR expired. Generate a new code to continue."
+                                  if isinstance(exc, asyncio.TimeoutError)
+                                  else "Telegram could not finish linking. Try again or use phone login.")
+                if self._clients.get(user_id) is not client:
+                    await client.disconnect()
                 with Session(engine) as session:
                     _upsert_connector(session, user_id=user_id, status="error")
 
@@ -233,27 +256,9 @@ class TelethonManager:
         }
 
     def get_qr_status(self, user_id: str) -> dict:
-        pending = self._pending_qr.get(user_id)
-        if pending:
-            return {
-                "status": pending["status"],
-                "qr_url": pending["qr_url"],
-                "account_label": pending["account_label"],
-                "error": pending["error"],
-            }
-        with Session(engine) as session:
-            row = session.exec(
-                select(UserPersonalConnector).where(
-                    UserPersonalConnector.user_id == user_id,
-                    UserPersonalConnector.provider == PROVIDER,
-                )
-            ).first()
-            return {
-                "status": row.status if row else "disconnected",
-                "qr_url": None,
-                "account_label": row.account_label if row else None,
-                "error": None,
-            }
+        status = self.get_status(user_id)
+        status.pop("configured")
+        return status
 
     async def submit_2fa_password(self, user_id: str, password: str) -> dict:
         pending = self._pending_qr.get(user_id) or self._pending_phone.get(user_id)
@@ -276,6 +281,7 @@ class TelethonManager:
         api_hash: str | None = None,
     ) -> dict:
         resolved_id, resolved_hash = self._get_creds(user_id, api_id, api_hash)
+        await self._cancel_pending(user_id)
         client = TelegramClient(StringSession(), resolved_id, resolved_hash)
         await client.connect()
         sent = await client.send_code_request(phone.strip())
@@ -410,11 +416,18 @@ class TelethonManager:
                 )
             ).first()
             live = user_id in self._clients and self._clients[user_id].is_connected()
-            status = (
-                "connected"
-                if live
-                else (pending["status"] if pending else (row.status if row else "disconnected"))
-            )
+            phone = self._pending_phone.get(user_id)
+            if live:
+                status = "connected"
+            elif pending:
+                status = pending["status"]
+            elif phone and phone["status"] == "2fa_required":
+                status = "2fa_required"
+            elif user_id in self._clients:
+                status = "reconnecting"
+            else:
+                # A database record alone cannot receive new messages.
+                status = "disconnected"
             return {
                 "configured": self.is_configured(user_id),
                 "status": status,

@@ -191,15 +191,14 @@ export default function TelegramDashboardPage() {
                 <Send size={11} className="text-sky-400" />
               </div>
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                Telegram Signal Pipeline
+                Telegram &amp; WhatsApp
               </span>
             </div>
             <h1 className="text-3xl font-semibold tracking-tight text-white">
-              Extraction Pipeline
+              Connections
             </h1>
             <p className="text-sm text-slate-400 mt-1 max-w-lg">
-              Live telemetry of inbound Telegram group messages and voice notes
-              transformed into structured tasks and memories.
+              Link a personal account to choose chats, or add a Telegram bot to a group.
             </p>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
@@ -211,11 +210,6 @@ export default function TelegramDashboardPage() {
               <Play size={12} className="fill-current" />
               36s Setup Guide
             </button>
-            <TelegramConnectButton
-              token={getToken() ?? ""}
-              onConnected={() => setTelegramConnected(true)}
-              onGroupPickerOpened={() => setPollTrigger((n) => n + 1)}
-            />
             <button
               type="button"
               onClick={() => void load(true)}
@@ -239,6 +233,35 @@ export default function TelegramDashboardPage() {
         </div>
       )}
 
+      {/* Personal 1-on-1 Chats & Groups (WhatsApp QR + Telegram MTProto) */}
+      <FadeUp delay={0.07}>
+        <PersonalChatsHub
+          token={getToken() ?? ""}
+          onChanged={() => void load(true)}
+        />
+      </FadeUp>
+
+      {/* 1-Click Telegram Group Picker */}
+      <FadeUp delay={0.08}>
+        <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+          <div>
+            <h2 className="font-semibold text-white">Telegram group bot</h2>
+            <p className="text-sm text-slate-400">For shared groups without a personal login. Members can see the bot.</p>
+          </div>
+            <TelegramConnectButton
+              token={getToken() ?? ""}
+              onConnected={() => setTelegramConnected(true)}
+              onGroupPickerOpened={() => setPollTrigger((n) => n + 1)}
+            />
+        </div>
+        <TelegramGroupPicker
+          token={getToken() ?? ""}
+          telegramConnected={telegramConnected}
+          pollTrigger={pollTrigger}
+        />
+      </FadeUp>
+
+      <h2 className="font-semibold text-white">Telegram activity</h2>
       {/* Stats */}
       <FadeUp delay={0.06}>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -293,34 +316,17 @@ export default function TelegramDashboardPage() {
         </div>
       </FadeUp>
 
-      {/* Personal 1-on-1 Chats & Groups (WhatsApp QR + Telegram MTProto) */}
-      <FadeUp delay={0.07}>
-        <PersonalChatsHub
-          token={getToken() ?? ""}
-          onChanged={() => void load(true)}
-        />
-      </FadeUp>
-
-      {/* 1-Click Telegram Group Picker */}
-      <FadeUp delay={0.08}>
-        <TelegramGroupPicker
-          token={getToken() ?? ""}
-          telegramConnected={telegramConnected}
-          pollTrigger={pollTrigger}
-        />
-      </FadeUp>
-
       {/* Ready banner when empty */}
       {!loading && msgCount === 0 && (
         <FadeUp delay={0.1}>
           <div className="rounded-2xl aurora-panel p-6 space-y-4">
             <p className="text-sm font-semibold text-indigo-300">
-              Pipeline armed — waiting for first Telegram signal
+              No Telegram activity yet
             </p>
             <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
-              Connect Telegram above and add your bot to any group chat (send{" "}
-              <code className="text-emerald-300">/link</code>). Commitments,
-              deadlines, and voice notes will stream through here automatically.
+              For bot setup, press Start in Telegram and choose Select Groups here.
+              If the group is missing, send /link in it. If ordinary messages are missing,
+              check the bot privacy settings.
             </p>
             <div className="flex items-center gap-2.5 pt-1 flex-wrap">
               {[

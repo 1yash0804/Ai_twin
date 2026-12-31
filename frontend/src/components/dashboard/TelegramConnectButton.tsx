@@ -116,7 +116,7 @@ export function TelegramConnectButton({
           <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
             <CheckCircle2 size={14} />
             <span className="text-xs font-mono font-semibold">
-              Telegram Connected
+              Bot linked
             </span>
           </div>
           <button
@@ -148,7 +148,7 @@ export function TelegramConnectButton({
         className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-[#070708] text-xs font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-60"
       >
         <Send size={13} />
-        {loading ? "Opening Telegram..." : "Connect Telegram"}
+        {loading ? "Opening Telegram..." : "Link Telegram bot"}
         <ExternalLink size={11} className="opacity-70" />
       </button>
 
