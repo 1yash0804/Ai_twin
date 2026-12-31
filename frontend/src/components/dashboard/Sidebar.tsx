@@ -48,6 +48,7 @@ export default function Sidebar() {
               key={item.href}
               aria-current={isActive ? "page" : undefined}
               href={item.href}
+              prefetch={false}
               className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all duration-150 font-medium text-sm group ${
                 isActive
                   ? "bg-gradient-to-r from-indigo-500/15 via-white/[0.06] to-transparent text-white border border-white/12 shadow-sm"

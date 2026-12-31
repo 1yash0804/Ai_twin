@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Circle, Plus, RefreshCw, Send, Sparkles } from "lucide-react";
-import { fetchMeTasks, fetchMeMemories, fetchMeProfile, updateTask, type Task, type Memory } from "@/lib/api";
+import { fetchMeTasks, fetchMeMemories, updateTask, type Task, type Memory } from "@/lib/api";
 import { getToken } from "@/lib/auth";
 import { getLocalMemories, getLocalTasks, syncVaultFromServer, updateLocalTask } from "@/lib/vault";
 
@@ -12,38 +12,80 @@ const link = "inline-flex items-center gap-2 text-sm font-medium text-indigo-300
 const recent = (a: { created_at: string }, b: { created_at: string }) =>
   Date.parse(b.created_at) - Date.parse(a.created_at);
 
+// Share only in-flight work during repeated mounts. Never persist private rows.
+function loadHome(token: string) {
+  const tasks = fetchMeTasks(token);
+  const notes = fetchMeMemories(token, 3);
+  const vault = syncVaultFromServer(token).catch(() => null);
+  const localTasks = vault.then(() => getLocalTasks());
+  const localNotes = vault.then(() => getLocalMemories());
+  return { tasks, notes, localTasks, localNotes };
+}
+
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [notes, setNotes] = useState<Memory[]>([]);
-  const [linked, setLinked] = useState<boolean | null>(null);
+  const [vaultBusy, setVaultBusy] = useState(true);
+  const [notesBusy, setNotesBusy] = useState(true);
+  const [notesError, setNotesError] = useState(false);
+  const active = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState(true);
   const [saving, setSaving] = useState<number | null>(null);
   const [undo, setUndo] = useState<Task | null>(null);
   const [error, setError] = useState("");
   const [date, setDate] = useState("");
 
-  const reload = useCallback(async () => {
+  const pending = useRef<ReturnType<typeof loadHome> | null>(null);
+  const reload = useCallback(() => {
     const token = getToken();
     if (!token) return;
     setBusy(true);
     setError("");
-    try {
-      await syncVaultFromServer(token).catch(() => null);
-      const [remote, local, memories, saved, profile] = await Promise.all([
-        fetchMeTasks(token), getLocalTasks(), fetchMeMemories(token), getLocalMemories(),
-        fetchMeProfile(token).catch(() => null)
-      ]);
-      setTasks([...local, ...remote].sort(recent));
-      setNotes([...saved, ...memories].sort(recent).slice(0, 3));
-      setLinked(profile?.telegram_connected ?? null);
-    } catch {
-      setError("Could not refresh your workspace. Try the refresh button above.");
-    } finally { setBusy(false); }
+    setNotesError(false);
+    setNotesBusy(true);
+    setVaultBusy(true);
+    active.current?.abort();
+    const controller = new AbortController();
+    active.current = controller;
+    const current = () => !controller.signal.aborted && token === getToken();
+    const request = pending.current ??= loadHome(token);
+    const { tasks, notes, localTasks, localNotes } = request;
+
+    // Display remote rows immediately even if the encrypted vault is still syncing.
+    void tasks.then(rows => {
+      if (current()) {
+        setTasks(prev => [...prev.filter(t => t.id < 0), ...rows].sort(recent));
+        setBusy(false);
+      }
+    }, () => {
+      if (current()) {
+        setError("Could not load online tasks. Refresh to retry.");
+        setBusy(false);
+      }
+    });
+    void localTasks.then(rows => {
+      if (current()) {
+        setTasks(prev => [...rows, ...prev.filter(t => t.id >= 0)].sort(recent));
+        setVaultBusy(false);
+      }
+    });
+    void Promise.allSettled([notes, localNotes]).then(([remote, local]) => {
+      if (!current()) return;
+      const saved = local.status === "fulfilled" ? local.value : [];
+      const online = remote.status === "fulfilled" ? remote.value : [];
+      setNotes([...saved, ...online].sort(recent).slice(0, 3));
+      setNotesError(remote.status === "rejected" || local.status === "rejected");
+      setNotesBusy(false);
+    });
+    void Promise.allSettled([tasks, localTasks]).then(() => {
+      if (pending.current === request) pending.current = null;
+    });
   }, []);
 
   useEffect(() => {
     setDate(new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}));
-    void reload();
+    reload();
+    return () => { active.current?.abort(); };
   }, [reload]);
 
   async function change(task: Task, restore = false) {
@@ -70,7 +112,7 @@ export default function Home() {
           <h1 className="text-3xl font-semibold tracking-tight">Home</h1>
         </div>
         <div className="flex items-center gap-3">
-          <button aria-label="Refresh dashboard" title="Refresh" disabled={busy || saving !== null} onClick={reload}
+          <button aria-label="Refresh dashboard" title="Refresh" disabled={busy || vaultBusy || saving !== null} onClick={reload}
             className="p-3 rounded-xl border border-white/10 text-slate-300 hover:bg-white/10">
             <RefreshCw size={16} className={busy ? "animate-spin" : ""}/>
           </button>
@@ -87,16 +129,16 @@ export default function Home() {
             <Link className={link} href="/dashboard/tasks">View all <ArrowRight size={14}/></Link>
           </div>
           {undo && <div role="status" className="flex justify-between bg-emerald-400/10 p-4 text-sm text-emerald-200">Task completed
-            <button disabled={saving !== null || busy} className="underline" onClick={()=>change(undo,true)}>Undo</button>
+            <button disabled={saving !== null || busy || (vaultBusy && undo.id < 0)} className="underline" onClick={()=>change(undo,true)}>Undo</button>
           </div>}
-          {busy ? <p className="p-6 text-slate-400">Loading tasks...</p> : !error && !open.length ?
+          {(busy || vaultBusy) && !tasks.length ? <p className="p-6 text-slate-400">Loading tasks...</p> : !error && !open.length ?
             <div className="px-6 py-12 text-center">
               <Check className="mx-auto text-emerald-300 mb-3"/>
               <p className="font-medium">No open tasks</p>
               <p className="text-sm text-slate-400 mt-2">Add a task or capture one from a connected chat.</p>
             </div> : open.slice(0,7).map(t=>(
               <div key={t.id} className="flex gap-2 px-3 py-4 border-b last:border-0 border-white/5">
-                <button disabled={saving !== null} onClick={()=>change(t)} title="Mark done"
+                <button disabled={saving !== null || busy || (vaultBusy && t.id < 0)} onClick={()=>change(t)} title="Mark done"
                   aria-label={"Complete " + (t.title || t.description)} className="p-2 self-start text-slate-400 hover:text-emerald-300">
                   <Circle size={19}/>
                 </button>
@@ -120,12 +162,14 @@ export default function Home() {
             <h2 className="px-5 pt-5 font-semibold">Recent memories</h2>
             <div className="px-5 divide-y divide-white/10 text-sm leading-6 text-slate-300">
               {notes.map(n=><p key={n.id} className="py-3 break-words line-clamp-3">{n.text.replace(/^\[[A-Z_ ]+\]\s*/, "")}</p>)}
-              {!busy && !error && !notes.length && <p className="pt-3">Details saved from your chats will appear here.</p>}
+              {notesBusy && !notes.length && <p className="pt-3">Loading memories...</p>}
+              {notesError && <p className="pt-3">Some memories could not load.</p>}
+              {!notesBusy && !notesError && !notes.length && <p className="pt-3">Details saved from your chats will appear here.</p>}
             </div>
             <Link href="/dashboard/memory" className={link+" p-5"}>All memories <ArrowRight size={14}/></Link>
           </section>
           <Link href="/dashboard/telegram" className="flex items-center gap-3 p-4 text-sm text-slate-300 hover:text-white">
-            <Send size={17} className="text-sky-300"/>{linked ? "Manage connected chats" : "Telegram & WhatsApp"}<ArrowRight size={15} className="ml-auto"/>
+            <Send size={17} className="text-sky-300"/>Manage connections<ArrowRight size={15} className="ml-auto"/>
           </Link>
         </div>
       </div>

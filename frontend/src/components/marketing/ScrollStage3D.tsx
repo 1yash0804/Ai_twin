@@ -228,6 +228,17 @@ function InteractiveOutputCards() {
 }
 
 export default function ScrollStage3D() {
+  const [scene, setScene] = useState<"desktop" | "mobile" | null>(null);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const update = () => setScene(wide.matches ? "desktop" : "mobile");
+    const frame = requestAnimationFrame(update);
+    wide.addEventListener("change", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      wide.removeEventListener("change", update);
+    };
+  }, []);
   const stageRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
   const mouseRef = useRef({ x: 0, y: 0 });
@@ -325,10 +336,10 @@ export default function ScrollStage3D() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 z-0 pointer-events-none"
             >
-              <TwinScene3D
+              {scene === "desktop" && <TwinScene3D
                 scrollProgressRef={scrollProgressRef}
                 mouseRef={mouseRef}
-              />
+              />}
             </motion.div>
 
             {/* Minimal Chapter Progress Rail (right edge) */}
@@ -494,7 +505,7 @@ export default function ScrollStage3D() {
       {/* ── MOBILE: Clean Touch-Friendly Fallback ── */}
       <div className="md:hidden bg-[#070708] pt-24 pb-16 px-6 space-y-16">
         <div className="space-y-5">
-          <div className="h-48 w-full"><MobileOrb /></div>
+          <div className="h-48 w-full">{scene === "mobile" && <MobileOrb />}</div>
           <h1 className="text-4xl font-semibold tracking-tight leading-[1.06] text-white">
             Your chats are noise.
             <br />

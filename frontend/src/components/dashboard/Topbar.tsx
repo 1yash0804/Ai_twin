@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Bell,
   Brain,
@@ -112,13 +111,9 @@ function Navigation() {
 
             </button>
 
-            <AnimatePresence>
+            <>
               {bellOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.97 }}
-                  transition={{ duration: 0.15 }}
+                <div
                   className="absolute right-0 mt-2 w-80 rounded-2xl aurora-panel border border-white/15 overflow-hidden shadow-2xl z-40"
                 >
                   <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
@@ -169,9 +164,9 @@ function Navigation() {
                       ))
                     )}
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            </>
           </div>
 
           <button
@@ -206,20 +201,13 @@ function Navigation() {
       </header>
 
       {/* Mobile Slide-Over Navigation Drawer */}
-      <AnimatePresence>
+      <>
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
             className="fixed inset-0 z-50 lg:hidden bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           >
-            <motion.aside
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            <aside
               onClick={(e) => e.stopPropagation()}
               className="w-72 h-full bg-[#080A0F] border-r border-white/10 flex flex-col"
             >
@@ -257,10 +245,10 @@ function Navigation() {
                   );
                 })}
               </nav>
-            </motion.aside>
-          </motion.div>
+            </aside>
+          </div>
         )}
-      </AnimatePresence>
+      </>
     </>
   );
 }

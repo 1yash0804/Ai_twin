@@ -296,8 +296,9 @@ export async function createTask(
   return parseJson<Task>(response);
 }
 
-export async function fetchMeMemories(token: string): Promise<Memory[]> {
-  const response = await fetchWithTimeout(`${API_BASE_URL}/me/memories`, {
+export async function fetchMeMemories(token: string, limit?: number): Promise<Memory[]> {
+  const query = limit ? "?limit=" + limit : "";
+  const response = await fetchWithTimeout(`${API_BASE_URL}/me/memories${query}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });

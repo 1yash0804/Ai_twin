@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
@@ -255,21 +254,13 @@ export default function CommandPalette() {
   };
 
   return (
-    <AnimatePresence>
+    <>
       {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+        <div
           className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/70 backdrop-blur-md"
           onClick={() => setOpen(false)}
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          <div
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleListKey}
             className="w-full max-w-xl rounded-2xl overflow-hidden aurora-panel border border-white/15 shadow-2xl"
@@ -361,9 +352,9 @@ export default function CommandPalette() {
               <span>↑↓ Navigate · ↵ Open</span>
               <span className="text-emerald-400/90">Obsidian Command</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }
