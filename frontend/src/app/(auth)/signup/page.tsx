@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Mark from "@/components/TwinMark";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -72,28 +73,17 @@ export default function SignupPage() {
   };
 
   const inputCls =
-    "w-full bg-[#06070A] border border-white/10 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-400/60 transition-colors text-white placeholder-slate-500 text-sm font-medium";
+    "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 outline-none focus:border-sky-400/60 transition-colors text-slate-950 placeholder-slate-500 text-sm font-medium";
 
   return (
-    <div className="relative min-h-screen bg-[#111118] text-white flex items-center justify-center p-6 overflow-hidden">
-
-
-
-        <div className="relative z-10 w-full max-w-md overflow-hidden bg-[#1b1a25] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
-          <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
-
-          {/* Header */}
+    <div className="relative min-h-screen sky-auth flex items-center justify-center px-4 py-8">
+        <div className="relative z-10 w-full max-w-md overflow-hidden sky-auth-card p-6 sm:p-9">
           <div className="text-center mb-6 space-y-2">
-            <Link
-              href="/"
-              className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-[#c8bfff] hover:opacity-80 transition-opacity"
-            >
-              TwinLabs
-            </Link>
-            <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+            <Link href="/" className="sky-brand mb-4"><Mark/>TwinLabs</Link>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-tight">
               {step === 1 ? "Create your account" : "Verify your email"}
             </h1>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               {step === 1
                 ? "Choose which chats to connect after signing up."
                 : `Enter the 6-digit code sent to ${email}.`}
@@ -101,7 +91,7 @@ export default function SignupPage() {
           </div>
 
           {step === 1 && (
-            <div className="grid grid-cols-2 p-1 mb-6 rounded-xl bg-[#06070A] border border-white/10">
+            <div className="grid grid-cols-2 p-1 mb-6 rounded-xl bg-slate-50 border border-slate-200">
               <button
                 type="button"
                 onClick={() => {
@@ -110,8 +100,8 @@ export default function SignupPage() {
                 }}
                 className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                   mode === "otp"
-                    ? "bg-white text-[#06070A]"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <MailCheck size={13} /> Email code
@@ -124,8 +114,8 @@ export default function SignupPage() {
                 }}
                 className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
                   mode === "instant"
-                    ? "bg-white text-[#06070A]"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <Zap size={13} /> Instant Setup
@@ -139,7 +129,7 @@ export default function SignupPage() {
                 <div
                   key={s}
                   className={`flex-1 h-1 rounded-full transition-all duration-300 ${
-                    s <= step ? "bg-emerald-400" : "bg-white/10"
+                    s <= step ? "bg-emerald-400" : "bg-slate-100"
                   }`}
                 />
               ))}
@@ -149,7 +139,7 @@ export default function SignupPage() {
           {step === 1 && (
             <form className="space-y-4" onSubmit={handlePrimarySubmit}>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+                <label className="text-[11px] font-mono text-slate-600 uppercase tracking-widest">
                   Username
                 </label>
                 <input
@@ -162,7 +152,7 @@ export default function SignupPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+                <label className="text-[11px] font-mono text-slate-600 uppercase tracking-widest">
                   Email
                 </label>
                 <input
@@ -175,7 +165,7 @@ export default function SignupPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+                <label className="text-[11px] font-mono text-slate-600 uppercase tracking-widest">
                   Password
                 </label>
                 <input
@@ -189,7 +179,7 @@ export default function SignupPage() {
               </div>
 
               {error && (
-                <p className="text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
+                <p className="text-xs font-medium text-rose-800 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
                   {error}
                 </p>
               )}
@@ -197,7 +187,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
+                className="w-full sky-action font-semibold text-sm py-3.5 rounded-xl  transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
               >
                 {loading
                   ? mode === "instant"
@@ -213,7 +203,7 @@ export default function SignupPage() {
           {step === 2 && (
             <form className="space-y-5" onSubmit={handleVerifyOtp}>
               <div className="space-y-1.5">
-                <label className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+                <label className="text-[11px] font-mono text-slate-600 uppercase tracking-widest">
                   Verification Code
                 </label>
                 <input
@@ -224,12 +214,12 @@ export default function SignupPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   required
-                  className="w-full bg-[#06070A] border border-white/10 rounded-xl px-5 py-4 outline-none focus:border-emerald-400/60 transition-colors text-white font-mono font-bold text-2xl tracking-[0.5em] text-center"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-5 py-4 outline-none focus:border-emerald-400/60 transition-colors text-slate-950 font-mono font-bold text-2xl tracking-[0.5em] text-center"
                 />
               </div>
 
               {error && (
-                <p className="text-xs font-medium text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
+                <p className="text-xs font-medium text-rose-800 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2">
                   {error}
                 </p>
               )}
@@ -237,7 +227,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="w-full bg-[#d2caff] text-[#211945] font-semibold text-sm py-3.5 rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sky-action font-semibold text-sm py-3.5 rounded-xl  transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Verifying..." : "Create Account"}
               </button>
@@ -249,18 +239,18 @@ export default function SignupPage() {
                   setError(null);
                   setOtp("");
                 }}
-                className="w-full text-xs font-mono text-slate-400 hover:text-white transition-colors"
+                className="w-full text-xs font-mono text-slate-600 hover:text-slate-950 transition-colors"
               >
                 ← Back and resend
               </button>
             </form>
           )}
 
-          <p className="text-center mt-7 text-xs text-slate-400">
+          <p className="text-center mt-7 text-xs text-slate-600">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-white font-semibold hover:underline"
+              className="text-slate-950 font-semibold hover:underline"
             >
               Sign in
             </Link>

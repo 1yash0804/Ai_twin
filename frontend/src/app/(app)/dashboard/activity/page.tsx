@@ -41,10 +41,10 @@ function formatTime(iso: string): string {
 }
 
 const TAG_STYLES: Record<string, string> = {
-  GOAL: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
-  PREFERENCE: "bg-amber-500/15 text-amber-300 border-amber-400/30",
-  "PERSONAL FACT": "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
-  COMMITMENT: "bg-rose-500/15 text-rose-300 border-rose-400/30",
+  GOAL: "bg-sky-500/15 text-sky-800 border-sky-400/30",
+  PREFERENCE: "bg-amber-500/15 text-amber-800 border-amber-400/30",
+  "PERSONAL FACT": "bg-emerald-500/15 text-emerald-800 border-emerald-400/30",
+  COMMITMENT: "bg-rose-500/15 text-rose-800 border-rose-400/30",
 };
 
 function ActivityCard({ item, index }: { item: ActivityItem; index: number }) {
@@ -62,62 +62,62 @@ function ActivityCard({ item, index }: { item: ActivityItem; index: number }) {
   return (
     <FadeUp delay={Math.min(index * 0.05, 0.25)}>
       <div className="relative pl-16 pb-7 last:pb-0">
-        <div className="absolute top-7 left-[25px] bottom-0 w-px bg-white/10" />
+        <div className="absolute top-7 left-[25px] bottom-0 w-px bg-slate-100" />
 
         <div
           className={`absolute top-0 left-0 w-13 h-13 rounded-2xl z-10 flex items-center justify-center border ${
             isMemory
-              ? "bg-indigo-500/10 border-indigo-400/30"
+              ? "bg-sky-500/10 border-sky-400/30"
               : "bg-amber-500/10 border-amber-400/30"
           }`}
         >
           {isTelegram ? (
-            <Send size={18} className="text-sky-400" />
+            <Send size={18} className="text-sky-800" />
           ) : isMemory ? (
-            <Brain size={18} className="text-indigo-400" />
+            <Brain size={18} className="text-sky-800" />
           ) : (
-            <CheckSquare size={18} className="text-amber-400" />
+            <CheckSquare size={18} className="text-amber-800" />
           )}
         </div>
 
-        <div className="rounded-2xl aurora-card p-5">
+        <div className="rounded-2xl sky-control p-5">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2 flex-1 min-w-0">
-              <p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-slate-600">
                 {isMemory ? "Memory captured" : "Commitment extracted"}
               </p>
-              <p className="text-base font-medium leading-snug text-white">
+              <p className="text-base font-medium leading-snug text-slate-950">
                 {clean || "Activity recorded"}
               </p>
 
               <div className="flex items-center flex-wrap gap-2 pt-0.5">
                 {tag && (
                   <span
-                    className={`text-[9px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
+                    className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
                       TAG_STYLES[tag] ??
-                      "bg-white/[0.06] text-slate-300 border-white/10"
+                      "bg-slate-100 text-slate-700 border-slate-200"
                     }`}
                   >
                     {tag}
                   </span>
                 )}
                 {sender ? (
-                  <span className="text-[11px] font-mono flex items-center gap-1 text-slate-400">
+                  <span className="text-[11px] font-mono flex items-center gap-1 text-slate-600">
                     <MessageCircle size={10} />
                     {sender}
                     {group ? ` in ${group}` : ""}
                   </span>
                 ) : (
-                  <span className="text-[11px] font-mono uppercase tracking-wide text-slate-500">
+                  <span className="text-[11px] font-mono uppercase tracking-wide text-slate-600">
                     {item.source || "system"}
                   </span>
                 )}
                 {item.type === "task" && item.status && (
                   <span
-                    className={`text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border ${
+                    className={`text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border ${
                       item.status === "pending"
-                        ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
-                        : "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                        ? "bg-amber-500/15 text-amber-800 border-amber-400/30"
+                        : "bg-emerald-500/15 text-emerald-800 border-emerald-400/30"
                     }`}
                   >
                     {item.status}
@@ -127,22 +127,22 @@ function ActivityCard({ item, index }: { item: ActivityItem; index: number }) {
             </div>
 
             <div className="text-right shrink-0 space-y-2">
-              <p className="text-[11px] font-mono text-slate-500">
+              <p className="text-[11px] font-mono text-slate-600">
                 {formatTime(item.created_at)}
               </p>
               <div
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border ${
                   isMemory
-                    ? "bg-indigo-500/10 text-indigo-300 border-indigo-400/25"
-                    : "bg-amber-500/10 text-amber-300 border-amber-400/25"
+                    ? "bg-sky-500/10 text-sky-800 border-sky-400/25"
+                    : "bg-amber-500/10 text-amber-800 border-amber-400/25"
                 }`}
               >
                 <div
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isMemory ? "bg-indigo-400" : "bg-amber-400"
+                    isMemory ? "bg-sky-400" : "bg-amber-400"
                   }`}
                 />
-                <span className="text-[9px] font-mono uppercase tracking-widest">
+                <span className="text-[11px] font-mono uppercase tracking-widest">
                   {item.type}
                 </span>
               </div>
@@ -187,13 +187,13 @@ export default function ActivityLogPage() {
   const memoryCount = filtered.filter((a) => a.type === "memory").length;
 
   return (
-    <div className="min-h-full p-6 lg:p-8 space-y-7">
+    <div className="min-h-full p-4 sm:p-8 space-y-7">
       <FadeUp>
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-white">
-            Activity Log
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
+            Activity
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Chronological timeline of tasks and memories extracted across your
             channels.
           </p>
@@ -202,19 +202,19 @@ export default function ActivityLogPage() {
 
       <FadeUp delay={0.06}>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl aurora-card">
-            <CheckSquare size={15} className="text-amber-400" />
-            <span className="text-sm font-mono font-bold text-white">
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl sky-control">
+            <CheckSquare size={15} className="text-amber-800" />
+            <span className="text-sm font-mono font-bold text-slate-950">
               {taskCount}
             </span>
-            <span className="text-xs text-slate-400">tasks</span>
+            <span className="text-xs text-slate-600">tasks</span>
           </div>
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl aurora-card">
-            <Brain size={15} className="text-indigo-400" />
-            <span className="text-sm font-mono font-bold text-white">
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl sky-control">
+            <Brain size={15} className="text-sky-800" />
+            <span className="text-sm font-mono font-bold text-slate-950">
               {memoryCount}
             </span>
-            <span className="text-xs text-slate-400">memories</span>
+            <span className="text-xs text-slate-600">memories</span>
           </div>
         </div>
       </FadeUp>
@@ -224,21 +224,21 @@ export default function ActivityLogPage() {
           <div className="pl-16 space-y-6">
             {[...Array(3)].map((_, i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-13 h-13 rounded-2xl bg-white/[0.05] animate-pulse shrink-0" />
-                <div className="flex-1 rounded-2xl bg-white/[0.05] animate-pulse h-24" />
+                <div className="w-13 h-13 rounded-2xl bg-slate-100 animate-pulse shrink-0" />
+                <div className="flex-1 rounded-2xl bg-slate-100 animate-pulse h-24" />
               </div>
             ))}
           </div>
         )}
 
         {!loading && error && (
-          <div className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl px-4 py-3">
+          <div className="text-xs text-rose-800 bg-rose-500/10 border border-rose-500/25 rounded-xl px-4 py-3">
             {error}
           </div>
         )}
 
         {!loading && !error && filtered.length === 0 && (
-          <div className="rounded-2xl aurora-panel p-12 text-center text-sm text-slate-400">
+          <div className="rounded-2xl sky-panel p-12 text-center text-sm text-slate-600">
             No activity yet — connect Telegram or WhatsApp to begin capturing.
           </div>
         )}

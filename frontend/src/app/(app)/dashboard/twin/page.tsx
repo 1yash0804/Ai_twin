@@ -49,11 +49,11 @@ function parseMemoryTag(text: string): { tag: string; body: string } {
 }
 
 const TAG_COLORS: Record<string, string> = {
-  GOAL: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
-  PREFERENCE: "bg-amber-500/15 text-amber-300 border-amber-400/30",
-  COMMITMENT: "bg-rose-500/15 text-rose-300 border-rose-400/30",
-  "PERSONAL FACT": "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
-  MEMORY: "bg-sky-500/15 text-sky-300 border-sky-400/30",
+  GOAL: "bg-sky-500/15 text-sky-800 border-sky-400/30",
+  PREFERENCE: "bg-amber-500/15 text-amber-800 border-amber-400/30",
+  COMMITMENT: "bg-rose-500/15 text-rose-800 border-rose-400/30",
+  "PERSONAL FACT": "bg-emerald-500/15 text-emerald-800 border-emerald-400/30",
+  MEMORY: "bg-sky-500/15 text-sky-800 border-sky-400/30",
 };
 
 const STARTER_PROMPTS = [
@@ -236,23 +236,15 @@ export default function TwinPage() {
   const pendingCount = tasks.length;
 
   return (
-    <div className="min-h-full p-6 lg:p-8">
+    <div className="min-h-full p-4 sm:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <FadeUp>
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-5 h-5 rounded-md bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center">
-                <Brain size={11} className="text-indigo-400" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                Personal Intelligence Core
-              </span>
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white mb-1">
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950 mb-1">
               Ask Twin
             </h1>
-            <p className="text-sm text-slate-400 max-w-xl">
+            <p className="text-sm text-slate-600 max-w-xl">
               Ask about your tasks, find a saved detail or draft a reply.
             </p>
           </div>
@@ -264,14 +256,14 @@ export default function TwinPage() {
             {/* Chat Window */}
             <FadeUp delay={0.08}>
               <div
-                className="rounded-2xl aurora-panel flex flex-col overflow-hidden"
+                className="rounded-2xl sky-panel flex flex-col overflow-hidden"
                 style={{ height: "clamp(420px, 65dvh, 750px)" }}
               >
                 {/* Chat Header */}
-                <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#06070A]/40">
+                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                   <div className="flex items-center gap-2">
-                    <Sparkles size={13} className="text-indigo-400" />
-                    <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                    <Sparkles size={13} className="text-sky-800" />
+                    <span className="text-xs font-mono uppercase tracking-wider text-slate-700">
                       Conversation
                     </span>
                   </div>
@@ -280,14 +272,14 @@ export default function TwinPage() {
                       <button
                         type="button"
                         onClick={() => setMessages([])}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-rose-400 transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-600 hover:text-rose-800 transition-colors"
                       >
                         <Trash2 size={11} /> Clear
                       </button>
                     )}
                     <div className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span className="text-[10px] font-mono text-emerald-400 uppercase">
+                      <span className="text-[11px] font-mono text-emerald-800 uppercase">
                         Groq Llama 3.1
                       </span>
                     </div>
@@ -298,14 +290,14 @@ export default function TwinPage() {
                 <div className="flex-1 overflow-y-auto p-5 space-y-4">
                   {messages.length === 0 && (
                     <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
-                      <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center">
-                        <Brain size={22} className="text-indigo-400" />
+                      <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
+                        <Brain size={22} className="text-sky-800" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-white mb-1">
+                        <p className="text-sm font-semibold text-slate-950 mb-1">
                           Ask your twin anything
                         </p>
-                        <p className="text-xs text-slate-400 max-w-sm">
+                        <p className="text-xs text-slate-600 max-w-sm">
                           Query deadlines across groups, recall client preferences,
                           or draft replies in your exact voice.
                         </p>
@@ -316,7 +308,7 @@ export default function TwinPage() {
                             key={p}
                             type="button"
                             onClick={() => void sendMessage(p)}
-                            className="text-xs font-medium px-3 py-1.5 rounded-xl bg-[#10131C] hover:bg-[#161B26] border border-white/10 hover:border-indigo-400/40 text-slate-300 hover:text-white transition-all"
+                            className="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-100 border border-slate-200 hover:border-sky-400/40 text-slate-700 hover:text-slate-950 transition-all"
                           >
                             {p}
                           </button>
@@ -337,16 +329,16 @@ export default function TwinPage() {
                         }`}
                       >
                         {msg.role === "assistant" && (
-                          <div className="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center shrink-0 mt-0.5">
-                            <Bot size={13} className="text-indigo-300" />
+                          <div className="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/35 flex items-center justify-center shrink-0 mt-0.5">
+                            <Bot size={13} className="text-sky-800" />
                           </div>
                         )}
 
                         <div
                           className={`group relative max-w-[80%] rounded-2xl px-4 py-3 ${
                             msg.role === "user"
-                              ? "bg-white text-[#06070A] rounded-tr-sm"
-                              : "bg-[#10131C] border border-white/10 text-slate-100 rounded-tl-sm"
+                              ? "bg-black text-white rounded-tr-sm"
+                              : "bg-slate-50 border border-slate-200 text-slate-950 rounded-tl-sm"
                           }`}
                         >
                           <p className="text-sm leading-relaxed whitespace-pre-wrap">
@@ -354,10 +346,10 @@ export default function TwinPage() {
                           </p>
                           <div className="flex items-center justify-between gap-3 mt-1.5">
                             <p
-                              className={`text-[10px] font-mono ${
+                              className={`text-[11px] font-mono ${
                                 msg.role === "user"
-                                  ? "text-slate-500"
-                                  : "text-slate-500"
+                                  ? "text-slate-300"
+                                  : "text-slate-600"
                               }`}
                             >
                               {msg.timestamp.toLocaleTimeString("en-US", {
@@ -369,11 +361,11 @@ export default function TwinPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCopyMsg(msg)}
-                                className="opacity-70 hover:opacity-100 inline-flex items-center gap-1 text-[10px] font-mono text-slate-400 hover:text-white transition-opacity"
+                                className="opacity-70 hover:opacity-100 inline-flex items-center gap-1 text-[11px] font-mono text-slate-600 hover:text-slate-950 transition-opacity"
                               >
                                 {copiedId === msg.id ? (
                                   <>
-                                    <Check size={10} className="text-emerald-400" />{" "}
+                                    <Check size={10} className="text-emerald-800" />{" "}
                                     Copied
                                   </>
                                 ) : (
@@ -387,8 +379,8 @@ export default function TwinPage() {
                         </div>
 
                         {msg.role === "user" && (
-                          <div className="w-7 h-7 rounded-lg bg-white/[0.08] border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                            <User size={13} className="text-slate-300" />
+                          <div className="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 mt-0.5">
+                            <User size={13} className="text-slate-700" />
                           </div>
                         )}
                       </motion.div>
@@ -402,9 +394,9 @@ export default function TwinPage() {
                       className="flex gap-3 justify-start"
                     >
                       <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center shrink-0">
-                        <Bot size={13} className="text-emerald-300" />
+                        <Bot size={13} className="text-emerald-800" />
                       </div>
-                      <div className="bg-[#10131C] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3">
+                      <div className="bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-sm px-4 py-3">
                         <div className="flex gap-1.5 items-center h-4">
                           {[0, 1, 2].map((i) => (
                             <motion.div
@@ -427,7 +419,7 @@ export default function TwinPage() {
                 </div>
 
                 {/* Input Bar */}
-                <div className="p-4 border-t border-white/10 bg-[#06070A]/50">
+                <div className="p-4 border-t border-slate-200 bg-slate-50">
                   <div className="flex gap-3 items-end">
                     <textarea
                       ref={inputRef}
@@ -436,19 +428,19 @@ export default function TwinPage() {
                       onKeyDown={handleKeyDown}
                       placeholder="Ask your twin anything..."
                       rows={1}
-                      className="flex-1 resize-none rounded-xl px-4 py-3 text-sm outline-none border bg-[#0B0D13] border-white/10 focus:border-indigo-400/60 text-white placeholder-slate-500 max-h-32 overflow-y-auto transition-colors"
+                      className="flex-1 resize-none rounded-xl px-4 py-3 text-sm outline-none border bg-slate-50 border-slate-200 focus:border-sky-400/60 text-slate-950 placeholder-slate-500 max-h-32 overflow-y-auto transition-colors"
                       style={{ minHeight: "44px" }}
                     />
                     <motion.button
                       whileTap={{ scale: 0.96 }}
                       onClick={() => void sendMessage()}
                       disabled={!input.trim() || sending}
-                      className="w-11 h-11 rounded-xl bg-white text-[#06070A] flex items-center justify-center hover:bg-slate-200 disabled:opacity-35 disabled:cursor-not-allowed transition-colors shrink-0"
+                      className="w-11 h-11 rounded-xl sky-action flex items-center justify-center  disabled:opacity-35 disabled:cursor-not-allowed transition-colors shrink-0"
                     >
                       <Send size={15} />
                     </motion.button>
                   </div>
-                  <p className="text-[10px] font-mono text-slate-500 mt-2 text-center">
+                  <p className="text-[11px] font-mono text-slate-600 mt-2 text-center">
                     Enter to send · Shift+Enter for new line
                   </p>
                 </div>
@@ -460,19 +452,19 @@ export default function TwinPage() {
           <div className="flex flex-col gap-4">
             {/* Document Upload Brain Card */}
             <FadeUp delay={0.08}>
-              <div className="rounded-2xl aurora-panel p-5 space-y-3.5">
+              <div className="rounded-2xl sky-panel p-5 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileUp size={15} className="text-emerald-400" />
-                    <span className="text-sm font-semibold text-white">
+                    <FileUp size={15} className="text-emerald-800" />
+                    <span className="text-sm font-semibold text-slate-950">
                       Feed Document Brain
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-slate-600">
                     PDF / TXT · 10MB
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Upload lecture notes, pitch decks, or client briefs to index them
                   into your twin&apos;s vector memory.
                 </p>
@@ -481,7 +473,7 @@ export default function TwinPage() {
                   type="button"
                   disabled={uploadingDoc}
                   onClick={() => docInputRef.current?.click()}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-300 transition-colors disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-semibold text-emerald-800 transition-colors disabled:opacity-50"
                 >
                   <FileUp size={14} />
                   {uploadingDoc ? "Uploading & Queueing..." : "Upload PDF or TXT"}
@@ -498,8 +490,8 @@ export default function TwinPage() {
                   <div
                     className={`flex items-start gap-2 text-xs rounded-xl p-2.5 border ${
                       docStatus.type === "ok"
-                        ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
-                        : "bg-rose-500/10 border-rose-500/25 text-rose-300"
+                        ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-800"
+                        : "bg-rose-500/10 border-rose-500/25 text-rose-800"
                     }`}
                   >
                     {docStatus.type === "ok" ? (
@@ -515,13 +507,13 @@ export default function TwinPage() {
 
             {/* Active Memories */}
             <FadeUp delay={0.12}>
-              <div className="rounded-2xl aurora-panel overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-white/10 flex items-center gap-2">
-                  <Brain size={13} className="text-indigo-400" />
-                  <span className="text-sm font-semibold text-white">
+              <div className="rounded-2xl sky-panel overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2">
+                  <Brain size={13} className="text-sky-800" />
+                  <span className="text-sm font-semibold text-slate-950">
                     Active Context
                   </span>
-                  <span className="ml-auto text-xs font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">
+                  <span className="ml-auto text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                     {memories.length}
                   </span>
                 </div>
@@ -530,11 +522,11 @@ export default function TwinPage() {
                     [...Array(3)].map((_, i) => (
                       <div
                         key={i}
-                        className="h-12 bg-white/[0.04] rounded-xl animate-pulse"
+                        className="h-12 bg-slate-100 rounded-xl animate-pulse"
                       />
                     ))}
                   {!loading && memories.length === 0 && (
-                    <p className="text-xs text-slate-500 text-center py-6">
+                    <p className="text-xs text-slate-600 text-center py-6">
                       No memories yet — connect Telegram or WhatsApp to build context.
                     </p>
                   )}
@@ -545,14 +537,14 @@ export default function TwinPage() {
                       return (
                         <div
                           key={m.id}
-                          className="flex flex-col gap-1.5 p-3 rounded-xl border border-white/[0.07] bg-white/[0.02]"
+                          className="flex flex-col gap-1.5 p-3 rounded-xl border border-slate-200 bg-slate-100"
                         >
                           <span
-                            className={`text-[9px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border self-start ${tagStyle}`}
+                            className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border self-start ${tagStyle}`}
                           >
                             {tag}
                           </span>
-                          <p className="text-xs text-slate-200 leading-snug">
+                          <p className="text-xs text-slate-800 leading-snug">
                             {body}
                           </p>
                         </div>
@@ -564,13 +556,13 @@ export default function TwinPage() {
 
             {/* Pending Tasks */}
             <FadeUp delay={0.16}>
-              <div className="rounded-2xl aurora-panel overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-white/10 flex items-center gap-2">
-                  <Zap size={13} className="text-amber-400" />
-                  <span className="text-sm font-semibold text-white">
+              <div className="rounded-2xl sky-panel overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-2">
+                  <Zap size={13} className="text-amber-800" />
+                  <span className="text-sm font-semibold text-slate-950">
                     Open Commitments
                   </span>
-                  <span className="ml-auto text-xs font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">
+                  <span className="ml-auto text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                     {pendingCount}
                   </span>
                 </div>
@@ -579,11 +571,11 @@ export default function TwinPage() {
                     [...Array(3)].map((_, i) => (
                       <div
                         key={i}
-                        className="h-10 bg-white/[0.04] rounded-xl animate-pulse"
+                        className="h-10 bg-slate-100 rounded-xl animate-pulse"
                       />
                     ))}
                   {!loading && tasks.length === 0 && (
-                    <p className="text-xs text-slate-500 text-center py-4">
+                    <p className="text-xs text-slate-600 text-center py-4">
                       No pending tasks
                     </p>
                   )}
@@ -591,14 +583,14 @@ export default function TwinPage() {
                     tasks.map((t) => (
                       <div
                         key={t.id}
-                        className="flex items-center gap-3 p-3 rounded-xl border border-white/[0.07] bg-white/[0.02]"
+                        className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-100"
                       >
                         <div className="w-1.5 h-1.5 rounded-full shrink-0 bg-amber-400" />
-                        <p className="text-xs font-medium text-slate-200 leading-snug flex-1 truncate">
+                        <p className="text-xs font-medium text-slate-800 leading-snug flex-1 truncate">
                           {t.title ?? t.description}
                         </p>
                         {t.due_date && (
-                          <span className="text-[10px] font-mono text-amber-300 flex items-center gap-1 shrink-0">
+                          <span className="text-[11px] font-mono text-amber-800 flex items-center gap-1 shrink-0">
                             <Clock size={9} />
                             {t.due_date}
                           </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FadeUp } from "@/components/animation/MotionWrappers";
 import { TelegramConnectButton } from "@/components/dashboard/TelegramConnectButton";
 import { DraftAndStyleStudio } from "@/components/dashboard/DraftAndStyleStudio";
@@ -81,12 +81,12 @@ export default function SettingsPage() {
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
-  const flash = (type: "ok" | "err", text: string) => {
+  const flash = useCallback((type: "ok" | "err", text: string) => {
     setNotice({ type, text });
     setTimeout(() => setNotice(null), 5000);
-  };
+  }, []);
 
-  const loadAll = async () => {
+  const loadAll = useCallback(async () => {
     setLoading(true);
     try {
       const token = getToken();
@@ -117,11 +117,11 @@ export default function SettingsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [flash]);
 
   useEffect(() => {
-    loadAll();
-  }, []);
+    void loadAll();
+  }, [loadAll]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -345,18 +345,18 @@ export default function SettingsPage() {
   };
 
   const cardCls =
-    "rounded-2xl border bg-white border-white/10 bg-[#0D0F14] p-6 space-y-5 ";
+    "rounded-2xl border bg-white border-slate-200 p-6 space-y-5 ";
   const inputCls =
-    "w-full rounded-xl px-4 py-2.5 text-sm font-medium outline-none border placeholder-stone-400 bg-[#11131A] border-white/15 text-zinc-100 focus:border-indigo-500";
+    "w-full rounded-xl px-4 py-2.5 text-sm font-medium outline-none border placeholder-stone-400 bg-slate-50 border-slate-200 text-slate-950 focus:border-sky-500";
 
   return (
-    <div className="min-h-full bg-[#070708] p-6 lg:p-8 space-y-7 transition-colors duration-200">
+    <div className="min-h-full p-4 sm:p-8 space-y-7 transition-colors duration-200">
       <FadeUp>
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-white">
-            Settings & Privacy Vault
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">
+            Settings
           </h1>
-          <p className="text-sm font-medium text-zinc-400 mt-1.5">
+          <p className="text-sm font-medium text-slate-600 mt-1.5">
             Control your Local-First Encryption Vault, AI Twin persona, Telegram groups, and LoRA training.
           </p>
         </div>
@@ -366,8 +366,8 @@ export default function SettingsPage() {
         <div
           className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold ${
             notice.type === "ok"
-              ? "bg-emerald-50 bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
-              : "bg-rose-50 bg-rose-500/10 border-rose-500/25 text-rose-300"
+              ? "bg-emerald-50 bg-emerald-500/10 border-emerald-500/25 text-emerald-800"
+              : "bg-rose-50 bg-rose-500/10 border-rose-500/25 text-rose-800"
           }`}
         >
           {notice.type === "ok" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
@@ -380,7 +380,7 @@ export default function SettingsPage() {
           {[...Array(4)].map((_, i) => (
             <div
               key={i}
-              className="h-64 rounded-2xl border border-white/10 bg-[#0D0F14] animate-pulse"
+              className="h-64 rounded-2xl border border-slate-200 bg-white animate-pulse"
             />
           ))}
         </div>
@@ -391,40 +391,40 @@ export default function SettingsPage() {
             <div className={cardCls}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-800 flex items-center justify-center">
                     <Lock size={20} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-white">
+                    <h2 className="text-base font-bold text-slate-950">
                       Local-First Encryption Vault
                     </h2>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-slate-600">
                       RSA-2048 + AES-256-GCM. Private key never leaves this device.
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border ${
                     vaultStatus?.vault_enabled
-                      ? "bg-emerald-50 bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                      : "bg-stone-100 bg-[#11131A] text-zinc-400 border-white/15"
+                      ? "bg-emerald-50 bg-emerald-500/10 text-emerald-800 border-emerald-500/20"
+                      : "bg-stone-100 bg-slate-50 text-slate-600 border-slate-200"
                   }`}
                 >
                   {vaultStatus?.vault_enabled ? "Active" : "Off"}
                 </span>
               </div>
 
-              <p className="text-xs leading-relaxed text-zinc-400">
+              <p className="text-xs leading-relaxed text-slate-600">
                 When enabled, incoming Telegram extractions are sealed with your public key into a temporary
                 relay queue. Your browser decrypts them into local IndexedDB and immediately deletes them
                 from our server.
               </p>
 
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="px-2.5 py-1 rounded-lg bg-[#11131A] text-zinc-300 font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 font-semibold">
                   Device Key: {hasLocalKey ? "Present" : "Not Generated"}
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-[#11131A] text-zinc-300 font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-700 font-semibold">
                   Pending Encrypted Relay: {vaultStatus?.pending_count ?? 0}
                 </span>
               </div>
@@ -435,14 +435,14 @@ export default function SettingsPage() {
                     <button
                       disabled={vaultBusy}
                       onClick={() => handleEnableVault(true)}
-                      className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+                      className="px-4 py-2 rounded-xl text-xs font-bold sky-action disabled:opacity-50 transition-colors"
                     >
                       Enable Vault & Move Data Local
                     </button>
                     <button
                       disabled={vaultBusy}
                       onClick={() => handleEnableVault(false)}
-                      className="px-4 py-2 rounded-xl text-xs font-bold border border-white/15 text-zinc-200 hover:bg-zinc-800 disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-800 hover:bg-sky-50 disabled:opacity-50"
                     >
                       Enable for New Items Only
                     </button>
@@ -452,7 +452,7 @@ export default function SettingsPage() {
                     <button
                       disabled={vaultBusy}
                       onClick={handleSyncVault}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#070708] hover:bg-zinc-200 disabled:opacity-50"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold sky-action  disabled:opacity-50"
                     >
                       <RefreshCw size={13} className={vaultBusy ? "animate-spin" : ""} />
                       Sync & Decrypt Now
@@ -460,7 +460,7 @@ export default function SettingsPage() {
                     <button
                       disabled={vaultBusy}
                       onClick={handleDisableVault}
-                      className="px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 text-zinc-300 hover:bg-zinc-800"
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:bg-sky-50"
                     >
                       Pause Vault Mode
                     </button>
@@ -468,17 +468,17 @@ export default function SettingsPage() {
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2.5 pt-2 border-t border-white/10">
+              <div className="flex flex-wrap gap-2.5 pt-2 border-t border-slate-200">
                 <button
                   onClick={handleExportRecovery}
                   disabled={!hasLocalKey}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/15 text-zinc-300 hover:bg-zinc-800 disabled:opacity-40"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-sky-50 disabled:opacity-40"
                 >
                   <Download size={13} /> Export Recovery Backup
                 </button>
                 <button
                   onClick={() => importInputRef.current?.click()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/15 text-zinc-300 hover:bg-zinc-800"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-sky-50"
                 >
                   <Upload size={13} /> Restore Backup
                 </button>
@@ -497,14 +497,14 @@ export default function SettingsPage() {
           <FadeUp delay={0.08}>
             <form onSubmit={handleSaveProfile} className={cardCls}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-800 flex items-center justify-center">
                   <UserIcon size={20} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-white">
+                  <h2 className="text-base font-bold text-slate-950">
                     AI Twin Persona & Digests
                   </h2>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-slate-600">
                     Personalize how your twin represents you in replies and summaries.
                   </p>
                 </div>
@@ -512,7 +512,7 @@ export default function SettingsPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-600 mb-1">
                     Display Name
                   </label>
                   <input
@@ -523,7 +523,7 @@ export default function SettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-600 mb-1">
                     Role & Tone Bio
                   </label>
                   <textarea
@@ -535,7 +535,7 @@ export default function SettingsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-600 mb-1">
                     WhatsApp Phone Number (E.164 digits, e.g. 919876543210)
                   </label>
                   <input
@@ -548,12 +548,12 @@ export default function SettingsPage() {
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(profile?.daily_digest_enabled)}
                     onChange={(e) => handleToggleProfileFlag("daily_digest_enabled", e.target.checked)}
-                    className="rounded accent-indigo-600"
+                    className="rounded accent-sky-600"
                   />
                   <Bell size={13} /> Daily Telegram Task Digest (08:00 UTC)
                 </label>
@@ -561,7 +561,7 @@ export default function SettingsPage() {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#070708] hover:bg-zinc-200 disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl text-xs font-bold sky-action  disabled:opacity-50"
                 >
                   {savingProfile ? "Saving..." : "Save Persona"}
                 </button>
@@ -574,14 +574,14 @@ export default function SettingsPage() {
             <div className={cardCls}>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-sky-800 flex items-center justify-center">
                     <MessageSquare size={20} />
                   </div>
                   <div>
-                    <h2 className="text-base font-bold text-white">
+                    <h2 className="text-base font-bold text-slate-950">
                       Telegram & Group Chats
                     </h2>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-slate-600">
                       {profile?.telegram_connected
                         ? "Connected — add the bot to any group and send /link."
                         : "Not connected yet."}
@@ -591,8 +591,8 @@ export default function SettingsPage() {
                 <TelegramConnectButton token={getToken() ?? ""} />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-t border-white/10">
-                <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-t border-slate-200">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={telegramConfig.auto_reply_enabled}
@@ -602,12 +602,12 @@ export default function SettingsPage() {
                         auto_reply_enabled: e.target.checked,
                       })
                     }
-                    className="rounded accent-indigo-600"
+                    className="rounded accent-sky-600"
                   />
                   Auto-reply on direct messages & @mentions
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={telegramConfig.draft_mode_enabled ?? true}
@@ -622,7 +622,7 @@ export default function SettingsPage() {
                   Draft-and-Approve Mode (review before sending)
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-semibold text-zinc-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(profile?.bot_paused)}
@@ -634,11 +634,11 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-600">
                   Linked Group Chats ({telegramChats.length})
                 </p>
                 {telegramChats.length === 0 ? (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-slate-600">
                     No groups linked yet. Add your bot to a Telegram group and send a message or <code>/link</code>.
                   </p>
                 ) : (
@@ -646,17 +646,17 @@ export default function SettingsPage() {
                     {telegramChats.map((chat) => (
                       <div
                         key={chat.id}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#11131A] border border-white/10"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"
                       >
-                        <span className="text-xs font-semibold text-zinc-200 truncate">
+                        <span className="text-xs font-semibold text-slate-800 truncate">
                           {chat.chat_title || chat.chat_id}
                         </span>
                         <button
                           onClick={() => handleToggleChatMute(chat)}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${
+                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase ${
                             chat.muted
-                              ? "bg-stone-200 bg-zinc-700 text-zinc-300"
-                              : "bg-emerald-50 bg-emerald-500/10 text-emerald-400"
+                              ? "bg-slate-100 text-slate-700"
+                              : "bg-emerald-50 bg-emerald-500/10 text-emerald-800"
                           }`}
                         >
                           {chat.muted ? <VolumeX size={11} /> : <Volume2 size={11} />}
@@ -674,56 +674,56 @@ export default function SettingsPage() {
           <FadeUp delay={0.16}>
             <div className={cardCls}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-sky-800 flex items-center justify-center">
                   <Cpu size={20} />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-white">
+                  <h2 className="text-base font-bold text-slate-950">
                     LoRA Style Adapter & Data Control
                   </h2>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-slate-600">
                     Train a personalized adapter on your writing style or wipe server data.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#11131A] border border-white/10 flex items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold text-zinc-200">
+                  <p className="text-xs font-bold text-slate-800">
                     Adapter Status:{" "}
-                    <span className="uppercase text-violet-400">
+                    <span className="uppercase text-sky-800">
                       {lora?.status ?? "none"}
                     </span>
                   </p>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">
+                  <p className="text-[11px] text-slate-600 mt-0.5">
                     Examples used: {lora?.examples_used ?? 0}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={handleDownloadLoraDataset}
-                    className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border border-white/15 text-zinc-200 hover:bg-zinc-800"
+                    className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-800 hover:bg-sky-50"
                   >
                     <Download size={12} /> ChatML JSONL
                   </button>
                   <button
                     onClick={handleScheduleLora}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-[#070708] hover:bg-zinc-200"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold sky-action "
                   >
                     Export & Schedule LoRA
                   </button>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-zinc-400">
-                  <Shield size={14} className="text-rose-500" />
+              <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs text-slate-600">
+                  <Shield size={14} className="text-rose-800" />
                   Wipe all server-side tasks, memories, and message payloads.
                 </div>
                 <button
                   onClick={handleWipeServer}
                   disabled={wiping}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-400 border-rose-500/20 disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border bg-rose-500/10 text-rose-800 border-rose-500/20 disabled:opacity-50"
                 >
                   <Trash2 size={13} />
                   {wiping ? "Wiping..." : "Wipe Server Data"}

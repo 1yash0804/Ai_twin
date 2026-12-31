@@ -32,7 +32,7 @@ const MemoryConstellation3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[540px] rounded-2xl aurora-panel animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+      <div className="w-full h-[540px] rounded-2xl sky-panel animate-pulse flex items-center justify-center text-xs font-mono text-slate-600">
         Initializing 3D Neural Constellation...
       </div>
     ),
@@ -64,25 +64,25 @@ const TAG_CONFIG: Record<
 > = {
   GOAL: {
     label: "Goal",
-    pill: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
-    borderLeft: "border-l-indigo-400",
+    pill: "bg-sky-500/15 text-sky-800 border-sky-400/30",
+    borderLeft: "border-l-sky-400",
     glow: "rgba(129, 140, 248, 0.16)",
   },
   PREFERENCE: {
     label: "Preference",
-    pill: "bg-amber-500/15 text-amber-300 border-amber-400/30",
+    pill: "bg-amber-500/15 text-amber-800 border-amber-400/30",
     borderLeft: "border-l-amber-400",
     glow: "rgba(245, 158, 11, 0.15)",
   },
   PERSONAL_FACT: {
     label: "Personal Fact",
-    pill: "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
+    pill: "bg-emerald-500/15 text-emerald-800 border-emerald-400/30",
     borderLeft: "border-l-emerald-400",
     glow: "rgba(16, 185, 129, 0.15)",
   },
   COMMITMENT: {
     label: "Commitment",
-    pill: "bg-rose-500/15 text-rose-300 border-rose-400/30",
+    pill: "bg-rose-500/15 text-rose-800 border-rose-400/30",
     borderLeft: "border-l-rose-400",
     glow: "rgba(251, 113, 133, 0.15)",
   },
@@ -90,7 +90,7 @@ const TAG_CONFIG: Record<
 
 const DEFAULT_TAG = {
   label: "Memory",
-  pill: "bg-sky-500/15 text-sky-300 border-sky-400/30",
+  pill: "bg-sky-500/15 text-sky-800 border-sky-400/30",
   borderLeft: "border-l-sky-400",
   glow: "rgba(56, 189, 248, 0.14)",
 };
@@ -102,24 +102,24 @@ const SOURCE_CONFIG: Record<
   telegram: {
     icon: <Send size={11} strokeWidth={2} />,
     label: "Telegram",
-    style: "bg-sky-500/10 text-sky-300 border-sky-500/25",
+    style: "bg-sky-500/10 text-sky-800 border-sky-500/25",
   },
   whatsapp: {
     icon: <MessageCircle size={11} strokeWidth={2} />,
     label: "WhatsApp",
-    style: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
+    style: "bg-emerald-500/10 text-emerald-800 border-emerald-500/25",
   },
   chat: {
     icon: <MessageCircle size={11} strokeWidth={2} />,
     label: "Chat",
-    style: "bg-indigo-500/10 text-indigo-300 border-indigo-500/25",
+    style: "bg-sky-500/10 text-sky-800 border-sky-500/25",
   },
 };
 
 const FALLBACK_SOURCE = {
   icon: <Brain size={11} strokeWidth={2} />,
   label: "System",
-  style: "bg-white/[0.05] text-slate-300 border-white/10",
+  style: "bg-slate-100 text-slate-700 border-slate-200",
 };
 
 const FILTER_TABS = [
@@ -161,30 +161,30 @@ function MemoryCard({
         <div className="flex flex-col h-full p-5 gap-4">
           <div className="flex items-center justify-between gap-2">
             <span
-              className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${tagCfg.pill}`}
+              className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${tagCfg.pill}`}
             >
               {tagCfg.label}
             </span>
 
             <span
-              className={`flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border ${srcCfg.style}`}
+              className={`flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border ${srcCfg.style}`}
             >
               {srcCfg.icon}
               {srcCfg.label}
             </span>
           </div>
 
-          <p className="text-sm font-medium leading-relaxed flex-1 text-slate-100">
+          <p className="text-sm font-medium leading-relaxed flex-1 text-slate-950">
             &ldquo;{body}&rdquo;
           </p>
 
-          <div className="flex items-center justify-between pt-3 border-t border-white/[0.08]">
+          <div className="flex items-center justify-between pt-3 border-t border-slate-200">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-[11px] font-mono text-slate-600">
                 {formatDate(memory.created_at)}
               </span>
               {memory.id < 0 && (
-                <span className="inline-flex items-center gap-1 text-[9px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 border border-emerald-500/25">
                   <Lock size={9} /> Vault
                 </span>
               )}
@@ -194,10 +194,10 @@ function MemoryCard({
                 type="button"
                 onClick={handleCopy}
                 title="Copy memory"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
               >
                 {copied ? (
-                  <Check size={12} className="text-emerald-400" />
+                  <Check size={12} className="text-emerald-800" />
                 ) : (
                   <Copy size={12} />
                 )}
@@ -206,7 +206,7 @@ function MemoryCard({
                 type="button"
                 onClick={() => onDelete(memory)}
                 title="Delete memory"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-rose-800 hover:bg-rose-500/10 transition-colors"
               >
                 <Trash2 size={12} />
               </button>
@@ -220,19 +220,19 @@ function MemoryCard({
 
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl aurora-card p-5 space-y-4 animate-pulse">
+    <div className="rounded-2xl sky-control p-5 space-y-4 animate-pulse">
       <div className="flex justify-between">
-        <div className="h-5 w-20 rounded-md bg-white/[0.06]" />
-        <div className="h-5 w-16 rounded-md bg-white/[0.06]" />
+        <div className="h-5 w-20 rounded-md bg-slate-100" />
+        <div className="h-5 w-16 rounded-md bg-slate-100" />
       </div>
       <div className="space-y-2">
-        <div className="h-3.5 bg-white/[0.06] rounded w-full" />
-        <div className="h-3.5 bg-white/[0.06] rounded w-5/6" />
-        <div className="h-3.5 bg-white/[0.05] rounded w-4/6" />
+        <div className="h-3.5 bg-slate-100 rounded w-full" />
+        <div className="h-3.5 bg-slate-100 rounded w-5/6" />
+        <div className="h-3.5 bg-slate-100 rounded w-4/6" />
       </div>
-      <div className="pt-3 border-t border-white/[0.07] flex justify-between">
-        <div className="h-3 w-20 rounded bg-white/[0.05]" />
-        <div className="h-5 w-5 rounded-full bg-white/[0.05]" />
+      <div className="pt-3 border-t border-slate-200 flex justify-between">
+        <div className="h-3 w-20 rounded bg-slate-100" />
+        <div className="h-5 w-5 rounded-full bg-slate-100" />
       </div>
     </div>
   );
@@ -309,15 +309,15 @@ export default function MemoryPage() {
   }, [memories, activeFilter, sourceFilter, debouncedSearch]);
 
   return (
-    <div className="min-h-full p-6 lg:p-8 space-y-7">
+    <div className="min-h-full p-4 sm:p-8 space-y-7">
       {/* Header + 3D View Switcher */}
       <FadeUp>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white">
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
               Memories
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Long-term preferences, goals, and facts — explore as cards or in
               3D neural space.
             </p>
@@ -325,14 +325,14 @@ export default function MemoryPage() {
 
           <div className="flex items-center gap-3">
             {/* Grid vs 3D Constellation Toggle */}
-            <div className="inline-flex p-1 rounded-xl bg-[#0B0D13] border border-white/10">
+            <div className="inline-flex p-1 rounded-xl bg-slate-50 border border-slate-200">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   viewMode === "grid"
-                    ? "bg-white text-[#06070A]"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <LayoutGrid size={13} />
@@ -343,8 +343,8 @@ export default function MemoryPage() {
                 onClick={() => setViewMode("3d")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   viewMode === "3d"
-                    ? "bg-indigo-500 text-white shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <Orbit size={13} />
@@ -353,12 +353,12 @@ export default function MemoryPage() {
             </div>
 
             {!loading && (
-              <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl aurora-card">
-                <Brain size={14} className="text-indigo-400" />
-                <span className="text-sm font-mono font-bold text-white">
+              <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl sky-control">
+                <Brain size={14} className="text-sky-800" />
+                <span className="text-sm font-mono font-bold text-slate-950">
                   {memories.length}
                 </span>
-                <span className="text-xs text-slate-400">stored</span>
+                <span className="text-xs text-slate-600">stored</span>
               </div>
             )}
           </div>
@@ -369,17 +369,17 @@ export default function MemoryPage() {
       {!loading && !error && memories.length > 0 && (
         <FadeUp delay={0.06}>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 flex-1 max-w-sm px-3.5 py-2 rounded-xl bg-[#0B0D13] border border-white/10 focus-within:border-indigo-400/60 transition-colors">
-              <Search size={14} className="text-slate-500 shrink-0" />
+            <div className="flex items-center gap-2.5 flex-1 max-w-sm px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-sky-400/60 transition-colors">
+              <Search size={14} className="text-slate-600 shrink-0" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search memories..."
-                className="bg-transparent outline-none w-full text-sm text-white placeholder-slate-500"
+                className="bg-transparent outline-none w-full text-sm text-slate-950 placeholder-slate-500"
               />
               {search && (
                 <button type="button" onClick={() => setSearch("")}>
-                  <X size={13} className="text-slate-500 hover:text-white" />
+                  <X size={13} className="text-slate-600 hover:text-slate-950" />
                 </button>
               )}
             </div>
@@ -388,7 +388,7 @@ export default function MemoryPage() {
               <select
                 value={sourceFilter}
                 onChange={(e) => setSourceFilter(e.target.value)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-[#0B0D13] text-slate-300 outline-none focus:border-indigo-400/60"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 outline-none focus:border-sky-400/60"
               >
                 <option value="all">All sources</option>
                 <option value="telegram">Telegram</option>
@@ -402,8 +402,8 @@ export default function MemoryPage() {
                   onClick={() => setActiveFilter(tab)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                     activeFilter === tab
-                      ? "bg-white text-[#06070A]"
-                      : "bg-[#0B0D13] border border-white/10 text-slate-400 hover:text-white"
+                      ? "sky-action"
+                      : "bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-950"
                   }`}
                 >
                   {tab}
@@ -415,7 +415,7 @@ export default function MemoryPage() {
       )}
 
       {error && (
-        <div className="rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs text-rose-800">
           {error}
         </div>
       )}
@@ -429,10 +429,10 @@ export default function MemoryPage() {
       )}
 
       {!loading && !error && memories.length === 0 && (
-        <div className="rounded-2xl aurora-panel py-20 text-center space-y-2">
-          <Brain size={22} className="text-indigo-400/70 mx-auto" />
-          <p className="text-sm font-medium text-slate-300">No memories yet</p>
-          <p className="text-xs text-slate-500">
+        <div className="rounded-2xl sky-panel py-20 text-center space-y-2">
+          <Brain size={22} className="text-sky-800 mx-auto" />
+          <p className="text-sm font-medium text-slate-700">No memories yet</p>
+          <p className="text-xs text-slate-600">
             Start chatting with your AI Twin or send a Telegram/WhatsApp message
             to extract memories automatically.
           </p>
@@ -441,7 +441,7 @@ export default function MemoryPage() {
 
       {!loading && !error && memories.length > 0 && shown.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16 gap-2">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-600">
             No memories match your current filters.
           </p>
           <button
@@ -451,7 +451,7 @@ export default function MemoryPage() {
               setActiveFilter("All");
               setSourceFilter("all");
             }}
-            className="text-xs font-mono text-indigo-400 hover:underline"
+            className="text-xs font-mono text-sky-800 hover:underline"
           >
             Clear filters
           </button>

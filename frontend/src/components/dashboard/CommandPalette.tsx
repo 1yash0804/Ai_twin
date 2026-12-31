@@ -126,7 +126,7 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Inbox",
         subtitle: "Open tasks and recent memories",
-        icon: <LayoutDashboard size={15} className="text-indigo-400" />,
+        icon: <LayoutDashboard size={15} className="text-sky-800" />,
         onSelect: () => go("/dashboard"),
       },
       {
@@ -134,7 +134,7 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Tasks",
         subtitle: "View tasks as a list or board",
-        icon: <CheckSquare size={15} className="text-amber-400" />,
+        icon: <CheckSquare size={15} className="text-amber-800" />,
         onSelect: () => go("/dashboard/tasks"),
       },
       {
@@ -142,7 +142,7 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Memories",
         subtitle: "Explore memories in Grid or interactive 3D space",
-        icon: <Brain size={15} className="text-indigo-400" />,
+        icon: <Brain size={15} className="text-sky-800" />,
         onSelect: () => go("/dashboard/memory"),
       },
       {
@@ -150,7 +150,7 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Ask Twin",
         subtitle: "Chat with your twin or upload PDF/TXT files",
-        icon: <Sparkles size={15} className="text-emerald-400" />,
+        icon: <Sparkles size={15} className="text-emerald-800" />,
         onSelect: () => go("/dashboard/twin"),
       },
       {
@@ -158,15 +158,15 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Connections",
         subtitle: "Choose Telegram and WhatsApp chats",
-        icon: <Send size={15} className="text-sky-400" />,
+        icon: <Send size={15} className="text-sky-800" />,
         onSelect: () => go("/dashboard/telegram"),
       },
       {
         id: "nav-activity",
         group: "Pages",
-        title: "Activity Log",
+        title: "Activity",
         subtitle: "See what TwinLabs saved",
-        icon: <Activity size={15} className="text-emerald-400" />,
+        icon: <Activity size={15} className="text-emerald-800" />,
         onSelect: () => go("/dashboard/activity"),
       },
       {
@@ -174,7 +174,7 @@ export default function CommandPalette() {
         group: "Pages",
         title: "Settings",
         subtitle: "Privacy, drafts and writing style",
-        icon: <Settings size={15} className="text-slate-300" />,
+        icon: <Settings size={15} className="text-slate-700" />,
         onSelect: () => go("/dashboard/settings"),
       },
     ];
@@ -185,7 +185,7 @@ export default function CommandPalette() {
         group: "Quick Actions",
         title: "Sync Encrypted Local Vault Now",
         subtitle: "Save new encrypted items on this device",
-        icon: <RefreshCw size={15} className="text-emerald-400" />,
+        icon: <RefreshCw size={15} className="text-emerald-800" />,
         onSelect: () => void handleQuickSync(),
       },
       {
@@ -193,7 +193,7 @@ export default function CommandPalette() {
         group: "Quick Actions",
         title: "Manage private storage",
         subtitle: "Manage keys or download recovery backup",
-        icon: <Lock size={15} className="text-emerald-400" />,
+        icon: <Lock size={15} className="text-emerald-800" />,
         onSelect: () => go("/dashboard/settings"),
       },
     ];
@@ -203,7 +203,7 @@ export default function CommandPalette() {
       group: "Tasks",
       title: t.title || t.description,
       subtitle: `${t.status.toUpperCase()}${t.due_date ? ` · Due ${t.due_date}` : ""}`,
-      icon: <CheckSquare size={14} className="text-amber-400" />,
+      icon: <CheckSquare size={14} className="text-amber-800" />,
       onSelect: () => go("/dashboard/tasks"),
     }));
 
@@ -212,7 +212,7 @@ export default function CommandPalette() {
       group: "Memories",
       title: m.text.replace(/^\[[A-Z_]+\]\s*/, "").slice(0, 90),
       subtitle: `Source: ${m.source || "chat"}`,
-      icon: <Brain size={14} className="text-indigo-400" />,
+      icon: <Brain size={14} className="text-sky-800" />,
       onSelect: () => go("/dashboard/memory"),
     }));
 
@@ -257,42 +257,42 @@ export default function CommandPalette() {
     <>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/70 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-slate-950/35 backdrop-blur-md"
           onClick={() => setOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleListKey}
-            className="w-full max-w-xl rounded-2xl overflow-hidden aurora-panel border border-white/15 shadow-2xl"
+            className="w-full max-w-xl rounded-2xl overflow-hidden sky-panel border border-slate-200 shadow-lg"
           >
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent" />
+            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
 
             {/* Search input */}
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-              <Search size={16} className="text-indigo-400 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200">
+              <Search size={16} className="text-sky-800 shrink-0" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); }}
                 placeholder="Search pages, tasks, memories, or run an action..."
-                className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-slate-950 placeholder-slate-500 outline-none"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => { setQuery(""); setActiveIndex(0); }}
-                  className="p-1 text-slate-500 hover:text-white"
+                  className="p-1 text-slate-600 hover:text-slate-950"
                 >
                   <X size={14} />
                 </button>
               )}
-              <kbd className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-slate-400">
+              <kbd className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">
                 ESC
               </kbd>
             </div>
 
             {syncNotice && (
-              <div className="px-4 py-2 bg-emerald-500/10 border-b border-emerald-500/20 text-xs font-mono text-emerald-300">
+              <div className="px-4 py-2 bg-emerald-500/10 border-b border-emerald-500/20 text-xs font-mono text-emerald-800">
                 {syncNotice}
               </div>
             )}
@@ -300,7 +300,7 @@ export default function CommandPalette() {
             {/* Results */}
             <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
               {filtered.length === 0 ? (
-                <div className="py-12 text-center text-xs text-slate-500">
+                <div className="py-12 text-center text-xs text-slate-600">
                   No matches for &ldquo;{query}&rdquo;
                 </div>
               ) : (
@@ -314,31 +314,31 @@ export default function CommandPalette() {
                       onClick={item.onSelect}
                       className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-colors ${
                         isActive
-                          ? "bg-white/[0.09] text-white"
-                          : "text-slate-300 hover:bg-white/[0.05]"
+                          ? "bg-slate-100 text-slate-950"
+                          : "text-slate-700 hover:bg-slate-100"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-[#06070A] border border-white/10 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
                           {item.icon}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-white truncate">
+                          <p className="text-sm font-medium text-slate-950 truncate">
                             {item.title}
                           </p>
                           {item.subtitle && (
-                            <p className="text-[11px] text-slate-400 truncate">
+                            <p className="text-[11px] text-slate-600 truncate">
                               {item.subtitle}
                             </p>
                           )}
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600">
                           {item.group}
                         </span>
                         {isActive && (
-                          <ArrowRight size={13} className="text-indigo-400" />
+                          <ArrowRight size={13} className="text-sky-800" />
                         )}
                       </div>
                     </button>
@@ -348,9 +348,9 @@ export default function CommandPalette() {
             </div>
 
             {/* Footer hint */}
-            <div className="px-4 py-2.5 border-t border-white/10 bg-[#06070A]/60 flex items-center justify-between text-[11px] font-mono text-slate-500">
+            <div className="px-4 py-2.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] font-mono text-slate-600">
               <span>↑↓ Navigate · ↵ Open</span>
-              <span className="text-emerald-400/90">Obsidian Command</span>
+              <span className="text-emerald-800">TwinLabs search</span>
             </div>
           </div>
         </div>

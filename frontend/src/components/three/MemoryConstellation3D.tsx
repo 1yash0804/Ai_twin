@@ -14,11 +14,11 @@ function parseTag(text: string): { tag: string; body: string } {
 }
 
 const TAG_HEX: Record<string, string> = {
-  GOAL: "#818CF8",
-  PREFERENCE: "#F59E0B",
-  PERSONAL_FACT: "#10B981",
-  COMMITMENT: "#FB7185",
-  MEMORY: "#38BDF8",
+  GOAL: "#0369a1",
+  PREFERENCE: "#a34d00",
+  PERSONAL_FACT: "#047857",
+  COMMITMENT: "#be123c",
+  MEMORY: "#0369a1",
 };
 
 const TAG_LABEL: Record<string, string> = {
@@ -79,17 +79,17 @@ function ConstellationScene({
 
   return (
     <>
-      <color attach="background" args={["#07090E"]} />
-      <fog attach="fog" args={["#07090E", 7, 17]} />
+      <color attach="background" args={["#eaf7ff"]} />
+      <fog attach="fog" args={["#eaf7ff", 7, 17]} />
       <ambientLight intensity={0.45} />
       <directionalLight position={[5, 7, 5]} intensity={1.2} color="#ffffff" />
-      <pointLight position={[0, 0, 0]} intensity={2.4} color="#818CF8" distance={9} />
+      <pointLight position={[0, 0, 0]} intensity={2.4} color="#0369a1" distance={9} />
 
       {/* Central AI Twin Core */}
       <mesh ref={coreRef}>
         <octahedronGeometry args={[0.42, 0]} />
         <meshStandardMaterial
-          color="#818CF8"
+          color="#0369a1"
           emissive="#6366F1"
           emissiveIntensity={1.2}
           metalness={0.6}
@@ -99,8 +99,8 @@ function ConstellationScene({
       <mesh ref={ringRef}>
         <torusGeometry args={[0.78, 0.012, 16, 80]} />
         <meshStandardMaterial
-          color="#10B981"
-          emissive="#10B981"
+          color="#047857"
+          emissive="#047857"
           emissiveIntensity={1.1}
         />
       </mesh>
@@ -112,7 +112,7 @@ function ConstellationScene({
           <Line
             key={`core-line-${n.memory.id}`}
             points={[[0, 0, 0], n.pos]}
-            color={isSelected ? "#FFFFFF" : n.color}
+            color={isSelected ? "#111827" : n.color}
             lineWidth={isSelected ? 1.8 : 0.8}
             transparent
             opacity={isSelected ? 0.65 : 0.18}
@@ -170,7 +170,7 @@ function ConstellationScene({
               <mesh rotation={[Math.PI / 2, 0, 0]}>
                 <ringGeometry args={[0.22, 0.26, 32]} />
                 <meshBasicMaterial
-                  color="#FFFFFF"
+                  color="#111827"
                   side={THREE.DoubleSide}
                   transparent
                   opacity={0.75}
@@ -242,7 +242,7 @@ export default function MemoryConstellation3D({
   };
 
   return (
-    <div className="relative w-full h-[540px] rounded-2xl overflow-hidden border border-white/10 bg-[#07090E] shadow-2xl">
+    <div className="relative w-full h-[540px] rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg">
       <Canvas
         dpr={[1, 2]}
         camera={{ position: [0, 1.1, 6.2], fov: 44 }}
@@ -256,11 +256,11 @@ export default function MemoryConstellation3D({
       </Canvas>
 
       {/* Top-left Legend HUD */}
-      <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap items-center gap-2 bg-[#0B0D13]/85 backdrop-blur-md border border-white/10 rounded-xl px-3.5 py-2">
+      <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap items-center gap-2 bg-slate-50 backdrop-blur-md border border-slate-200 rounded-xl px-3.5 py-2">
         {Object.entries(TAG_LABEL).map(([key, label]) => (
           <span
             key={key}
-            className="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-300"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-700"
           >
             <span
               className="w-2 h-2 rounded-full"
@@ -273,15 +273,15 @@ export default function MemoryConstellation3D({
 
       {/* Top-right Controls HUD */}
       <div className="absolute top-4 right-4 flex items-center gap-2">
-        <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B0D13]/85 backdrop-blur-md border border-white/10 text-[11px] font-mono text-slate-400">
-          <Sparkles size={11} className="text-indigo-400" />
+        <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 backdrop-blur-md border border-slate-200 text-[11px] font-mono text-slate-600">
+          <Sparkles size={11} className="text-sky-800" />
           Drag to orbit · Scroll to zoom · Click any star
         </span>
         {selectedId !== null && (
           <button
             type="button"
             onClick={() => setSelectedId(null)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#0B0D13]/90 hover:bg-[#161B26] border border-white/10 text-[11px] font-mono text-slate-300 transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-100 border border-slate-200 text-[11px] font-mono text-slate-700 transition-colors"
             title="Resume auto-orbit"
           >
             <RotateCcw size={11} /> Orbit
@@ -291,10 +291,10 @@ export default function MemoryConstellation3D({
 
       {/* Bottom Selected Memory Inspector Card */}
       {selectedNode && (
-        <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:w-[400px] rounded-2xl bg-[#0B0D13]/92 backdrop-blur-xl border border-white/15 p-4 shadow-2xl space-y-3">
+        <div className="absolute bottom-4 left-4 right-4 sm:left-auto sm:w-[400px] rounded-2xl bg-slate-50 backdrop-blur-xl border border-slate-200 p-4 shadow-lg space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span
-              className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border"
+              className="text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border"
               style={{
                 color: selectedNode.color,
                 borderColor: `${selectedNode.color}55`,
@@ -303,9 +303,9 @@ export default function MemoryConstellation3D({
             >
               {TAG_LABEL[selectedNode.tag] ?? selectedNode.tag}
             </span>
-            <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-600">
               {selectedNode.memory.id < 0 && (
-                <span className="inline-flex items-center gap-1 text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-emerald-800">
                   <Lock size={10} /> Local Vault
                 </span>
               )}
@@ -313,12 +313,12 @@ export default function MemoryConstellation3D({
             </div>
           </div>
 
-          <p className="text-sm font-medium text-white leading-relaxed line-clamp-3">
+          <p className="text-sm font-medium text-slate-950 leading-relaxed line-clamp-3">
             &ldquo;{selectedNode.body}&rdquo;
           </p>
 
-          <div className="flex items-center justify-between pt-2 border-t border-white/10">
-            <span className="text-[11px] font-mono text-slate-500">
+          <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+            <span className="text-[11px] font-mono text-slate-600">
               {new Date(selectedNode.memory.created_at).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
@@ -329,11 +329,11 @@ export default function MemoryConstellation3D({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-mono text-slate-200 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-800 transition-colors"
               >
                 {copied ? (
                   <>
-                    <Check size={11} className="text-emerald-400" /> Copied
+                    <Check size={11} className="text-emerald-800" /> Copied
                   </>
                 ) : (
                   <>
@@ -344,7 +344,7 @@ export default function MemoryConstellation3D({
               <button
                 type="button"
                 onClick={() => onDelete(selectedNode.memory)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-[11px] font-mono text-rose-300 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-[11px] font-mono text-rose-800 transition-colors"
               >
                 <Trash2 size={11} /> Delete
               </button>

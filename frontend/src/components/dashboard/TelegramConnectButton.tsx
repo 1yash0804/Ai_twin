@@ -113,7 +113,7 @@ export function TelegramConnectButton({
     return (
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-800">
             <CheckCircle2 size={14} />
             <span className="text-xs font-mono font-semibold">
               Bot linked
@@ -123,7 +123,7 @@ export function TelegramConnectButton({
             type="button"
             onClick={handleOpenGroupPicker}
             disabled={openingGroups}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#070708] text-xs font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg sky-action text-xs font-semibold  transition-colors disabled:opacity-60"
           >
             <Plus size={13} />
             {openingGroups ? "Opening..." : "Select Groups"}
@@ -131,7 +131,7 @@ export function TelegramConnectButton({
           </button>
         </div>
         {error && (
-          <p className="flex items-center gap-1 text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
+          <p className="flex items-center gap-1 text-[11px] text-rose-600 font-semibold">
             <AlertCircle size={12} /> {error}
           </p>
         )}
@@ -145,7 +145,7 @@ export function TelegramConnectButton({
         type="button"
         onClick={handleConnect}
         disabled={loading}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-[#070708] text-xs font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg sky-action text-xs font-semibold  transition-colors disabled:opacity-60"
       >
         <Send size={13} />
         {loading ? "Opening Telegram..." : "Link Telegram bot"}
@@ -153,12 +153,12 @@ export function TelegramConnectButton({
       </button>
 
       {link && !error && (
-        <p className="text-[11px] text-stone-400 dark:text-zinc-500 font-medium">
-          <a href={link} target="_blank" rel="noopener noreferrer" className="underline text-indigo-300">Open Telegram again</a>
+        <p className="text-[11px] text-slate-600 font-medium">
+          <a href={link} target="_blank" rel="noopener noreferrer" className="underline text-sky-800">Open Telegram again</a>
         </p>
       )}
       {error && (
-        <p className="flex items-center gap-1 text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
+        <p className="flex items-center gap-1 text-[11px] text-rose-600 font-semibold">
           <AlertCircle size={12} /> {error}
         </p>
       )}

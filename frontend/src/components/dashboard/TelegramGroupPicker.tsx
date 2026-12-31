@@ -171,22 +171,22 @@ export function TelegramGroupPicker({
   const activeCount = chats.filter((c) => !c.muted).length;
 
   return (
-    <section className="rounded-2xl aurora-panel overflow-hidden">
-      <div className="px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#06070A]/40">
+    <section className="rounded-2xl sky-panel overflow-hidden">
+      <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-800 shrink-0">
             <Users size={15} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-white">
+              <h2 className="text-sm font-semibold text-slate-950">
                 Your groups
               </h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                 {activeCount}/{chats.length} active
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Turn off a group to pause new messages.
             </p>
           </div>
@@ -194,7 +194,7 @@ export function TelegramGroupPicker({
 
         <div className="flex items-center gap-2.5 flex-wrap">
           {waitingForGroup && (
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-800">
               <RefreshCw size={11} className="animate-spin" />
               Waiting for Telegram...
             </span>
@@ -202,7 +202,7 @@ export function TelegramGroupPicker({
           <button
             type="button"
             onClick={() => void loadChats()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white border border-white/10 hover:border-white/20 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-950 border border-slate-200 hover:border-sky-400 transition-colors"
             title="Refresh linked chats"
           >
             <RefreshCw size={12} />
@@ -212,7 +212,7 @@ export function TelegramGroupPicker({
             type="button"
             onClick={handleAddGroups}
             disabled={openingPicker}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#070708] text-xs font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg sky-action text-xs font-semibold  transition-colors disabled:opacity-60"
           >
             <Plus size={13} />
             {openingPicker ? "Opening..." : "Select groups"}
@@ -222,13 +222,13 @@ export function TelegramGroupPicker({
       </div>
 
       {error && (
-        <div className="mx-5 mt-4 flex items-center gap-2 text-xs text-rose-300 border border-rose-500/25 bg-rose-500/10 rounded-xl px-3.5 py-2.5">
+        <div className="mx-5 mt-4 flex items-center gap-2 text-xs text-rose-800 border border-rose-500/25 bg-rose-500/10 rounded-xl px-3.5 py-2.5">
           <AlertCircle size={13} className="shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      {waitingForGroup && <p role="status" className="px-5 pt-4 text-sm text-sky-200">
+      {waitingForGroup && <p role="status" className="px-5 pt-4 text-sm text-sky-800">
         Confirm the group in Telegram. If it stays missing, send /link in that group and click Sync.
       </p>}
       <div className="p-5">
@@ -237,50 +237,50 @@ export function TelegramGroupPicker({
             {[0, 1].map((idx) => (
               <div
                 key={idx}
-                className="h-14 rounded-xl bg-white/[0.03] border border-white/[0.08]"
+                className="h-14 rounded-xl bg-slate-100 border border-slate-200"
               />
             ))}
           </div>
         ) : chats.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.015] px-5 py-7 text-center space-y-2">
-            <p className="text-sm font-medium text-white">
+          <div className="rounded-xl border border-dashed border-slate-200 bg-slate-100 px-5 py-7 text-center space-y-2">
+            <p className="text-sm font-medium text-slate-950">
               {telegramConnected
                 ? "No groups linked yet"
                 : "Connect Telegram, then pick your groups"}
             </p>
-            <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+            <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
               Choose <strong>Select groups</strong>, pick a group in Telegram and tap <strong>Add Bot</strong>.
               Only add the bot where members agree to AI processing.
               If Telegram posts /start automatically, return here and wait for the group to appear.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.08] border border-white/[0.08] rounded-xl overflow-hidden bg-[#06070A]/40">
+          <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
             {chats.map((chat) => {
               const isExtracting = !chat.muted;
               const isBusy = togglingId === chat.id;
               return (
                 <div
                   key={chat.id}
-                  className="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                  className="px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-100 transition-colors"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={`h-2 w-2 rounded-full shrink-0 ${
-                          isExtracting ? "bg-emerald-400" : "bg-zinc-600"
+                          isExtracting ? "bg-emerald-400" : "bg-slate-400"
                         }`}
                       />
-                      <p className="text-sm font-medium text-white truncate">
+                      <p className="text-sm font-medium text-slate-950 truncate">
                         {chat.chat_title || `Group ${chat.chat_id}`}
                       </p>
                     </div>
-                    <p className="pl-4 text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                    <p className="pl-4 text-[11px] font-mono text-slate-600 uppercase tracking-wider">
                       {chat.chat_type}
-                      <span className="mx-2 text-white/20">·</span>
+                      <span className="mx-2 text-slate-600">·</span>
                       <span
                         className={
-                          isExtracting ? "text-emerald-400" : "text-slate-500"
+                          isExtracting ? "text-emerald-800" : "text-slate-600"
                         }
                       >
                         {isExtracting ? "On" : "Paused"}
@@ -300,7 +300,7 @@ export function TelegramGroupPicker({
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors disabled:opacity-50 ${
                       isExtracting
                         ? "bg-emerald-500/80 border-emerald-400/50"
-                        : "bg-white/10 border-white/15"
+                        : "bg-slate-100 border-slate-200"
                     }`}
                   >
                     <span
@@ -315,8 +315,8 @@ export function TelegramGroupPicker({
           </div>
         )}
       </div>
-      {activeCount > 0 && <details className="px-5 pb-5 text-sm text-slate-300">
-        <summary className="cursor-pointer text-indigo-300">How do I test a group?</summary>
+      {activeCount > 0 && <details className="px-5 pb-5 text-sm text-slate-700">
+        <summary className="cursor-pointer text-sky-800">How do I test a group?</summary>
         <p className="mt-2 leading-6">Send a message like &ldquo;I will finish the report tomorrow by 5 PM&rdquo; in the group.
           Then open Tasks. The bot can save a task without replying. If nothing appears, check the group is on and the bot can read ordinary messages.</p>
       </details>}

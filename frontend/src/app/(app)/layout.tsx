@@ -10,11 +10,11 @@ export default function AppLayout({
 }) {
   return (
     <AuthGuard>
-      <div className="flex min-h-screen bg-[#111118] text-white">
+      <div className="sky-workspace">
         <Sidebar />
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="sky-main min-w-0">
           <Topbar />
-          <main className="flex-1 overflow-y-auto">
+          <main className="sky-paper">
             {children}
           </main>
         </div>

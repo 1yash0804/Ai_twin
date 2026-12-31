@@ -57,7 +57,7 @@ export function TiltCard3D({
             : "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
         transformStyle: "preserve-3d",
       }}
-      className={`relative overflow-hidden rounded-2xl aurora-card ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`}
     >
       <div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"

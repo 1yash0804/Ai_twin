@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Mark from "@/components/TwinMark";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
@@ -70,13 +71,13 @@ function Navigation() {
 
   return (
     <>
-      <header className="h-16 sticky top-0 z-30 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 backdrop-blur-xl bg-[#111118]/95 border-b border-white/[0.08]">
+      <header className="sky-bar sticky top-3 z-30 flex items-center justify-between gap-2 px-2 sm:px-4">
         {/* Left: Mobile Menu Button + Search Trigger */}
-        <div className="flex items-center gap-3 flex-1 max-w-md">
+        <div className="flex items-center gap-2 flex-1 min-w-0 max-w-md">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 rounded-xl bg-[#10131C] border border-white/10 text-slate-300 hover:text-white"
+            className="lg:hidden p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-950"
             aria-label="Open navigation menu"
           >
             <Menu size={18} />
@@ -85,13 +86,13 @@ function Navigation() {
           <button
             type="button"
             onClick={triggerCommandPalette}
-            className="flex items-center justify-between gap-3 w-full rounded-xl px-3.5 py-2 bg-[#0B0D13] hover:bg-[#10131C] border border-white/10 hover:border-white/20 transition-colors text-left"
+            className="flex items-center justify-between gap-3 min-w-0 w-full rounded-full px-3.5 py-2 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-400 transition-colors text-left"
           >
-            <span className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-400 truncate">
-              <Search className="w-4 h-4 text-indigo-400 shrink-0" />
+            <span className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 truncate">
+              <Search className="w-4 h-4 text-sky-800 shrink-0" />
               <span className="truncate">Search tasks and memories</span>
             </span>
-            <kbd className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-slate-400 shrink-0">
+            <kbd className="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 shrink-0">
               Ctrl K
             </kbd>
           </button>
@@ -104,32 +105,32 @@ function Navigation() {
             <button
               type="button"
               onClick={() => setBellOpen((o) => !o)}
-              className="relative p-2.5 rounded-xl hover:bg-white/[0.06] transition-colors group"
+              className="relative p-2.5 rounded-xl hover:bg-slate-100 transition-colors group"
               aria-label="Notifications"
             >
-              <Bell className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+              <Bell className="w-4 h-4 text-slate-600 group-hover:text-slate-950 transition-colors" />
 
             </button>
 
             <>
               {bellOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-80 rounded-2xl aurora-panel border border-white/15 overflow-hidden shadow-2xl z-40"
+                  className="absolute -right-24 sm:right-0 mt-2 w-[min(20rem,88vw)] rounded-2xl sky-panel border border-slate-200 overflow-hidden shadow-lg z-40"
                 >
-                  <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-white">
+                  <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-950">
                       Recent Extractions
                     </span>
                     <Link
                       href="/dashboard/activity"
-                      className="text-[11px] font-mono text-indigo-400 hover:underline"
+                      className="text-[11px] font-mono text-sky-800 hover:underline"
                     >
                       View all
                     </Link>
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-white/[0.06]">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-slate-200">
                     {recentItems.length === 0 ? (
-                      <p className="px-4 py-8 text-center text-xs text-slate-500">
+                      <p className="px-4 py-8 text-center text-xs text-slate-600">
                         No recent extractions yet.
                       </p>
                     ) : (
@@ -141,22 +142,22 @@ function Navigation() {
                               ? "/dashboard/memory"
                               : "/dashboard/tasks"
                           }
-                          className="flex items-start gap-3 px-4 py-3 hover:bg-white/[0.04] transition-colors"
+                          className="flex items-start gap-3 px-4 py-3 hover:bg-slate-100 transition-colors"
                         >
-                          <div className="mt-0.5 w-6 h-6 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                          <div className="mt-0.5 w-6 h-6 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
                             {item.type === "memory" ? (
-                              <Brain size={12} className="text-indigo-400" />
+                              <Brain size={12} className="text-sky-800" />
                             ) : (
-                              <CheckSquare size={12} className="text-amber-400" />
+                              <CheckSquare size={12} className="text-amber-800" />
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-medium text-slate-200 line-clamp-2">
+                            <p className="text-xs font-medium text-slate-800 line-clamp-2">
                               {item.text
                                 .replace(/^\[From [^\]]+\]\s*/i, "")
                                 .replace(/^\[[A-Z_]+\]\s*/, "")}
                             </p>
-                            <span className="text-[10px] font-mono uppercase text-slate-500">
+                            <span className="text-[11px] font-mono uppercase text-slate-600">
                               {item.type} · {item.source}
                             </span>
                           </div>
@@ -172,28 +173,28 @@ function Navigation() {
           <button
             type="button"
             onClick={handleLogout}
-            className="p-2.5 rounded-xl hover:bg-white/[0.06] transition-colors group"
+            className="p-2.5 rounded-xl hover:bg-slate-100 transition-colors group"
             aria-label="Logout"
             title="Sign out"
           >
-            <LogOut className="w-4 h-4 text-slate-400 group-hover:text-rose-400 transition-colors" />
+            <LogOut className="w-4 h-4 text-slate-600 group-hover:text-rose-800 transition-colors" />
           </button>
 
-          <div className="hidden sm:block h-5 w-px mx-1 bg-white/10" />
+          <div className="hidden sm:block h-5 w-px mx-1 bg-slate-100" />
 
           <Link
             href="/dashboard/settings"
             className="flex items-center gap-3 hover:opacity-90 transition-opacity"
           >
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-semibold leading-none text-white">
+              <p className="max-w-40 truncate text-sm font-semibold leading-none text-slate-950">
                 {username}
               </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.16em] mt-1.5 text-emerald-400">
-                Obsidian Vault
+              <p className="text-[11px] font-mono uppercase tracking-[0.16em] mt-1.5 text-emerald-800">
+                My account
               </p>
             </div>
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-mono font-bold bg-gradient-to-br from-indigo-500/20 to-emerald-500/20 border border-white/15 text-white">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-mono font-bold bg-sky-100 border border-slate-200 text-slate-950">
               {initials}
             </div>
           </Link>
@@ -204,21 +205,21 @@ function Navigation() {
       <>
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 z-50 lg:hidden bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 lg:hidden bg-slate-950/35 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           >
             <aside
               onClick={(e) => e.stopPropagation()}
-              className="w-72 h-full bg-[#080A0F] border-r border-white/10 flex flex-col"
+              className="w-72 h-full bg-white border-r border-slate-200 flex flex-col"
             >
-              <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
-                <span className="font-semibold text-base text-white">
-                  TwinLabs
+              <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
+                <span className="sky-brand">
+                  <Mark/> TwinLabs
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white"
+                  className="p-2 rounded-lg text-slate-600 hover:text-slate-950"
                 >
                   <X size={18} />
                 </button>
@@ -232,13 +233,13 @@ function Navigation() {
                       href={item.href}
                       className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-indigo-500/15 text-white border border-indigo-400/30"
-                          : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
+                          ? "sky-action border border-transparent"
+                          : "text-slate-600 hover:text-slate-950 hover:bg-slate-100"
                       }`}
                     >
                       <item.icon
                         size={16}
-                        className={isActive ? "text-indigo-400" : "text-slate-500"}
+                        className={isActive ? "text-white" : "text-slate-600"}
                       />
                       {item.label}
                     </Link>

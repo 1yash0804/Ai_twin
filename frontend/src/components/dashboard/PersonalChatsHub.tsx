@@ -46,7 +46,7 @@ interface PersonalChatsHubProps {
 }
 
 const inputCls =
-  "w-full rounded-xl px-3.5 py-2.5 text-xs outline-none border transition-colors bg-[#06070A] border-white/10 text-white placeholder-slate-500 focus:border-indigo-400/60";
+  "w-full rounded-xl px-3.5 py-2.5 text-xs outline-none border transition-colors bg-slate-50 border-slate-200 text-slate-950 placeholder-slate-500 focus:border-sky-400/60";
 
 export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
   const [activeTab, setActiveTab] = useState<"whatsapp" | "telegram">("telegram");
@@ -399,24 +399,24 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
   };
 
   return (
-    <div className="rounded-2xl aurora-panel overflow-hidden">
+    <div className="rounded-2xl sky-panel overflow-hidden">
       {/* Header & Tabs */}
-      <div className="px-5 py-4 border-b border-white/10 bg-[#06070A]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-white">
+            <span className="text-sm font-semibold text-slate-950">
               Personal accounts
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-800">
               <Lock size={10} /> Opt-in
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Link your account directly — every chat starts OFF until you toggle it on.
           </p>
         </div>
 
-        <div className="inline-flex p-1 rounded-xl bg-[#0B0D13] border border-white/10 self-start sm:self-auto">
+        <div className="inline-flex p-1 rounded-xl bg-slate-50 border border-slate-200 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => {
@@ -429,8 +429,8 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === "telegram"
-                ? "bg-sky-500 text-[#06070A]"
-                : "text-slate-400 hover:text-white"
+                ? "sky-action"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
             <Send size={13} />
@@ -448,8 +448,8 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === "whatsapp"
-                ? "bg-emerald-500 text-[#06070A]"
-                : "text-slate-400 hover:text-white"
+                ? "sky-action"
+                : "text-slate-600 hover:text-slate-950"
             }`}
           >
             <MessageCircle size={13} />
@@ -460,22 +460,22 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
 
       <div className="p-5 space-y-5">
         {error && (
-          <div className="flex items-center gap-2 text-xs text-rose-300 border border-rose-500/25 bg-rose-500/10 rounded-xl px-3.5 py-2.5">
+          <div className="flex items-center gap-2 text-xs text-rose-800 border border-rose-500/25 bg-rose-500/10 rounded-xl px-3.5 py-2.5">
             <AlertCircle size={14} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {notice && (
-          <div className="flex items-center gap-2 text-xs text-emerald-300 border border-emerald-500/25 bg-emerald-500/10 rounded-xl px-3.5 py-2.5">
+          <div className="flex items-center gap-2 text-xs text-emerald-800 border border-emerald-500/25 bg-emerald-500/10 rounded-xl px-3.5 py-2.5">
             <CheckCircle2 size={14} className="shrink-0" />
             <span>{notice}</span>
           </div>
         )}
 
-        <div role="status" className="space-y-1 text-xs leading-5 text-slate-300">
+        <div role="status" className="space-y-1 text-xs leading-5 text-slate-700">
           {isConnected ? (
             <>
-              <p className="font-semibold text-emerald-300">Account linked &middot; {enabledCount} chats enabled</p>
+              <p className="font-semibold text-emerald-800">Account linked &middot; {enabledCount} chats enabled</p>
               {enabledCount === 0 ? "Choose a chat below to start receiving messages." :
                 latest ? "Last message received " + new Date(/Z|[+-]\d\d:\d\d$/.test(latest) ? latest : latest + "Z").toLocaleString()
                 : "Waiting for a message in an enabled chat. Check here after the next message."}
@@ -500,7 +500,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                       : "bg-slate-500"
                   }`}
                 />
-                <span className="text-xs font-mono text-slate-300">
+                <span className="text-xs font-mono text-slate-700">
                   {waStatus?.status === "connected"
                     ? `Connected: ${waStatus.account_label ?? "WhatsApp"}`
                     : waStatus?.status === "bridge_offline"
@@ -517,7 +517,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     type="button"
                     onClick={handleWaConnect}
                     disabled={waBusy || waStatus?.bridge_online === false}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-[#06070A] text-xs font-semibold hover:bg-emerald-400 transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg sky-action text-xs font-semibold  transition-colors disabled:opacity-50"
                   >
                     <QrCode size={13} />
                     {waBusy ? "Starting..." : "Connect WhatsApp (QR)"}
@@ -528,7 +528,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                       type="button"
                       onClick={handleSyncChats}
                       disabled={syncing}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg aurora-card text-xs font-semibold text-slate-200 hover:text-white disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sky-control text-xs font-semibold text-slate-800 hover:text-slate-950 disabled:opacity-50"
                     >
                       <RefreshCw size={12} className={syncing ? "animate-spin" : ""} />
                       Sync Chats
@@ -537,7 +537,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                       type="button"
                       onClick={handleWaDisconnect}
                       disabled={waBusy}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs font-semibold hover:bg-rose-500/20"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-800 text-xs font-semibold hover:bg-rose-500/20"
                     >
                       <LogOut size={12} />
                       Unlink
@@ -548,7 +548,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             </div>
 
             {waStatus?.status === "bridge_offline" && (
-              <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3.5 py-2.5">
+              <p className="text-xs text-amber-800 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3.5 py-2.5">
                 {waStatus.error || "Run node index.mjs inside D:\\ai_twin\\whatsapp_bridge to enable QR linking."}
               </p>
             )}
@@ -577,7 +577,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                       : "bg-slate-500"
                   }`}
                 />
-                <span className="text-xs font-mono text-slate-300">
+                <span className="text-xs font-mono text-slate-700">
                   {tgStatus?.status === "connected"
                     ? `Connected: ${tgStatus.account_label ?? "Telegram"}`
                     : tgStatus?.status === "2fa_required"
@@ -594,7 +594,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     type="button"
                     onClick={handleSyncChats}
                     disabled={syncing}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg aurora-card text-xs font-semibold text-slate-200 hover:text-white disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sky-control text-xs font-semibold text-slate-800 hover:text-slate-950 disabled:opacity-50"
                   >
                     <RefreshCw size={12} className={syncing ? "animate-spin" : ""} />
                     Sync Chats
@@ -603,7 +603,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     type="button"
                     onClick={handleTgDisconnect}
                     disabled={tgBusy || !tgStatus}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-300 text-xs font-semibold hover:bg-rose-500/20"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-800 text-xs font-semibold hover:bg-rose-500/20"
                   >
                     <LogOut size={12} />
                     Disconnect
@@ -615,16 +615,16 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             {tgStatus?.status !== "connected" && (
               <div className="space-y-4">
                 {tgStatus?.configured === false && (
-                  <div className="rounded-xl bg-[#0B0D13] border border-sky-400/25 p-4 space-y-3">
+                  <div className="rounded-xl bg-slate-50 border border-sky-400/25 p-4 space-y-3">
                     <div className="flex items-center justify-between flex-wrap gap-2">
-                      <p className="text-xs font-semibold text-white">
+                      <p className="text-xs font-semibold text-slate-950">
                         Telegram app credentials required on this server
                       </p>
                       <a
                         href="https://my.telegram.org"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300"
+                        className="inline-flex items-center gap-1 text-[11px] text-sky-800 hover:text-sky-800"
                       >
                         Get from my.telegram.org <ExternalLink size={11} />
                       </a>
@@ -660,7 +660,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     <button
                       type="submit"
                       disabled={tgBusy || !tgStatus}
-                      className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl sky-action text-xs font-semibold shrink-0  disabled:opacity-50"
                     >
                       Verify
                     </button>
@@ -673,8 +673,8 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         onClick={() => setTgAuthMode("qr")}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                           tgAuthMode === "qr"
-                            ? "border-sky-400/50 bg-sky-500/15 text-sky-300"
-                            : "border-white/10 text-slate-400 hover:text-white"
+                            ? "border-sky-400/50 bg-sky-500/15 text-sky-800"
+                            : "border-slate-200 text-slate-600 hover:text-slate-950"
                         }`}
                       >
                         <QrCode size={12} /> QR Login
@@ -684,8 +684,8 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         onClick={() => setTgAuthMode("phone")}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                           tgAuthMode === "phone"
-                            ? "border-sky-400/50 bg-sky-500/15 text-sky-300"
-                            : "border-white/10 text-slate-400 hover:text-white"
+                            ? "border-sky-400/50 bg-sky-500/15 text-sky-800"
+                            : "border-slate-200 text-slate-600 hover:text-slate-950"
                         }`}
                       >
                         <Phone size={12} /> Phone + OTP
@@ -698,7 +698,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                           type="button"
                           onClick={handleTgQrStart}
                           disabled={tgBusy || !tgStatus}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-500 text-[#06070A] text-xs font-semibold hover:bg-sky-400 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg sky-action text-xs font-semibold  disabled:opacity-50"
                         >
                           <QrCode size={13} />
                           {tgBusy ? "Generating QR..." : "Generate Telegram QR"}
@@ -724,7 +724,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         <button
                           type="submit"
                           disabled={tgBusy || !tgStatus}
-                          className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
+                          className="px-4 py-2 rounded-xl sky-action text-xs font-semibold shrink-0  disabled:opacity-50"
                         >
                           Send Code
                         </button>
@@ -741,7 +741,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         <button
                           type="submit"
                           disabled={tgBusy || !tgStatus}
-                          className="px-4 py-2 rounded-xl bg-sky-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-sky-400 disabled:opacity-50"
+                          className="px-4 py-2 rounded-xl sky-action text-xs font-semibold shrink-0  disabled:opacity-50"
                         >
                           Connect
                         </button>
@@ -756,25 +756,25 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
 
         {/* UNIFIED SEARCHABLE ALLOWLIST */}
         {(isConnected || chats.length > 0) && (
-          <div className="pt-4 border-t border-white/10 space-y-3">
+          <div className="pt-4 border-t border-slate-200 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-semibold text-white">
+                <span className="text-xs font-semibold text-slate-950">
                   Choose chats to monitor
                 </span>
-                <span className="text-[11px] font-mono text-emerald-400">
+                <span className="text-[11px] font-mono text-emerald-800">
                   {enabledCount} active / {chats.length} total
                 </span>
-                <div className="inline-flex rounded-lg bg-[#0B0D13] border border-white/10 p-0.5 ml-1">
+                <div className="inline-flex rounded-lg bg-slate-50 border border-slate-200 p-0.5 ml-1">
                   {(["all", "private", "group"] as const).map((f) => (
                     <button
                       key={f}
                       type="button"
                       onClick={() => setChatFilter(f)}
-                      className={`px-2.5 py-1 rounded-md text-[10px] font-mono uppercase transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono uppercase transition-colors ${
                         chatFilter === f
-                          ? "bg-white text-[#06070A] font-semibold"
-                          : "text-slate-400 hover:text-white"
+                          ? "sky-action font-semibold"
+                          : "text-slate-600 hover:text-slate-950"
                       }`}
                     >
                       {f === "private" ? "DMs" : f}
@@ -786,10 +786,10 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
               <div className="relative w-full sm:w-60">
                 <Search
                   size={13}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600"
                 />
                 <input
-                  className="w-full rounded-lg pl-8 pr-3 py-1.5 text-xs bg-[#06070A] border border-white/10 text-white placeholder-slate-500 outline-none focus:border-indigo-400/60"
+                  className="w-full rounded-lg pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 text-slate-950 placeholder-slate-500 outline-none focus:border-sky-400/60"
                   placeholder="Search contact or group..."
                   value={chatSearch}
                   onChange={(e) => setChatSearch(e.target.value)}
@@ -800,7 +800,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             {activeTab === "whatsapp" && isConnected && (
               <form
                 onSubmit={handleAddManualContact}
-                className="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-[#0B0D13] border border-white/10"
+                className="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200"
               >
                 <input
                   className={inputCls}
@@ -818,7 +818,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                 <button
                   type="submit"
                   disabled={addingManual}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 text-[#06070A] text-xs font-semibold shrink-0 hover:bg-emerald-400 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl sky-action text-xs font-semibold shrink-0  disabled:opacity-50"
                 >
                   <UserPlus size={13} />
                   {addingManual ? "Adding..." : "Add 1-on-1 DM"}
@@ -827,7 +827,7 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
             )}
 
             {filteredChats.length === 0 ? (
-              <p className="text-xs text-slate-500 py-6 text-center">
+              <p className="text-xs text-slate-600 py-6 text-center">
                 No chats discovered yet. Click <strong>Sync Chats</strong> or wait for a message.
               </p>
             ) : (
@@ -839,16 +839,16 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                     onClick={() => void handleToggleChat(chat)}
                     className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all ${
                       chat.enabled
-                        ? "border-emerald-400/40 bg-emerald-500/10 text-white"
-                        : "border-white/10 bg-[#0B0D13] text-slate-300 hover:border-white/20"
+                        ? "border-emerald-400/40 bg-emerald-500/10 text-slate-950"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-400"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                           chat.chat_type === "private"
-                            ? "bg-indigo-500/15 text-indigo-300"
-                            : "bg-sky-500/15 text-sky-300"
+                            ? "bg-sky-500/15 text-sky-800"
+                            : "bg-sky-500/15 text-sky-800"
                         }`}
                       >
                         {chat.chat_type === "private" ? (
@@ -861,17 +861,17 @@ export function PersonalChatsHub({ token, onChanged }: PersonalChatsHubProps) {
                         <p className="text-xs font-medium truncate">
                           {chat.chat_title || chat.chat_id}
                         </p>
-                        <p className="text-[10px] font-mono uppercase text-slate-500">
+                        <p className="text-[11px] font-mono uppercase text-slate-600">
                           {chat.chat_type === "private" ? "Personal DM" : chat.chat_type}
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                      className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                         chat.enabled
-                          ? "bg-emerald-400 text-[#06070A]"
-                          : "bg-white/[0.06] text-slate-400"
+                          ? "sky-action"
+                          : "bg-slate-100 text-slate-600"
                       }`}
                     >
                       {chat.enabled ? "ON" : "OFF"}

@@ -109,33 +109,33 @@ export function DraftAndStyleStudio({
   const pendingDrafts = drafts.filter((d) => d.status === "pending");
 
   const inputCls =
-    "w-full rounded-xl px-3.5 py-2 text-xs font-medium outline-none border bg-[#070708] border-white/10 text-white placeholder-[#71717A] focus:border-white/30";
+    "w-full rounded-xl px-3.5 py-2 text-xs font-medium outline-none border bg-white border-slate-200 text-slate-950 placeholder-[#71717A] focus:border-slate-200";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Draft-and-Approve Reply Queue */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D0F14] p-6 space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-800 flex items-center justify-center">
               <Send size={18} />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white">
+              <h2 className="text-base font-semibold text-slate-950">
                 Draft-and-Approve Reply Queue
               </h2>
-              <p className="text-xs text-[#8E8E93]">
+              <p className="text-xs text-slate-600">
                 Review AI replies before they send on Telegram or WhatsApp.
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase bg-amber-500/10 text-amber-300 border border-amber-500/25">
+          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase bg-amber-500/10 text-amber-800 border border-amber-500/25">
             {pendingDrafts.length} Pending
           </span>
         </div>
 
         {pendingDrafts.length === 0 ? (
-          <p className="text-xs text-[#71717A] py-6 text-center">
+          <p className="text-xs text-slate-600 py-6 text-center">
             No pending draft replies. When Draft Mode is enabled, replies waiting for your approval appear here.
           </p>
         ) : (
@@ -143,14 +143,14 @@ export function DraftAndStyleStudio({
             {pendingDrafts.map((draft) => (
               <div
                 key={draft.id}
-                className="p-3.5 rounded-xl bg-[#11131A] border border-white/10 space-y-2.5"
+                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5"
               >
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-white">
-                    {draft.sender_name} · <span className="font-mono uppercase text-emerald-400">{draft.channel}</span>
+                  <span className="font-semibold text-slate-950">
+                    {draft.sender_name} · <span className="font-mono uppercase text-emerald-800">{draft.channel}</span>
                   </span>
                 </div>
-                <p className="text-xs text-[#8E8E93] italic">
+                <p className="text-xs text-slate-600 italic">
                   “{draft.inbound_text}”
                 </p>
                 <textarea
@@ -163,14 +163,14 @@ export function DraftAndStyleStudio({
                   <button
                     disabled={busyId === draft.id}
                     onClick={() => handleReject(draft)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 border border-white/10 text-[#8E8E93] hover:text-white hover:bg-white/10"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-950 hover:bg-slate-100"
                   >
                     <X size={12} /> Reject
                   </button>
                   <button
                     disabled={busyId === draft.id}
                     onClick={() => handleApprove(draft)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#070708] hover:bg-zinc-200 disabled:opacity-50"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold sky-action  disabled:opacity-50"
                   >
                     <Check size={12} /> Approve &amp; Send
                   </button>
@@ -182,22 +182,22 @@ export function DraftAndStyleStudio({
       </div>
 
       {/* Style-RAG & LoRA Training Examples */}
-      <div className="rounded-2xl border border-white/10 bg-[#0D0F14] p-6 space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-400/25 text-indigo-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/25 text-sky-800 flex items-center justify-center">
               <Sparkles size={18} />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white">
+              <h2 className="text-base font-semibold text-slate-950">
                 Style-RAG &amp; LoRA Voice Samples
               </h2>
-              <p className="text-xs text-[#8E8E93]">
+              <p className="text-xs text-slate-600">
                 Teaches your AI Twin how you talk immediately &amp; feeds your LoRA JSONL dataset.
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase bg-indigo-500/10 text-indigo-300 border border-indigo-400/25">
+          <span className="px-2.5 py-1 rounded-md text-[11px] font-mono uppercase bg-sky-500/10 text-sky-800 border border-sky-400/25">
             {samples.length} Samples
           </span>
         </div>
@@ -219,7 +219,7 @@ export function DraftAndStyleStudio({
             <button
               type="submit"
               disabled={addingSample}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-[#070708] hover:bg-zinc-200 shrink-0 disabled:opacity-50"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-semibold sky-action  shrink-0 disabled:opacity-50"
             >
               <Plus size={13} /> Add
             </button>
@@ -230,15 +230,15 @@ export function DraftAndStyleStudio({
           {samples.slice(0, 8).map((s) => (
             <div
               key={s.id}
-              className="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#11131A] border border-white/10"
+              className="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200"
             >
               <div className="text-xs space-y-0.5 min-w-0">
-                <p className="text-[#8E8E93] truncate">In: {s.context_prompt}</p>
-                <p className="font-medium text-white truncate">You: {s.user_reply}</p>
+                <p className="text-slate-600 truncate">In: {s.context_prompt}</p>
+                <p className="font-medium text-slate-950 truncate">You: {s.user_reply}</p>
               </div>
               <button
                 onClick={() => handleDeleteSample(s.id)}
-                className="p-1 text-[#71717A] hover:text-rose-400 shrink-0"
+                className="p-1 text-slate-600 hover:text-rose-800 shrink-0"
               >
                 <Trash2 size={13} />
               </button>

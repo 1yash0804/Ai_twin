@@ -37,7 +37,7 @@ export function VideoModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/35 backdrop-blur-md p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -48,15 +48,15 @@ export function VideoModal({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl rounded-2xl bg-[#0B0D12] border border-white/15 shadow-2xl overflow-hidden"
+            className="relative w-full max-w-5xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-white truncate">
+                <p className="text-sm font-semibold text-black truncate">
                   {title}
                 </p>
                 {subtitle && (
-                  <p className="text-[11px] font-mono text-slate-400 truncate">
+                  <p className="text-[11px] font-mono text-slate-600 truncate">
                     {subtitle}
                   </p>
                 )}
@@ -65,7 +65,7 @@ export function VideoModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close video modal"
-                className="w-8 h-8 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center transition-colors shrink-0"
+                className="w-8 h-8 rounded-lg border border-slate-200 text-slate-600 hover:text-black hover:bg-sky-50 flex items-center justify-center transition-colors shrink-0"
               >
                 <X size={16} />
               </button>

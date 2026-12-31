@@ -72,27 +72,27 @@
 
   html,
   body {
-    background-color: #06070A;
-    color: #F8FAFC;
-    color-scheme: dark;
+    background-color: #fff;
+    color: #090909;
+    color-scheme: light;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Sleek dark obsidian scrollbars */
+  /* Scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #06070A;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(25, 50, 69, 0.18);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.24);
+    background: rgba(25, 50, 69, 0.32);
   }
 }
 

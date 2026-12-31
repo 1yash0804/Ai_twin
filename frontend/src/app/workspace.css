@@ -1,0 +1,118 @@
+/* Shared surfaces for authenticated pages and sign-in. */
+.sky-workspace, .sky-auth {
+  --sky-line: #dce7ed;
+  --sky-shadow: 0 4px 18px #03507d0b, 0 1px 3px #03507d0d;
+  color: #090909;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: #e6f6ff;
+}
+.sky-workspace::before, .sky-auth::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/sky-wide.svg") center / 100% 100% no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+.sky-workspace {
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(16px, 2.5vw, 42px);
+  gap: clamp(16px, 2vw, 30px);
+  justify-content: center;
+}
+.sky-main {flex: 1; max-width: 1330px;}
+.sky-sidebar {
+  width: 212px;
+  position: sticky;
+  top: 18px;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  padding: 8px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: var(--sky-shadow);
+}
+.sky-brand {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: #090909;
+  font-size: 19px;
+  letter-spacing: -.055em;
+  font-weight: 700;
+}
+.sky-sidebar .sky-brand {padding: 12px 15px 20px}
+.sky-sidebar nav {display: grid; gap: 3px}
+.sky-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 30px;
+  padding: 13px 16px;
+  color: #354355;
+  transition: background-color .14s, color .14s;
+}
+.sky-sidebar nav a:hover {background: #e7f6ff; color: black}
+.sky-sidebar nav a[aria-current] {background: #090909; color: white}
+.sky-sidebar nav a:nth-child(5) {margin-top: 18px}
+.sky-bar {
+  min-height: 62px;
+  border-radius: 40px;
+  background: white;
+  box-shadow: var(--sky-shadow);
+}
+.sky-bar button {border-radius: 30px}
+.sky-paper, .sky-auth-card {
+  background: white;
+  border-radius: 30px;
+  box-shadow: var(--sky-shadow);
+  min-width: 0;
+}
+.sky-paper {margin-top: 20px;min-height: calc(100svh - 82px - clamp(32px,5vw,84px))}
+.sky-auth-card {box-shadow: 0 12px 54px #00588319; border: 1px solid #deedf6}
+:is(.sky-workspace, .sky-auth) h1 {
+  font: italic 400 clamp(48px,5.2vw,76px)/1.03 "Instrument Serif",Georgia,serif;
+  color: black;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.sky-auth h1 {font-size: clamp(42px, 5vw, 56px)}
+:is(.sky-workspace,.sky-auth) ::selection {background: #a5e4ff;color: #090909}
+:is(.sky-workspace,.sky-auth) :is(button,summary):not(:disabled) {cursor: pointer}
+:is(.sky-workspace,.sky-auth) :focus-visible {outline: 2px solid #007bc0; outline-offset: 2px}
+:is(.sky-workspace,.sky-auth) :is(input,select,textarea):focus {border-color: #05aaff; outline: 2px solid #05aaff26;outline-offset: 1px}
+:is(.sky-workspace,.sky-auth) :is(input,textarea)::placeholder {color: #627185}
+.sky-panel {
+  background: white;
+  border: 1px solid var(--sky-line);
+  box-shadow: 0 2px 5px #23496607;
+}
+.sky-control {background: #f3f8fc; border: 1px solid var(--sky-line)}
+.sky-control:hover {background: #e3f3ff}
+.sky-action {
+  background: #090909;
+  color: white;
+  border-radius: 999px;
+  transition: background-color .16s;
+}
+.sky-action:hover:not(:disabled) {background: #123c59; color:white}
+.sky-paper :is(h2,h3) {letter-spacing: -.025em}
+.sky-paper article {scroll-margin-top: 98px}
+.sky-paper details summary {cursor:pointer}
+@media(max-width: 740px) {
+  .sky-workspace {padding: 10px}
+  .sky-workspace::before,.sky-auth::before {background-image: url("/sky-small.svg")}
+  .sky-paper {border-radius: 22px; margin-top: 12px; min-height: calc(100svh - 86px)}
+  .sky-bar {top: 8px;min-height: 54px}
+  .sky-auth-card {border-radius: 24px}
+  :is(.sky-workspace,.sky-auth) :is(input:not([type="checkbox"]),textarea,select) {font-size:16px}
+  .sky-paper :is(input,textarea,select) {min-width:0;max-width:100%}
+}
+@media(prefers-reduced-motion: reduce) {
+  :is(.sky-workspace,.sky-auth) * {transition: none !important;animation: none !important}
+}

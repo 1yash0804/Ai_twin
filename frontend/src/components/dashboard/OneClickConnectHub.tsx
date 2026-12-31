@@ -101,16 +101,16 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
   const activeTgGroups = tgChats.filter((c) => !c.muted);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0D0F14] p-5 space-y-4">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles size={14} className="text-emerald-400" />
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8E93]">
+          <Sparkles size={14} className="text-emerald-800" />
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-600">
             1-Click Quick Connect
           </h2>
         </div>
         {feedback && (
-          <span className="text-xs font-mono text-emerald-400">
+          <span className="text-xs font-mono text-emerald-800">
             {feedback}
           </span>
         )}
@@ -118,15 +118,15 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* 1. Telegram */}
-        <div className="p-4 rounded-xl bg-[#11131A] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between gap-3">
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-colors flex flex-col justify-between gap-3">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 text-sky-400 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-sky-800 flex items-center justify-center shrink-0">
                 <Send size={15} />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-white">Telegram Groups</p>
-                <p className="text-[11px] text-[#8E8E93] truncate">
+                <p className="text-sm font-semibold text-slate-950">Telegram Groups</p>
+                <p className="text-[11px] text-slate-600 truncate">
                   {profile?.telegram_connected && activeTgGroups.length > 0
                     ? `Listening: ${activeTgGroups
                         .map((g) => g.chat_title || g.chat_id)
@@ -138,17 +138,17 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
               </div>
             </div>
             {profile?.telegram_connected && activeTgGroups.length > 0 ? (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 shrink-0 whitespace-nowrap">
                 <CheckCircle2 size={11} />
                 Connected · {activeTgGroups.length} group
                 {activeTgGroups.length === 1 ? "" : "s"}
               </span>
             ) : profile?.telegram_connected ? (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-300 shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-800 shrink-0 whitespace-nowrap">
                 Bot Linked · 0 Groups
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[#71717A] shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-600 shrink-0 whitespace-nowrap">
                 Not connected
               </span>
             )}
@@ -161,19 +161,19 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
         </div>
 
         {/* 2. WhatsApp */}
-        <div className="p-4 rounded-xl bg-[#11131A] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between gap-3">
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-colors flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 flex items-center justify-center">
                 <MessageCircle size={15} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">WhatsApp</p>
-                <p className="text-[11px] text-[#8E8E93]">Cloud API + Voice Notes</p>
+                <p className="text-sm font-semibold text-slate-950">WhatsApp</p>
+                <p className="text-[11px] text-slate-600">Cloud API + Voice Notes</p>
               </div>
             </div>
             {profile?.whatsapp_phone && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-800">
                 <CheckCircle2 size={12} /> Linked
               </span>
             )}
@@ -183,12 +183,12 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
               value={waInput}
               onChange={(e) => setWaInput(e.target.value)}
               placeholder="+91 9876543210"
-              className="flex-1 min-w-0 rounded-lg px-3 py-1.5 text-xs font-mono bg-[#070708] border border-white/10 text-white placeholder-[#71717A] outline-none focus:border-emerald-400/60"
+              className="flex-1 min-w-0 rounded-lg px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 text-slate-950 placeholder-[#71717A] outline-none focus:border-emerald-400/60"
             />
             <button
               type="submit"
               disabled={waBusy || !waInput.trim()}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#070708] hover:bg-zinc-200 disabled:opacity-50 shrink-0 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold sky-action  disabled:opacity-50 shrink-0 transition-colors"
             >
               {waBusy ? "..." : profile?.whatsapp_phone ? "Update" : "Connect"}
             </button>
@@ -196,15 +196,15 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
         </div>
 
         {/* 3. Local-First Vault */}
-        <div className="p-4 rounded-xl bg-[#11131A] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between gap-3">
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-colors flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 flex items-center justify-center">
                 <Lock size={15} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Local-First Vault</p>
-                <p className="text-[11px] text-[#8E8E93]">
+                <p className="text-sm font-semibold text-slate-950">Local-First Vault</p>
+                <p className="text-[11px] text-slate-600">
                   {vault?.vault_enabled
                     ? `${vault.pending_count} pending encrypted item(s)`
                     : "Store tasks & memories on this device"}
@@ -218,8 +218,8 @@ export function OneClickConnectHub({ onSynced }: { onSynced?: () => void }) {
             onClick={handleOneClickVault}
             className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
               vault?.vault_enabled
-                ? "bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25"
-                : "bg-white text-[#070708] hover:bg-zinc-200"
+                ? "bg-emerald-500/15 border border-emerald-500/35 text-emerald-800 hover:bg-emerald-500/25"
+                : "sky-action "
             }`}
           >
             {vault?.vault_enabled ? (

@@ -39,42 +39,42 @@ import {
 
 const PRIORITY = {
   high: {
-    pill: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    pill: "bg-rose-500/15 text-rose-800 border-rose-500/30",
     dot: "bg-rose-400",
     label: "High",
   },
   medium: {
-    pill: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    pill: "bg-amber-500/15 text-amber-800 border-amber-500/30",
     dot: "bg-amber-400",
     label: "Medium",
   },
   low: {
-    pill: "bg-white/[0.05] text-slate-300 border-white/10",
+    pill: "bg-slate-100 text-slate-700 border-slate-200",
     dot: "bg-slate-400",
     label: "Low",
   },
 } as const;
 
 const SOURCE = {
-  telegram: "bg-sky-500/10 text-sky-300 border-sky-500/25",
-  whatsapp: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
-  manual: "bg-indigo-500/10 text-indigo-300 border-indigo-500/25",
-  chat: "bg-violet-500/10 text-violet-300 border-violet-500/25",
+  telegram: "bg-sky-500/10 text-sky-800 border-sky-500/25",
+  whatsapp: "bg-emerald-500/10 text-emerald-800 border-emerald-500/25",
+  manual: "bg-sky-500/10 text-sky-800 border-sky-500/25",
+  chat: "bg-violet-500/10 text-sky-800 border-violet-500/25",
 };
 
 const STATUS = {
   pending: {
-    pill: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    pill: "bg-amber-500/15 text-amber-800 border-amber-500/30",
     icon: <Clock size={11} />,
     label: "Pending",
   },
   needs_review: {
-    pill: "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+    pill: "bg-sky-500/15 text-sky-800 border-sky-400/30",
     icon: <AlertCircle size={11} />,
     label: "Needs Review",
   },
   done: {
-    pill: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    pill: "bg-emerald-500/15 text-emerald-800 border-emerald-500/30",
     icon: <CheckCircle2 size={11} />,
     label: "Done",
   },
@@ -90,13 +90,13 @@ function ConfidenceBar({ score }: { score: number }) {
       : "bg-rose-400";
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex-1 h-1.5 bg-white/[0.07] rounded-full overflow-hidden max-w-[64px]">
+      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden max-w-[64px]">
         <div
           className={`h-full rounded-full ${color} transition-all duration-500`}
           style={{ width: `${pct}%` }}
         />
       </div>
-      <span className="text-[10px] font-mono text-slate-400 tabular-nums">
+      <span className="text-[11px] font-mono text-slate-600 tabular-nums">
         {pct}%
       </span>
     </div>
@@ -105,11 +105,11 @@ function ConfidenceBar({ score }: { score: number }) {
 
 function SkeletonRow() {
   return (
-    <tr className="border-b border-white/[0.06]">
+    <tr className="border-b border-slate-200">
       {[...Array(7)].map((_, i) => (
         <td key={i} className="px-6 py-5">
           <div
-            className="h-4 bg-white/[0.06] rounded animate-pulse"
+            className="h-4 bg-slate-100 rounded animate-pulse"
             style={{ width: `${40 + i * 8}%` }}
           />
         </td>
@@ -127,7 +127,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+      <label className="text-[11px] font-mono uppercase tracking-widest text-slate-600">
         {label}
       </label>
       {children}
@@ -154,7 +154,7 @@ function buildGoogleCalendarUrl(task: Task): string {
 }
 
 const inputCls =
-  "w-full rounded-xl px-4 py-3 text-sm outline-none border transition-colors bg-[#06070A] border-white/10 text-white placeholder-slate-500 focus:border-indigo-400/60";
+  "w-full rounded-xl px-4 py-3 text-sm outline-none border transition-colors bg-slate-50 border-slate-200 text-slate-950 placeholder-slate-500 focus:border-sky-400/60";
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -333,8 +333,8 @@ export default function TasksPage() {
     {
       key: "needs_review",
       title: "Needs Review",
-      accent: "border-t-indigo-400",
-      dot: "bg-indigo-400",
+      accent: "border-t-sky-400",
+      dot: "bg-sky-400",
       items: baseFiltered.filter((t) => t.status === "needs_review"),
     },
     {
@@ -359,10 +359,10 @@ export default function TasksPage() {
       <FadeUp>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white">
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
               Tasks
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Tasks and deadlines extracted from your Telegram &amp; WhatsApp
               conversations.
             </p>
@@ -370,14 +370,14 @@ export default function TasksPage() {
 
           <div className="flex items-center gap-2.5 flex-wrap">
             {/* Kanban vs Table toggle */}
-            <div className="inline-flex p-1 rounded-xl bg-[#0B0D13] border border-white/10">
+            <div className="inline-flex p-1 rounded-xl bg-slate-50 border border-slate-200">
               <button
                 type="button"
                 onClick={() => setViewMode("kanban")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   viewMode === "kanban"
-                    ? "bg-white text-[#06070A]"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <Kanban size={13} />
@@ -388,8 +388,8 @@ export default function TasksPage() {
                 onClick={() => setViewMode("table")}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   viewMode === "table"
-                    ? "bg-white text-[#06070A]"
-                    : "text-slate-400 hover:text-white"
+                    ? "sky-action"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 <Table2 size={13} />
@@ -401,14 +401,14 @@ export default function TasksPage() {
               type="button"
               onClick={handleExportTasks}
               title="Export tasks as JSON"
-              className="p-2.5 rounded-xl aurora-card text-slate-400 hover:text-white"
+              className="p-2.5 rounded-xl sky-control text-slate-600 hover:text-slate-950"
             >
               <Download size={16} />
             </button>
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#06070A] hover:bg-slate-200 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold sky-action  transition-colors"
             >
               <Plus size={15} />
               Add Task
@@ -434,16 +434,16 @@ export default function TasksPage() {
                   onClick={() => setFilter(tab.id as typeof filter)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                     filter === tab.id
-                      ? "bg-white text-[#06070A] border-white"
-                      : "bg-[#0B0D13] border-white/10 text-slate-400 hover:text-white"
+                      ? "sky-action border-transparent"
+                      : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-950"
                   }`}
                 >
                   {tab.label}
                   <span
                     className={`text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
                       filter === tab.id
-                        ? "bg-black/15 text-[#06070A]"
-                        : "bg-white/[0.06] text-slate-400"
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {tab.count}
@@ -452,25 +452,25 @@ export default function TasksPage() {
               ))}
             </div>
           ) : (
-            <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
+            <div className="flex items-center gap-4 text-xs font-mono text-slate-600">
               <span>Total: {tasks.length}</span>
-              <span className="text-amber-400">Open: {pendingCount}</span>
-              <span className="text-emerald-400">Done: {doneCount}</span>
+              <span className="text-amber-800">Open: {pendingCount}</span>
+              <span className="text-emerald-800">Done: {doneCount}</span>
             </div>
           )}
 
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/10 bg-[#0B0D13] focus-within:border-indigo-400/60 transition-colors">
-              <Search size={14} className="text-slate-500 shrink-0" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus-within:border-sky-400/60 transition-colors">
+              <Search size={14} className="text-slate-600 shrink-0" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tasks..."
-                className="bg-transparent outline-none text-xs text-white placeholder-slate-500 w-44"
+                className="bg-transparent outline-none text-xs text-slate-950 placeholder-slate-500 w-44"
               />
               {searchQuery && (
                 <button type="button" onClick={() => setSearchQuery("")}>
-                  <X size={12} className="text-slate-500 hover:text-white" />
+                  <X size={12} className="text-slate-600 hover:text-slate-950" />
                 </button>
               )}
             </div>
@@ -479,7 +479,7 @@ export default function TasksPage() {
               onChange={(e) =>
                 setPriorityFilter(e.target.value as typeof priorityFilter)
               }
-              className="px-3 py-2 rounded-xl text-xs font-medium border border-white/10 bg-[#0B0D13] text-slate-300 outline-none focus:border-indigo-400/60"
+              className="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 outline-none focus:border-sky-400/60"
             >
               <option value="all">All priorities</option>
               <option value="high">High priority</option>
@@ -491,7 +491,7 @@ export default function TasksPage() {
       </FadeUp>
 
       {error && (
-        <div className="flex items-center gap-2 text-xs text-rose-300 bg-rose-500/10 border border-rose-500/25 rounded-xl px-4 py-3">
+        <div className="flex items-center gap-2 text-xs text-rose-800 bg-rose-500/10 border border-rose-500/25 rounded-xl px-4 py-3">
           <AlertCircle size={14} /> {error}
         </div>
       )}
@@ -503,16 +503,16 @@ export default function TasksPage() {
             {kanbanColumns.map((col) => (
               <div
                 key={col.key}
-                className={`rounded-2xl aurora-panel border-t-2 ${col.accent} flex flex-col overflow-hidden min-h-[420px]`}
+                className={`rounded-2xl sky-panel border-t-2 ${col.accent} flex flex-col overflow-hidden min-h-[420px]`}
               >
-                <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-[#06070A]/40">
+                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${col.dot}`} />
-                    <h3 className="text-sm font-semibold text-white">
+                    <h3 className="text-sm font-semibold text-slate-950">
                       {col.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
                     {col.items.length}
                   </span>
                 </div>
@@ -522,12 +522,12 @@ export default function TasksPage() {
                     [...Array(2)].map((_, i) => (
                       <div
                         key={i}
-                        className="h-28 rounded-xl bg-white/[0.04] animate-pulse"
+                        className="h-28 rounded-xl bg-slate-100 animate-pulse"
                       />
                     ))}
 
                   {!loading && col.items.length === 0 && (
-                    <div className="py-14 text-center text-xs text-slate-500">
+                    <div className="py-14 text-center text-xs text-slate-600">
                       No tasks in {col.title.toLowerCase()}
                     </div>
                   )}
@@ -544,16 +544,16 @@ export default function TasksPage() {
                       return (
                         <div
                           key={task.id}
-                          className="rounded-xl aurora-card p-4 space-y-3"
+                          className="rounded-xl sky-control p-4 space-y-3"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span
-                              className={`px-2 py-0.5 rounded border text-[9px] font-mono uppercase tracking-wider ${srcCls}`}
+                              className={`px-2 py-0.5 rounded border text-[11px] font-mono uppercase tracking-wider ${srcCls}`}
                             >
                               {src}
                             </span>
                             <span
-                              className={`flex items-center gap-1 px-2 py-0.5 rounded border text-[9px] font-mono uppercase ${prio.pill}`}
+                              className={`flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-mono uppercase ${prio.pill}`}
                             >
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${prio.dot}`}
@@ -566,14 +566,14 @@ export default function TasksPage() {
                             <p
                               className={`text-sm font-semibold leading-snug ${
                                 task.status === "done"
-                                  ? "line-through text-slate-500"
-                                  : "text-white"
+                                  ? "line-through text-slate-600"
+                                  : "text-slate-950"
                               }`}
                             >
                               {task.title ?? task.description}
                             </p>
                             {task.title && task.description && (
-                              <p className="text-xs text-slate-400 mt-1 line-clamp-2">
+                              <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                                 {task.description}
                               </p>
                             )}
@@ -583,15 +583,15 @@ export default function TasksPage() {
                             <ConfidenceBar score={task.confidence_score} />
                           )}
 
-                          <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.07]">
-                            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                          <div className="flex items-center justify-between pt-2.5 border-t border-slate-200">
+                            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-600">
                               {task.id < 0 && (
-                                <span className="inline-flex items-center gap-1 text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-emerald-800">
                                   <Lock size={10} /> Vault
                                 </span>
                               )}
                               {task.due_date && (
-                                <span className="inline-flex items-center gap-1 text-amber-300">
+                                <span className="inline-flex items-center gap-1 text-amber-800">
                                   <Clock size={10} /> {task.due_date}
                                 </span>
                               )}
@@ -604,7 +604,7 @@ export default function TasksPage() {
                                   onClick={() =>
                                     void handleSetStatus(task, "pending")
                                   }
-                                  className="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-[10px] font-mono font-semibold text-indigo-200"
+                                  className="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-[11px] font-mono font-semibold text-sky-800"
                                 >
                                   Approve
                                 </button>
@@ -615,7 +615,7 @@ export default function TasksPage() {
                                   onClick={() =>
                                     void handleSetStatus(task, "done")
                                   }
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[10px] font-mono font-semibold text-emerald-300"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[11px] font-mono font-semibold text-emerald-800"
                                 >
                                   <Check size={11} /> Done
                                 </button>
@@ -626,7 +626,7 @@ export default function TasksPage() {
                                   onClick={() =>
                                     void handleSetStatus(task, "pending")
                                   }
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] text-[10px] font-mono text-slate-300"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-100 text-[11px] font-mono text-slate-700"
                                   title="Reopen"
                                 >
                                   <RotateCcw size={10} /> Reopen
@@ -637,7 +637,7 @@ export default function TasksPage() {
                                   href={buildGoogleCalendarUrl(task)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-600 hover:text-sky-800 hover:bg-sky-500/10 transition-colors"
                                   title="Add to Google Calendar"
                                 >
                                   <CalendarPlus size={12} />
@@ -646,7 +646,7 @@ export default function TasksPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteTask(task)}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                                className="p-1.5 rounded-lg text-slate-600 hover:text-rose-800 hover:bg-rose-500/10 transition-colors"
                                 title="Delete"
                               >
                                 <Trash2 size={12} />
@@ -666,9 +666,9 @@ export default function TasksPage() {
       {/* VIEW 2: TABLE */}
       {viewMode === "table" && (
         <FadeUp delay={0.08}>
-          <div className="rounded-2xl overflow-hidden aurora-panel">
-            <div className="px-6 py-3.5 border-b border-white/10 bg-[#06070A]/40 flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400">
+          <div className="rounded-2xl overflow-hidden sky-panel">
+            <div className="px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-600">
                 {shown.length} {filter === "all" ? "total" : filter}
               </span>
             </div>
@@ -685,11 +685,11 @@ export default function TasksPage() {
 
             {!loading && tasks.length === 0 && (
               <div className="py-20 text-center space-y-2">
-                <Zap size={20} className="text-amber-400/60 mx-auto" />
-                <p className="text-sm font-medium text-slate-300">
+                <Zap size={20} className="text-amber-800 mx-auto" />
+                <p className="text-sm font-medium text-slate-700">
                   No tasks yet
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   Create one manually or connect Telegram/WhatsApp to extract
                   automatically.
                 </p>
@@ -697,7 +697,7 @@ export default function TasksPage() {
             )}
 
             {!loading && shown.length > 0 && (
-              <ul className="divide-y divide-white/10">
+              <ul className="divide-y divide-slate-200">
                     {shown.map((task) => {
                       const src = (task.source ?? "manual").toLowerCase();
                       const prio =
@@ -712,17 +712,17 @@ export default function TasksPage() {
                       return (
                         <li key={task.id} className="flex flex-col gap-4 sm:flex-row sm:items-center justify-between p-5">
                           <div className="min-w-0 space-y-2">
-                            <p className={task.status === "done" ? "line-through text-slate-400 break-words" : "font-medium break-words"}>
+                            <p className={task.status === "done" ? "line-through text-slate-600 break-words" : "font-medium break-words"}>
                               {task.title || task.description}
                             </p>
                             <div className="flex items-center flex-wrap gap-2 text-xs">
-                              {task.due_date && <span className="text-amber-200 mr-1">{task.due_date}</span>}
+                              {task.due_date && <span className="text-amber-800 mr-1">{task.due_date}</span>}
                               <span className={"rounded-md border px-2 py-1 capitalize " + srcCls}>{src}</span>
                               <span className={"rounded-md border px-2 py-1 " + stat.pill}>{stat.label}</span>
                               {task.priority === "high" && <span className={"rounded-md border px-2 py-1 " + prio.pill}>High priority</span>}
                               {task.id < 0 && <span>Local vault</span>}
                             </div>
-                            <details className="text-sm text-slate-400">
+                            <details className="text-sm text-slate-600">
                               <summary className="cursor-pointer">Details</summary>
                               <p className="my-2 break-words">{task.description}</p>
                               <p>Priority {prio.label}</p>
@@ -740,7 +740,7 @@ export default function TasksPage() {
                                     ? "Reopen task"
                                     : "Mark done"
                                 }
-                                className="inline-flex gap-2 items-center text-sm px-3 py-2 rounded-lg bg-indigo-400/15 text-indigo-200 hover:bg-indigo-400/30"
+                                className="inline-flex gap-2 items-center text-sm px-3 py-2 rounded-lg bg-sky-400/15 text-sky-800 hover:bg-sky-400/30"
                               >
                                 <Check size={15}/>
                                 {task.status === "needs_review" ? "Approve" : task.status === "done" ? "Reopen" : "Mark done"}
@@ -751,7 +751,7 @@ export default function TasksPage() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   title="Add to Google Calendar"
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-sky-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-600 hover:text-sky-800 hover:bg-sky-500/10 transition-colors"
                                 >
                                   <CalendarPlus size={14} strokeWidth={2.2} />
                                 </a>
@@ -760,7 +760,7 @@ export default function TasksPage() {
                                 type="button"
                                 onClick={() => void handleDeleteTask(task)}
                                 title="Delete task"
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                                className="p-1.5 rounded-lg text-slate-600 hover:text-rose-800 hover:bg-rose-500/10 transition-colors"
                               >
                                 <Trash2 size={14} strokeWidth={2.2} />
                               </button>
@@ -782,7 +782,7 @@ export default function TasksPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/35 backdrop-blur-md"
             onClick={() => setShowModal(false)}
           >
             <motion.div
@@ -791,16 +791,16 @@ export default function TasksPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl aurora-panel border border-white/15 p-6 space-y-5 shadow-2xl"
+              className="w-full max-w-md rounded-2xl sky-panel border border-slate-200 p-6 space-y-5 shadow-lg"
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-slate-950">
                   New task
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white"
+                  className="p-1.5 rounded-lg text-slate-600 hover:text-slate-950"
                 >
                   <X size={16} />
                 </button>
@@ -855,21 +855,21 @@ export default function TasksPage() {
                 </div>
 
                 {submitError && (
-                  <p className="text-xs text-rose-400">{submitError}</p>
+                  <p className="text-xs text-rose-800">{submitError}</p>
                 )}
 
                 <div className="flex justify-end gap-2.5 pt-2">
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-slate-300"
+                    className="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-100 text-slate-700"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-white text-[#06070A] hover:bg-slate-200 disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl text-xs font-semibold sky-action  disabled:opacity-50"
                   >
                     {submitting ? "Creating..." : "Create Task"}
                   </button>

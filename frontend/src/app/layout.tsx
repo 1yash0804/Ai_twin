@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
+import "./workspace.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,13 +28,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body
-        className={`${inter.className} bg-[#070708] text-white antialiased selection:bg-white/20 selection:text-white`}
+        className={`${inter.className} antialiased`}
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   );
