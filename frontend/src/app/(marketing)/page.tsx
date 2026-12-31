@@ -1,54 +1,78 @@
 import Link from "next/link";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight, LockKeyhole, Send, MessageCircle, Mic, Languages, ListChecks, Link2, MessageSquareText, ShieldCheck } from "lucide-react";
 import ChatExample from "@/components/marketing/ChatExample";
+import TwinOrbit from "@/components/marketing/TwinOrbit";
+import ProductTour, { WatchDemo } from "@/components/marketing/ProductTour";
+
+const steps = [
+  {icon:Link2, title:"Choose a chat", text:"Add the bot to a Telegram group, or link your personal account and select the chats you want to include."},
+  {icon:MessageSquareText, title:"Talk as usual", text:"Make plans in English or Hinglish. TwinLabs looks for promises, deadlines and details as messages arrive."},
+  {icon:ListChecks, title:"Open your inbox", text:"Review what was saved, check the due dates and tick off completed work. Ask Twin when you need more context."}
+];
 
 export default function MarketingPage() {
   return (
     <>
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <section className="grid lg:grid-cols-[1fr_0.95fr] items-center gap-12 lg:gap-16 pt-12 pb-16 lg:py-24">
+      <section className="hero site-wrap">
+        <div className="hero-copy">
+          <p className="inline-flex gap-2.5 items-center rounded-full border border-violet-300/20 bg-violet-300/5 px-4 py-2 text-xs font-medium text-[#d0c8ff]">
+            <span className="w-2 h-2 rounded-full bg-[#ac98ff] shadow-[0_0_12px_#bdaaff]"/> AI assistant for Telegram &amp; WhatsApp
+          </p>
+          <h1>A second brain<br/><span>for your chats.</span></h1>
+          <p className="text-zinc-300 text-lg leading-relaxed max-w-[29rem]">
+            Turn everyday conversations into a personal inbox of tasks, deadlines and memories. Get a draft reply when you need one.
+          </p>
+          <div className="mt-8 flex items-center flex-wrap gap-5 sm:gap-7">
+            <Link href="/signup" className="primary">Create your Twin <ArrowRight size={18}/></Link>
+            <WatchDemo/>
+          </div>
+          <a className="inline-block mt-6 text-sm text-violet-200 hover:underline underline-offset-4" href="#sandbox">Try a sample conversation &darr;</a>
+        </div>
+        <TwinOrbit/>
+      </section>
+      <div className="site-wrap">
+        <div className="platforms">
+          <span><Send className="text-sky-400"/>Telegram</span>
+          <span><MessageCircle className="text-emerald-400"/>WhatsApp</span>
+          <span><Mic className="text-pink-300"/>Voice notes</span>
+          <span><Languages className="text-violet-300"/>English &amp; Hinglish</span>
+        </div>
+      </div>
+      <ProductTour/>
+      <div className="site-wrap">
+        <section id="sandbox" className="playground">
           <div>
-            <p className="flex gap-2 items-center text-sm text-[#c8bfff] font-medium mb-6">
-              <span className="w-7 h-px bg-current"/> For Telegram and WhatsApp
-            </p>
-            <h1 className="text-[clamp(2.75rem,5.45vw,4.75rem)] font-semibold tracking-[-0.065em] leading-[1.04]">
-              Keep track of<br/>what you <em className="font-serif font-normal text-[#c8bfff]">promised.</em>
-            </h1>
-            <p className="mt-6 max-w-md text-lg text-zinc-300 leading-relaxed">
-              TwinLabs turns messages from the chats you choose into tasks, deadlines and notes. Open one list to see what needs your attention.
-            </p>
-            <div className="mt-8 flex items-center flex-wrap gap-5">
-              <Link href="/signup" className="inline-flex items-center gap-3 rounded-full bg-[#d2caff] hover:bg-[#e3ddff] text-[#211945] font-semibold px-6 py-3.5">
-                Create your account <ArrowRight size={17}/>
-              </Link>
-              <a href="#how-it-works" className="text-sm text-zinc-300 underline underline-offset-4">How it works</a>
-            </div>
+            <p className="eyebrow">Try it yourself</p>
+            <h2>Same promise.<br/>Different words.</h2>
+            <p className="mt-5 mb-8 text-zinc-300 text-lg leading-relaxed">Switch between English and Hinglish to see how a casual message becomes a task with a deadline.</p>
+            <p className="text-sm text-zinc-400">These examples use sample messages. You can explore the demo without linking your own account.</p>
           </div>
           <ChatExample/>
         </section>
-        <section id="how-it-works" className="border-t border-white/15 py-14">
-          <h2 className="text-3xl tracking-tight font-semibold">From chat to checklist</h2>
-          <ol className="grid md:grid-cols-3 gap-8 mt-9">
-            {[
-              ["Choose a chat", "Add the bot to a Telegram group, or link a personal account and choose which chats to include."],
-              ["Write as usual", "Mention a deadline in English or Hinglish. TwinLabs looks for tasks and details worth remembering."],
-              ["Review your list", "Check the deadline, approve uncertain tasks and mark work done. Ask Twin when you need more context."]
-            ].map(([title, text], index) => (
-              <li key={title} className="flex gap-4">
-                <span className="rounded-full shrink-0 h-8 w-8 grid place-items-center bg-[#28243d] text-sm text-[#c8bfff]">{index+1}</span>
-                <div><h3 className="font-medium text-lg">{title}</h3><p className="mt-2 text-zinc-400 leading-relaxed">{text}</p></div>
-              </li>
-            ))}
+        <section id="how-it-works" className="py-20">
+          <p className="eyebrow">How it works</p>
+          <h2>From chat to checklist</h2>
+          <ol className="grid md:grid-cols-3 gap-5 mt-10">
+            {steps.map((step,i)=><li key={step.title} className="step">
+              <div className="flex items-center justify-between mb-9"><step.icon size={28}/><span className="font-mono opacity-70">0{i+1}</span></div>
+              <h3 className="text-xl font-semibold text-white">{step.title}</h3>
+              <p className="mt-3 text-zinc-300 leading-relaxed">{step.text}</p>
+            </li>)}
           </ol>
         </section>
-        <section id="vault" className="rounded-2xl bg-white/5 p-6 sm:p-8 flex gap-4">
-          <LockKeyhole className="shrink-0 text-[#c8bfff]"/>
+        <section id="vault" className="flex flex-wrap sm:flex-nowrap gap-6 items-center pb-20">
+          <ShieldCheck className="shrink-0 text-[#a3efd7]" size={46} strokeWidth={1.3}/>
           <div>
-            <h2 className="font-semibold">Choose what you share</h2>
-            <p className="text-zinc-300 mt-2 max-w-3xl leading-relaxed">Enabled messages can be processed by external AI services. Get permission before adding a group. You can pause a chat in Connections and manage encrypted storage in Settings.</p>
+            <h3 className="font-semibold text-xl">You choose what to share</h3>
+            <p className="text-zinc-400 mt-2 max-w-3xl leading-relaxed">Enabled messages can be processed by external AI services. Get permission before adding a group. Pause chats in Connections and manage encrypted storage in Settings.</p>
           </div>
+          <LockKeyhole className="hidden lg:block text-zinc-500 ml-auto" size={24}/>
         </section>
       </div>
+      <section className="closing">
+        <h2>What did you promise today?</h2>
+        <Link href="/signup" className="primary mt-8">Create your Twin <ArrowRight size={18}/></Link>
+      </section>
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUpRight, Check, Clock3, MessageCircle, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Clock3, MessageCircle } from "lucide-react";
 import { loginDemo } from "@/lib/api";
 import { saveToken } from "@/lib/auth";
 
@@ -16,7 +16,7 @@ export default function ChatExample() {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const [video, setVideo] = useState(false);
+
   const router = useRouter();
   const example = examples[index];
 
@@ -35,7 +35,7 @@ export default function ChatExample() {
   }
 
   return (
-    <section id="sandbox" className="min-w-0 rounded-[28px] bg-[#edeafc] text-[#252139] p-5 sm:p-8">
+    <section className="min-w-0 rounded-[28px] bg-[#edeafc] text-[#252139] p-5 sm:p-8">
       <div className="flex justify-between items-center flex-wrap gap-3">
         <span className="font-semibold text-sm">Example chat</span>
         <div className="flex rounded-full p-1 bg-[#ded9f3] text-xs">
@@ -59,10 +59,8 @@ export default function ChatExample() {
       </button>
       <div className="flex flex-wrap gap-4 justify-between items-center mt-8 text-sm">
         <button disabled={busy} onClick={demo} className="inline-flex gap-1 items-center font-semibold hover:underline">{busy ? "Opening..." : "Try a demo account"}<ArrowUpRight size={16}/></button>
-        <button className="inline-flex gap-2 items-center" aria-expanded={video} onClick={()=>setVideo(!video)}><Play size={14}/>{video ? "Close video" : "Watch 30s demo"}</button>
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-red-800">Demo unavailable. Please try again.</p>}
-      {video && <video controls autoPlay playsInline className="mt-4 w-full rounded-xl" src="/videos/twinlabs-intro-30s.mp4"/>}
     </section>
   );
 }

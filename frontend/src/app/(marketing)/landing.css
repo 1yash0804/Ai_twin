@@ -1,0 +1,66 @@
+.landing {
+  background: radial-gradient(ellipse 56% 620px at 78% 350px,#201841 0%,transparent 96%),#090a12;
+  overflow: clip;
+}
+.landing button, .landing a { cursor:pointer; transition:color .2s,background .2s,transform .2s }
+.landing nav a:hover,.landing footer a:hover {color:#d1c2ff}
+.landing .site-wrap { width:min(1190px,91%);margin-inline:auto }
+.landing section {scroll-margin-top:32px}
+.landing h2 {font-size:clamp(2rem,4vw,3.45rem);line-height:1.08;font-weight:600;letter-spacing:-.055em}
+.landing .eyebrow {font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#bcaaff;margin-bottom:1rem}
+.landing .hero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1%;padding-block:clamp(35px,4vw,74px)}
+.hero-copy {position:relative;z-index:1}
+.hero-copy h1 {margin:1.65rem 0 1.35rem;font-weight:600;font-size:clamp(3rem,5.56vw,4.95rem);line-height:1.035;letter-spacing:-.065em}
+.hero-copy h1 span {color:transparent;background:linear-gradient(105deg,#a8dfff,#af9cff 48%,#f4abdf);background-clip:text;padding-right:.07em}
+.landing .primary {background:linear-gradient(125deg,#cdbdff,#acb7ff);color:#181133;display:inline-flex;gap:1rem;align-items:center;padding:1rem 1.4rem;border-radius:999px;font-size:.935rem;font-weight:650;box-shadow:0 8px 36px #8872ff30}
+.landing .primary:hover {transform:translateY(-2px);background:#ddd5ff}
+.orbit {position:relative;isolation:isolate;aspect-ratio:1;display:grid;place-items:center}
+.orbit::before {content:"";position:absolute;inset:-10%;background:radial-gradient(#a6aaf14d .8px,transparent 1.15px) 0 0/18px 18px;mask-image:radial-gradient(black,transparent 73%)}
+.orbit-art {position:absolute;width:100%;height:100%;overflow:visible}
+.silk {transform-origin:center;animation:turn-silk 52s linear infinite}
+@keyframes turn-silk {to{transform:rotate(360deg)}}
+.star-core {width:14%;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#221a4c;border:1px solid #cabaff8c;border-radius:50%;box-shadow:0 0 42px #c6acff9c,inset 0 0 17px #b992ff70}
+.orbit-card,.orbit-badge {position:absolute;border:1px solid #d9d2ff38;background:linear-gradient(120deg,#24273bf7,#151326f5);box-shadow:0 16px 48px #03010c66,inset 0 1px #ffffff14;border-radius:18px}
+.orbit-card {padding:16px 19px;font-size:clamp(.82rem,1.05vw,.97rem);line-height:1.4}
+.incoming {top:5%;left:0;max-width:56%;transform:rotate(-4deg)}
+.outgoing {bottom:7%;right:0;min-width:39%;transform:rotate(3deg)}
+.orbit-badge {right:1%;top:27%;color:#5bebae;padding:13px;transform:rotate(10deg)}
+.platforms {display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;border-block:1px solid #ffffff1c;padding:1.8rem 0;color:#d9d9e5}
+.platforms span {display:flex;align-items:center;justify-content:center;gap:.7rem;font-weight:500}
+.landing .tour {padding-block:clamp(70px,8vw,120px)}
+.tour-stage,.playground,.step {border:1px solid #ffffff1c;border-radius:26px}
+.tour-stage {padding:clamp(24px,5vw,82px);display:grid;grid-template-columns:1fr auto 1fr;gap:5%;align-items:center;background:radial-gradient(ellipse at 25% 100%,#213757,transparent 65%),radial-gradient(ellipse at 85% 0,#422e69,transparent 70%),#171729}
+.tour-stage .window {border:1px solid #ffffff26;border-radius:20px;background:#121520ee;box-shadow:0 20px 42px #05071444;padding:clamp(20px,2.6vw,36px)}
+.tour-stage .result {background:#19152a}
+.playground {display:grid;grid-template-columns:.88fr 1fr;align-items:center;gap:8%;padding:clamp(28px,5vw,76px);background:radial-gradient(ellipse at 10% 0,#372658,transparent 75%),#181625}
+.step {padding:2rem;color:#a2dbff;background:linear-gradient(145deg,#162436,#10111b)}
+.step:nth-child(2) {color:#cfb6ff;background:linear-gradient(145deg,#271d40,#10111b)}
+.step:nth-child(3) {color:#9de6d7;background:linear-gradient(145deg,#102c30,#10111b)}
+.closing {text-align:center;padding:5rem 1rem;border-block:1px solid #ffffff16;background:radial-gradient(ellipse at 50% 120%,#59449a,transparent 78%),#141227}
+@media(max-width:900px){
+  .landing .hero,.playground,.tour-stage {grid-template-columns:minmax(0,1fr);gap:2rem}
+  .hero-copy {max-width:615px;margin:auto;text-align:center}
+  .hero-copy >p {margin-inline:auto}
+  .hero-copy>div {justify-content:center}
+  .hero-copy h1 {font-size:clamp(2.65rem,9.8vw,4.6rem)}
+  .orbit {width:min(100%,510px);margin:auto}
+  .tour-arrow {transform:rotate(90deg);justify-self:center}
+  .platforms {grid-template-columns:repeat(2,1fr);gap:1.2rem .3rem;font-size:.875rem}
+}
+@media(max-width:520px){
+  .landing .hero {padding-top:2.3rem}
+  .hero-copy>div {gap:1rem}
+  .hero-copy>p {font-size:.96rem}
+  .hero-copy>p:first-child {font-size:.72rem}
+  .orbit-card {padding:10px 12px;font-size:.76rem;border-radius:14px}
+  .orbit-card div {font-size:.65rem}
+  .incoming {left:1%;top:0;max-width:65%}
+  .outgoing {bottom:1%;right:2%}
+  .orbit-badge {padding:8px;border-radius:12px}
+  .star-core svg {width:60%}
+  .platforms svg {width:17px}
+  .platforms span {gap:.4rem;font-size:.78rem}
+  .playground,.tour-stage {padding:1rem}
+  .playground>div {padding:1rem .4rem 0}
+}
+@media(prefers-reduced-motion:reduce){.silk{animation:none}}
