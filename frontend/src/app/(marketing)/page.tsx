@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, LockKeyhole, Send, MessageCircle, Mic, Languages, ListChecks, Link2, MessageSquareText, ShieldCheck } from "lucide-react";
 import ChatExample from "@/components/marketing/ChatExample";
-import TwinOrbit from "@/components/marketing/TwinOrbit";
+import Image from "next/image";
+import MessageReel from "@/components/marketing/MessageReel";
 import ProductTour, { WatchDemo } from "@/components/marketing/ProductTour";
 
 const steps = [
@@ -13,22 +14,20 @@ const steps = [
 export default function MarketingPage() {
   return (
     <>
-      <section className="hero site-wrap">
-        <div className="hero-copy">
-          <p className="inline-flex gap-2.5 items-center rounded-full border border-violet-300/20 bg-violet-300/5 px-4 py-2 text-xs font-medium text-[#d0c8ff]">
-            <span className="w-2 h-2 rounded-full bg-[#ac98ff] shadow-[0_0_12px_#bdaaff]"/> AI assistant for Telegram &amp; WhatsApp
-          </p>
-          <h1>A second brain<br/><span>for your chats.</span></h1>
-          <p className="text-zinc-300 text-lg leading-relaxed max-w-[29rem]">
-            Turn everyday conversations into a personal inbox of tasks, deadlines and memories. Get a draft reply when you need one.
-          </p>
-          <div className="mt-8 flex items-center flex-wrap gap-5 sm:gap-7">
+      <section className="sunrise">
+        <div className="sky">
+          <Image src="/twin-sunrise.webp" alt="" fill unoptimized priority sizes="100vw" />
+        </div>
+        <div className="site-wrap headline">
+          <p className="signal"><span/> Personal AI for Telegram &amp; WhatsApp</p>
+          <h1>Your chats.<br/><em>Your Twin.</em></h1>
+          <p className="pitch">Keep talking. Your Twin remembers the details, tracks your promises and helps you reply.</p>
+          <div className="actions">
             <Link href="/signup" className="primary">Create your Twin <ArrowRight size={18}/></Link>
             <WatchDemo/>
           </div>
-          <a className="inline-block mt-6 text-sm text-violet-200 hover:underline underline-offset-4" href="#sandbox">Try a sample conversation &darr;</a>
         </div>
-        <TwinOrbit/>
+        <MessageReel/>
       </section>
       <div className="site-wrap">
         <div className="platforms">
