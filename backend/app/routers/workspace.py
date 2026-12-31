@@ -469,8 +469,9 @@ async def upload_document(
     if file.content_type and file.content_type not in ALLOWED_UPLOAD_CONTENT_TYPES:
         raise HTTPException(status_code=400, detail="Unsupported content type")
 
-    os.makedirs("temp_uploads", exist_ok=True)
-    file_location = f"temp_uploads/{current_user.id}_{safe_name}"
+    upload_dir = "/tmp/temp_uploads" if os.getenv("VERCEL") else "temp_uploads"
+    os.makedirs(upload_dir, exist_ok=True)
+    file_location = f"{upload_dir}/{current_user.id}_{safe_name}"
     bytes_written = 0
 
     with open(file_location, "wb") as buffer:

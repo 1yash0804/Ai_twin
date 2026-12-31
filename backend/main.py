@@ -31,9 +31,13 @@ from app.services.telethon_manager import telethon_manager
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("ai_twin.main")
 
-os.makedirs("temp_uploads", exist_ok=True)
+UPLOAD_DIR = "/tmp/temp_uploads" if os.getenv("VERCEL") else "temp_uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
 ENABLE_TELEGRAM_POLLING = os.getenv("ENABLE_TELEGRAM_POLLING", "false").lower() == "true"
-RUN_BACKGROUND_WORKERS = os.getenv("RUN_BACKGROUND_WORKERS", "true").lower() == "true"
+RUN_BACKGROUND_WORKERS = os.getenv(
+    "RUN_BACKGROUND_WORKERS",
+    "false" if os.getenv("VERCEL") else "true",
+).lower() == "true"
 
 
 async def pipeline_worker_loop():
@@ -115,6 +119,16 @@ app.include_router(vault.router)
 app.include_router(personalization.router)
 app.include_router(channels.router)
 app.include_router(personal_chats.router)
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "twinlabs",
+        "status": "active",
+        "health": "/health",
+        "docs": "/docs",
+    }
 
 
 @app.get("/health")

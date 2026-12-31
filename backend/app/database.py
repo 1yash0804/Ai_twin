@@ -6,13 +6,28 @@ from sqlmodel import SQLModel, Session, create_engine
 
 _IDENT_RE = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
-# Prefer externally-provided database URLs (Railway/Postgres in production).
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./database.db")
+# Prefer externally-provided database URLs (Neon/Postgres in production).
+_default_db = (
+    "sqlite:////tmp/database.db"
+    if os.getenv("VERCEL")
+    else "sqlite:///./database.db"
+)
+_raw_db_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or _default_db
+if _raw_db_url.startswith("postgres://"):
+    DATABASE_URL = _raw_db_url.replace("postgres://", "postgresql+psycopg://", 1)
+elif _raw_db_url.startswith("postgresql://"):
+    DATABASE_URL = _raw_db_url.replace("postgresql://", "postgresql+psycopg://", 1)
+else:
+    DATABASE_URL = _raw_db_url
 
 # 2. The Engine
 is_sqlite = DATABASE_URL.startswith("sqlite")
 connect_args = {"check_same_thread": False} if is_sqlite else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
+engine = create_engine(
+    DATABASE_URL,
+    connect_args=connect_args,
+    pool_pre_ping=not is_sqlite,
+)
 
 
 def _add_column_if_missing(table_name: str, column_name: str, ddl: str):

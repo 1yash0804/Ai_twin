@@ -42,6 +42,7 @@ def test_openapi_journeys(client, monkeypatch, tmp_path):
     def post(path, body=None, **opts):
         return call("POST", path, json=body, **opts)
 
+    assert get("/")["status"] == "active"
     assert get("/health")["status"] == "active"
     get("/setup/requirements")
     credentials = dict(username="journey_test", password="Test-session-321!")
