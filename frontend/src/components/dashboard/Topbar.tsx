@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import Mark from "@/components/TwinMark";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -14,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { clearToken, getToken, getUsernameFromToken } from "@/lib/auth";
-import { fetchMeActivities, type ActivityItem } from "@/lib/api";
+import { logout, fetchMeActivities, type ActivityItem } from "@/lib/api";
 import { DASHBOARD_NAV_ITEMS } from "./Sidebar";
 import { triggerCommandPalette } from "./CommandPalette";
 
@@ -34,9 +35,20 @@ function Navigation() {
   const [recentItems, setRecentItems] = useState<ActivityItem[]>([]);
   const bellRef = useRef<HTMLDivElement>(null);
 
-  const handleLogout = () => {
-    clearToken();
-    router.push("/login");
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
+  const handleLogout = async () => {
+    setSigningOut(true);
+    setLogoutError(false);
+    try {
+      await logout();
+      clearToken();
+      localStorage.removeItem("username");
+      router.replace("/login");
+    } catch {
+      setSigningOut(false);
+      setLogoutError(true);
+    }
   };
 
 
@@ -85,6 +97,7 @@ function Navigation() {
 
           <button
             type="button"
+            aria-label="Search tasks and memories"
             onClick={triggerCommandPalette}
             className="flex items-center justify-between gap-3 min-w-0 w-full rounded-full px-3.5 py-2 bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-400 transition-colors text-left"
           >
@@ -100,6 +113,7 @@ function Navigation() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <ThemeToggle/>
           {/* Live Notifications Popover */}
           <div ref={bellRef} className="relative">
             <button
@@ -172,6 +186,7 @@ function Navigation() {
 
           <button
             type="button"
+            disabled={signingOut}
             onClick={handleLogout}
             className="p-2.5 rounded-xl hover:bg-slate-100 transition-colors group"
             aria-label="Logout"
@@ -199,6 +214,9 @@ function Navigation() {
             </div>
           </Link>
         </div>
+        {logoutError && <p role="alert" className="absolute top-full right-0 mt-2 sky-panel p-3 rounded-xl text-sm text-rose-800">
+          Could not sign out. Check your connection and retry.
+        </p>}
       </header>
 
       {/* Mobile Slide-Over Navigation Drawer */}

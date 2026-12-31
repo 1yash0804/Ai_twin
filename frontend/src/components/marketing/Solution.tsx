@@ -20,7 +20,7 @@ export default function Solution() {
                         <h2 className="text-4xl lg:text-5xl text-stone-900 leading-[1.08] tracking-tight mb-5"
                             style={{ fontFamily: "'DM Serif Display', serif" }}>
                             Conversation is messy.<br />
-                            <em className="not-italic text-stone-400">Your work doesn't have to be.</em>
+                            <em className="not-italic text-stone-400">Your work doesn&apos;t have to be.</em>
                         </h2>
                     </FadeUp>
                     <FadeUp delay={0.12}>
@@ -62,13 +62,13 @@ export default function Solution() {
                                     <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 text-[10px] font-bold text-blue-600">A</div>
                                     <div className="bg-stone-50 border border-stone-100 rounded-xl rounded-tl-none px-4 py-3 max-w-[85%]">
                                         <p className="text-sm text-stone-700 font-medium leading-relaxed">
-                                            "Hey, remember to send the contract to Aditya by Thursday EOD. Also check the invoice status with Priya."
+                                            &quot;Hey, remember to send the contract to Aditya by Thursday EOD. Also check the invoice status with Priya.&quot;
                                         </p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-3 justify-end">
                                     <div className="bg-indigo-50 border border-indigo-100 rounded-xl rounded-tr-none px-4 py-3 max-w-[75%]">
-                                        <p className="text-sm text-indigo-700 font-medium leading-relaxed">"Got it, will do!"</p>
+                                        <p className="text-sm text-indigo-700 font-medium leading-relaxed">&quot;Got it, will do!&quot;</p>
                                     </div>
                                     <div className="w-7 h-7 rounded-full bg-indigo-100 flex items-center justify-center shrink-0 text-[10px] font-bold text-indigo-600">Y</div>
                                 </div>
@@ -76,7 +76,7 @@ export default function Solution() {
                                     <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 text-[10px] font-bold text-blue-600">A</div>
                                     <div className="bg-stone-50 border border-stone-100 rounded-xl rounded-tl-none px-4 py-3 max-w-[85%]">
                                         <p className="text-sm text-stone-700 font-medium leading-relaxed">
-                                            "Also the client call is Friday 3pm. Don't forget."
+                                            &quot;Also the client call is Friday 3pm. Don&apos;t forget.&quot;
                                         </p>
                                     </div>
                                 </div>

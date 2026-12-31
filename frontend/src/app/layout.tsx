@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import "./workspace.css";
+import "./night.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,6 +32,11 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{if(localStorage.getItem('twinlabs-theme')==='dark')document.documentElement.classList.add('dark')}catch{}"
+        }} />
+      </head>
       <body
         className={`${inter.className} antialiased`}
       >

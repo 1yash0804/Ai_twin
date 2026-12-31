@@ -173,15 +173,24 @@ async def approve_and_send_draft(
     ).first()
     if not draft:
         raise HTTPException(status_code=404, detail="Draft not found")
+    if draft.status != "pending":
+        raise HTTPException(status_code=409, detail="This draft has already been resolved.")
 
     final_text = (payload.reply_text or draft.draft_reply).strip()
     if not final_text:
         raise HTTPException(status_code=400, detail="Reply text cannot be empty")
 
     if draft.channel == "telegram":
-        await send_telegram_message(int(draft.external_chat_id), final_text)
+        delivered = await send_telegram_message(int(draft.external_chat_id), final_text)
     elif draft.channel == "whatsapp":
-        await send_whatsapp_message(draft.external_chat_id, final_text)
+        delivered = await send_whatsapp_message(draft.external_chat_id, final_text)
+    else:
+        raise HTTPException(status_code=400, detail="Unsupported draft channel.")
+    if not delivered:
+        raise HTTPException(
+            status_code=502,
+            detail="Delivery could not be confirmed. Check the chat before retrying. Your draft is still pending.",
+        )
 
     draft.draft_reply = final_text
     draft.status = "sent"
@@ -214,6 +223,8 @@ def reject_draft(
     ).first()
     if not draft:
         raise HTTPException(status_code=404, detail="Draft not found")
+    if draft.status != "pending":
+        raise HTTPException(status_code=409, detail="This draft has already been resolved.")
     draft.status = "rejected"
     draft.resolved_at = datetime.utcnow()
     session.add(draft)

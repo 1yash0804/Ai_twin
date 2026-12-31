@@ -196,9 +196,10 @@ export async function loginDemo(): Promise<LoginResponse & { username: string }>
 
 /** Clears the HttpOnly auth cookie on the backend. */
 export async function logout(): Promise<void> {
-  await fetchWithTimeout(`${API_BASE_URL}/auth/logout`, {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/auth/logout`, {
     method: "POST",
   });
+  if (!response.ok) throw new Error("Could not sign out");
 }
 
 // ─── Signup OTP ───────────────────────────────────────────────────────────────

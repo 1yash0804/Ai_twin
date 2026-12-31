@@ -523,12 +523,15 @@ function Choreography({ scrollProgressRef, mouseRef }: TwinScene3DProps) {
     }
 
     // 3D Perspective Data Floor Grid (Stage 3 y=-2.2 -> Stage 4 y=-2.4)
-    floorGridMaterial.uniforms.uTime.value = t;
-    floorGridMaterial.uniforms.uOpacity.value = t23;
-    floorGridMaterial.uniforms.uGlowCenter.value.set(
-      sceneGroupRef.current ? sceneGroupRef.current.position.x : 0,
-      THREE.MathUtils.lerp(0, -1.5, t34)
-    );
+    const material = floorGridRef.current?.material;
+    if (material instanceof THREE.ShaderMaterial) {
+      material.uniforms.uTime.value = t;
+      material.uniforms.uOpacity.value = t23;
+      material.uniforms.uGlowCenter.value.set(
+        sceneGroupRef.current?.position.x ?? 0,
+        THREE.MathUtils.lerp(0, -1.5, t34)
+      );
+    }
     if (floorGridRef.current) {
       floorGridRef.current.visible = t23 > 0.005;
       floorGridRef.current.position.y = THREE.MathUtils.lerp(-2.2, -2.4, t34);

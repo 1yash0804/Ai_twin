@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import { ArrowUpRight } from "lucide-react";
 import Mark from "@/components/TwinMark";
 import "./landing.css";
@@ -14,6 +15,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           <a href="#vault">Privacy</a>
         </nav>
         <div className="sky-links">
+          <ThemeToggle/>
           <Link href="/login">Log in</Link>
           <Link className="ink" href="/signup">Get started <ArrowUpRight size={18}/></Link>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import Mark from "@/components/TwinMark";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -79,6 +80,7 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-screen sky-auth flex items-center justify-center px-4 py-8">
         <div className="relative z-10 w-full max-w-md overflow-hidden sky-auth-card p-6 sm:p-9">
+          <ThemeToggle/>
           <div className="text-center mb-6 space-y-2">
             <Link href="/" className="sky-brand mb-4"><Mark/>TwinLabs</Link>
             <h1 className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-tight">

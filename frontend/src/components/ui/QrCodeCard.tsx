@@ -32,7 +32,7 @@ export function QrCodeCard({ value, title, subtitle }: QrCodeCardProps) {
 
   return (
     <div className="flex flex-col sm:flex-row items-center gap-5 p-5 rounded-2xl bg-slate-50 border border-slate-200">
-      <div className="w-[180px] h-[180px] shrink-0 rounded-xl bg-white p-2 flex items-center justify-center shadow-lg">
+      <div className="w-[180px] h-[180px] shrink-0 rounded-xl bg-[#fff] p-2 flex items-center justify-center shadow-lg">
         {dataUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

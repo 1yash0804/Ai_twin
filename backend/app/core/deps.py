@@ -104,16 +104,21 @@ def to_user_public(user: User) -> UserPublic:
     )
 
 
-async def send_telegram_message(chat_id: int, text: str) -> None:
+async def send_telegram_message(chat_id: int, text: str) -> bool:
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
     if not bot_token:
         logger.warning("Telegram token missing; cannot send message")
-        return
+        return False
 
     url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
     payload = {"chat_id": chat_id, "text": text}
-    async with httpx.AsyncClient(timeout=OUTBOUND_HTTP_TIMEOUT) as client:
-        await client.post(url, json=payload)
+    try:
+        async with httpx.AsyncClient(timeout=OUTBOUND_HTTP_TIMEOUT) as client:
+            response = await client.post(url, json=payload)
+        return response.is_success and response.json().get("ok") is True
+    except (httpx.HTTPError, ValueError):
+        logger.warning("Telegram delivery could not be confirmed")
+        return False
 
 
 async def get_current_user(

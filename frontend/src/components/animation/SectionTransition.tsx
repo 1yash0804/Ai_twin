@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import {
   motion,
   useReducedMotion,
@@ -15,6 +15,8 @@ interface SectionTransitionProps {
   className?: string;
 }
 
+const subscribe = () => () => {};
+
 export default function SectionTransition({
   children,
   fadeOut = true,
@@ -22,8 +24,7 @@ export default function SectionTransition({
 }: SectionTransitionProps) {
   const outerRef = useRef<HTMLDivElement>(null);
   const reducedPref = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const prefersReducedMotion = mounted && reducedPref;
 
   const { scrollYProgress } = useScroll({

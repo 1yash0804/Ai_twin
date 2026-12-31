@@ -1,5 +1,7 @@
 "use client";
 
+import { useDarkMode } from "@/components/ThemeProvider";
+
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -46,6 +48,7 @@ function ConstellationScene({
   selectedId: number | null;
   onSelect: (node: NodeItem) => void;
 }) {
+  const dark = useDarkMode();
   const coreRef = useRef<THREE.Mesh>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const [hoveredId, setHoveredId] = useState<number | null>(null);
@@ -79,8 +82,8 @@ function ConstellationScene({
 
   return (
     <>
-      <color attach="background" args={["#eaf7ff"]} />
-      <fog attach="fog" args={["#eaf7ff", 7, 17]} />
+      <color attach="background" args={[dark ? "#101c2c" : "#eaf7ff"]} />
+      <fog attach="fog" args={[dark ? "#101c2c" : "#eaf7ff", 7, 17]} />
       <ambientLight intensity={0.45} />
       <directionalLight position={[5, 7, 5]} intensity={1.2} color="#ffffff" />
       <pointLight position={[0, 0, 0]} intensity={2.4} color="#0369a1" distance={9} />
@@ -296,7 +299,7 @@ export default function MemoryConstellation3D({
             <span
               className="text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border"
               style={{
-                color: selectedNode.color,
+                color: "var(--memory-ink, " + selectedNode.color + ")",
                 borderColor: `${selectedNode.color}55`,
                 backgroundColor: `${selectedNode.color}18`,
               }}

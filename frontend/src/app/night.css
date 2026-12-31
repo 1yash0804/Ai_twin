@@ -1,0 +1,99 @@
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  cursor: pointer;
+}
+.theme-switch:hover {background: #7eb6eb26}
+.sky-auth-card .theme-switch {position: absolute;right: 14px;top: 14px}
+.theme-switch .day-icon, .dark .theme-switch .night-icon {display: none}
+.dark .theme-switch .day-icon {display: block}
+
+html.dark,html.dark body {
+  color-scheme: dark;
+  background:#08121e;
+  color:#eff7ff;
+  --night-base:#08121e;
+  --night-panel:#111f30;
+  --night-card:#17283b;
+  --night-line:#334960;
+  --night-ink:#eff7ff;
+  --night-muted:#b6cadf;
+  --night-accent:#9bddff;
+}
+.dark ::-webkit-scrollbar-thumb {background:#65859c}
+.dark :is(.sky-workspace,.sky-auth,.twin-site) {
+  color-scheme:dark;
+  color:var(--night-ink);
+  background:var(--night-base);
+  --sky-line:var(--night-line);
+  --sky-shadow:0 2px 10px #0003;
+  --memory-ink:var(--night-ink);
+}
+.dark :is(.sky-workspace,.sky-auth) {
+  --color-slate-50:#192c41;
+  --color-slate-100:#21344b;
+  --color-slate-200:#344960;
+  --color-slate-400:#86a2be;
+  --color-slate-500:#9ab2ca;
+  --color-slate-600:#b6cadf;
+  --color-slate-700:#c9dbed;
+  --color-slate-800:#ddebf8;
+  --color-slate-950:#eff7ff;
+  --color-sky-50:#163750;
+  --color-sky-100:#1c4261;
+  --color-sky-200:#285b81;
+  --color-sky-800:#9bddff;
+  --color-amber-800:#ffd189;
+  --color-rose-800:#ffadbe;
+  --color-rose-600:#ff94ad;
+  --color-emerald-800:#80ebc2;
+  --color-emerald-50:#10332d;
+  --color-rose-50:#3a1b29;
+}
+.dark .sky-workspace:before,.dark .sky-auth:before,.dark .clouds,.dark .sky-end:before {
+  filter:invert(1) hue-rotate(180deg) brightness(.6) saturate(.95);
+  opacity:.82;
+}
+.dark :is(.sky-brand,.sky-workspace h1,.sky-auth h1,.sky-sidebar nav a,.twin-site .brand) {color:var(--night-ink)}
+.dark :is(.sky-sidebar,.sky-bar,.sky-paper,.sky-auth-card,.sky-workspace .bg-white,.sky-auth .bg-white) {
+  background:var(--night-panel);
+  border-color:var(--night-line);
+}
+.dark :is(.sky-panel,.sky-control) {background:var(--night-card)}
+.dark :is(.sky-control:hover,.sky-sidebar nav a:hover) {background:#254361}
+.dark :is(.sky-action,.sky-sidebar nav a[aria-current],.twin-site .ink) {background:var(--night-accent);color:#071728}
+.dark .sky-action:hover:not(:disabled),.dark .twin-site .ink:hover {background:#cbecff;color:#071728}
+.dark .sky-action svg {color:inherit}
+.dark .sky-workspace .border-black {border-color:var(--night-accent)}
+.dark .sky-workspace .bg-black {background:#004d76}
+.dark [class*="bg-slate-950/35"] {background:#030a16ad}
+.dark :is(.sky-workspace,.sky-auth) :is(input,textarea)::placeholder {color:#a3b8cf}
+.dark .sky-workspace select option {background:var(--night-card);color:var(--night-ink)}
+.dark :is(.sky-workspace,.sky-auth) :focus-visible {outline-color:#85d2ff}
+.dark .twin-site :is(.sky-nav nav,.sky-links,.example-modal) {background:var(--night-panel);color:var(--night-ink)}
+.dark .twin-site :is(.caption,.poster-label>span,.guide details p,.saved-example small) {color:var(--night-muted)}
+.dark .twin-site :is(.sky-play,.guide,.guide details) {border-color:var(--night-line)}
+.dark .twin-site :is(.sky-nav a:not(.ink):hover,.bubble) {background:#1f4463}
+.dark .twin-site .saved-example {background:#21354b}
+.dark .twin-site .print {color:black}
+.dark .twin-site .tour-links :is(a,button):hover,.dark .twin-site footer a:hover {color:var(--night-accent)}
+.dark .twin-site .play-example {background:var(--night-card);color:var(--night-ink)}
+.dark .play-example .language-picker {background:#0b1725}
+.dark .play-example .language-picker button[aria-pressed=true] {background:#255473;color:white}
+.dark .play-example .chat-bubble {background:#24445f}
+.dark .play-example .bubble-title,.dark .play-example .task-arrow {color:var(--night-accent)}
+.dark .play-example [role=alert] {color:#ffadbe}
+@media(max-width: 550px) {
+  .sky-nav .theme-switch {width:31px;height:34px}
+  .twin-site .sky-nav .brand {font-size:0;gap:0}
+  .sky-nav .brand svg {width:24px}
+  .sky-bar button,.sky-bar .theme-switch {min-width:34px;min-height:36px;padding-inline:8px}
+  .sky-bar button[aria-label="Search tasks and memories"] {max-width:40px;justify-content:center}
+  .sky-bar button[aria-label="Search tasks and memories"] span span {display:none}
+}
