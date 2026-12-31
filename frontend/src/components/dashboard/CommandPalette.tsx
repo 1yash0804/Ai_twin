@@ -25,7 +25,7 @@ export const OPEN_COMMAND_PALETTE_EVENT = "twinlabs:open-command-palette";
 
 type CommandItem = {
   id: string;
-  group: "Pages" | "Quick Actions" | "Commitments" | "Memories";
+  group: "Pages" | "Quick Actions" | "Tasks" | "Memories";
   title: string;
   subtitle?: string;
   icon: React.ReactNode;
@@ -69,12 +69,15 @@ export default function CommandPalette() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setQuery("");
+        setActiveIndex(0);
+        if (!open) void loadData();
         setOpen((prev) => !prev);
       } else if (e.key === "Escape") {
         setOpen(false);
       }
     };
-    const onCustomOpen = () => setOpen(true);
+    const onCustomOpen = () => { setQuery(""); setActiveIndex(0); void loadData(); setOpen(true); };
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, onCustomOpen);
@@ -82,16 +85,13 @@ export default function CommandPalette() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, onCustomOpen);
     };
-  }, []);
+  }, [open, loadData]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      void loadData();
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
-  }, [open, loadData]);
+    if (!open) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 30);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   const go = useCallback(
     (href: string) => {
@@ -133,7 +133,7 @@ export default function CommandPalette() {
       {
         id: "nav-tasks",
         group: "Pages",
-        title: "Commitments & Kanban Board",
+        title: "Tasks",
         subtitle: "Manage tasks in Table or Kanban view",
         icon: <CheckSquare size={15} className="text-amber-400" />,
         onSelect: () => go("/dashboard/tasks"),
@@ -141,7 +141,7 @@ export default function CommandPalette() {
       {
         id: "nav-memory",
         group: "Pages",
-        title: "Client Memory & 3D Constellation",
+        title: "Memories",
         subtitle: "Explore memories in Grid or interactive 3D space",
         icon: <Brain size={15} className="text-indigo-400" />,
         onSelect: () => go("/dashboard/memory"),
@@ -157,7 +157,7 @@ export default function CommandPalette() {
       {
         id: "nav-telegram",
         group: "Pages",
-        title: "Telegram Extraction Pipeline",
+        title: "Connections",
         subtitle: "Inspect raw messages, extracted tasks & yield",
         icon: <Send size={15} className="text-sky-400" />,
         onSelect: () => go("/dashboard/telegram"),
@@ -201,7 +201,7 @@ export default function CommandPalette() {
 
     const taskItems: CommandItem[] = tasks.map((t) => ({
       id: `task-${t.id}`,
-      group: "Commitments",
+      group: "Tasks",
       title: t.title || t.description,
       subtitle: `${t.status.toUpperCase()}${t.due_date ? ` · Due ${t.due_date}` : ""}`,
       icon: <CheckSquare size={14} className="text-amber-400" />,
@@ -226,7 +226,7 @@ export default function CommandPalette() {
       // Show pages + quick actions + top 3 tasks by default
       return allItems
         .filter((i) => i.group === "Pages" || i.group === "Quick Actions")
-        .concat(allItems.filter((i) => i.group === "Commitments").slice(0, 3));
+        .concat(allItems.filter((i) => i.group === "Tasks").slice(0, 3));
     }
     return allItems
       .filter(
@@ -238,9 +238,7 @@ export default function CommandPalette() {
       .slice(0, 14);
   }, [allItems, query]);
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
+
 
   const handleListKey = (e: React.KeyboardEvent) => {
     if (!filtered.length) return;
@@ -284,14 +282,14 @@ export default function CommandPalette() {
               <input
                 ref={inputRef}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => { setQuery(e.target.value); setActiveIndex(0); }}
                 placeholder="Search pages, tasks, memories, or run an action..."
                 className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 outline-none"
               />
               {query && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
+                  onClick={() => { setQuery(""); setActiveIndex(0); }}
                   className="p-1 text-slate-500 hover:text-white"
                 >
                   <X size={14} />

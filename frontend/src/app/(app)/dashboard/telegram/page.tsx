@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FadeUp } from "@/components/animation/MotionWrappers";
 import {
   fetchMeProfile,
@@ -11,10 +12,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   Send,
-  ArrowRight,
   CheckSquare,
   Brain,
-  Zap,
   Clock,
   AlertCircle,
   Play,
@@ -26,7 +25,7 @@ import { TelegramGroupPicker } from "@/components/dashboard/TelegramGroupPicker"
 import { VideoModal } from "@/components/ui/VideoModal";
 
 function formatTime(iso: string): string {
-  const date = new Date(iso);
+  const date = new Date(/Z|[+-]\d\d:\d\d$/.test(iso) ? iso : iso + "Z");
   const now = new Date();
   const diff = Math.floor((now.getTime() - date.getTime()) / 1000);
   if (diff < 60) return "just now";
@@ -136,7 +135,6 @@ export default function TelegramDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [telegramConnected, setTelegramConnected] = useState(false);
-  const [pollTrigger, setPollTrigger] = useState(0);
   const [guideOpen, setGuideOpen] = useState(false);
 
   const load = useCallback(
@@ -177,178 +175,60 @@ export default function TelegramDashboardPage() {
   const msgCount = data?.messages.length ?? 0;
   const taskCount = data?.tasks.length ?? 0;
   const memCount = data?.memories.length ?? 0;
-  const yieldPct =
-    msgCount > 0 ? Math.round(((taskCount + memCount) / msgCount) * 100) : 0;
-
   return (
-    <div className="min-h-full p-6 lg:p-8 space-y-7">
-      {/* Header */}
-      <FadeUp>
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-5 h-5 rounded-md bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
-                <Send size={11} className="text-sky-400" />
-              </div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">
-                Telegram &amp; WhatsApp
-              </span>
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-white">
-              Connections
-            </h1>
-            <p className="text-sm text-slate-400 mt-1 max-w-lg">
-              Link a personal account to choose chats, or add a Telegram bot to a group.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setGuideOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
-            >
-              <Play size={12} className="fill-current" />
-              36s Setup Guide
-            </button>
-            <button
-              type="button"
-              onClick={() => void load(true)}
-              disabled={refreshing}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold aurora-card text-slate-300 hover:text-white disabled:opacity-50"
-            >
-              <RefreshCw
-                size={13}
-                className={refreshing ? "animate-spin" : ""}
-              />
-              Refresh
-            </button>
-          </div>
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:p-8 space-y-5">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-semibold tracking-tight">Connections</h1>
+        <div className="flex items-center gap-4 text-sm text-indigo-300">
+          <button onClick={() => setGuideOpen(true)} className="flex items-center gap-2 hover:text-white">
+            <Play size={15}/> Watch setup guide
+          </button>
+          <button onClick={() => void load(true)} disabled={refreshing} aria-label="Refresh activity" title="Refresh activity"
+            className="rounded-xl border border-white/10 p-3 hover:bg-white/10">
+            <RefreshCw size={16} className={refreshing ? "animate-spin" : ""}/>
+          </button>
         </div>
-      </FadeUp>
-
-      {error && (
-        <div className="flex items-center gap-2 text-xs text-rose-300 border border-rose-500/25 bg-rose-500/10 rounded-xl px-4 py-3">
-          <AlertCircle size={14} />
-          {error}
-        </div>
-      )}
-
-      {/* Personal 1-on-1 Chats & Groups (WhatsApp QR + Telegram MTProto) */}
-      <FadeUp delay={0.07}>
-        <PersonalChatsHub
-          token={getToken() ?? ""}
-          onChanged={() => void load(true)}
-        />
-      </FadeUp>
-
-      {/* 1-Click Telegram Group Picker */}
-      <FadeUp delay={0.08}>
-        <div className="flex flex-wrap items-center justify-between gap-3 py-4">
-          <div>
-            <h2 className="font-semibold text-white">Telegram group bot</h2>
-            <p className="text-sm text-slate-400">For shared groups without a personal login. Members can see the bot.</p>
-          </div>
-            <TelegramConnectButton
-              token={getToken() ?? ""}
-              onConnected={() => setTelegramConnected(true)}
-              onGroupPickerOpened={() => setPollTrigger((n) => n + 1)}
-            />
-        </div>
-        <TelegramGroupPicker
-          token={getToken() ?? ""}
-          telegramConnected={telegramConnected}
-          pollTrigger={pollTrigger}
-        />
-      </FadeUp>
-
-      <h2 className="font-semibold text-white">Telegram activity</h2>
-      {/* Stats */}
-      <FadeUp delay={0.06}>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {[
-            {
-              label: "Messages received",
-              value: msgCount,
-              icon: <Send size={14} />,
-              style: "text-sky-400",
-              bg: "bg-sky-500/10 border-sky-500/25",
-            },
-            {
-              label: "Tasks extracted",
-              value: taskCount,
-              icon: <CheckSquare size={14} />,
-              style: "text-amber-400",
-              bg: "bg-amber-500/10 border-amber-500/25",
-            },
-            {
-              label: "Memories created",
-              value: memCount,
-              icon: <Brain size={14} />,
-              style: "text-indigo-400",
-              bg: "bg-indigo-500/10 border-indigo-500/25",
-            },
-            {
-              label: "Pipeline yield",
-              value: `${yieldPct}%`,
-              icon: <Zap size={14} />,
-              style: "text-emerald-400",
-              bg: "bg-emerald-500/10 border-emerald-500/25",
-            },
-          ].map((s) => (
-            <div key={s.label} className="rounded-2xl aurora-card p-4">
-              <div
-                className={`w-8 h-8 rounded-lg border flex items-center justify-center mb-3 ${s.bg} ${s.style}`}
-              >
-                {s.icon}
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-slate-400 mb-1">
-                {s.label}
-              </p>
-              <p className="text-2xl font-bold font-mono tracking-tight text-white">
-                {loading ? (
-                  <span className="inline-block w-10 h-7 bg-white/[0.06] rounded animate-pulse" />
-                ) : (
-                  s.value
-                )}
+      </header>
+      {error && <p role="alert" className="flex gap-2 text-rose-300"><AlertCircle size={18}/>{error}</p>}
+      <section className="rounded-2xl bg-[#10131c] border border-white/10 p-4 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="rounded-full bg-sky-500/15 p-3 text-sky-300"><Send size={21}/></div>
+            <div>
+              <h2 className="font-semibold text-lg">Telegram groups</h2>
+              <p className={telegramConnected ? "text-sm text-emerald-300" : "text-sm text-slate-400"}>
+                {loading ? "Checking connection..." : telegramConnected ? "Bot linked" : "Connect through the TwinLabs bot"}
               </p>
             </div>
-          ))}
-        </div>
-      </FadeUp>
-
-      {/* Ready banner when empty */}
-      {!loading && msgCount === 0 && (
-        <FadeUp delay={0.1}>
-          <div className="rounded-2xl aurora-panel p-6 space-y-4">
-            <p className="text-sm font-semibold text-indigo-300">
-              No Telegram activity yet
-            </p>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
-              For bot setup, press Start in Telegram and choose Select Groups here.
-              If the group is missing, send /link in it. If ordinary messages are missing,
-              check the bot privacy settings.
-            </p>
-            <div className="flex items-center gap-2.5 pt-1 flex-wrap">
-              {[
-                "Signal arrives",
-                "Whisper / Llama parse",
-                "Confidence scored",
-                "Sealed to Local Vault",
-              ].map((step, i, arr) => (
-                <div key={step} className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-slate-200 bg-white/[0.05] border border-white/10 px-3 py-1 rounded-lg">
-                    {step}
-                  </span>
-                  {i < arr.length - 1 && (
-                    <ArrowRight size={12} className="text-indigo-400" />
-                  )}
-                </div>
-              ))}
-            </div>
           </div>
-        </FadeUp>
-      )}
-
+          {!loading && !telegramConnected && <TelegramConnectButton
+            token={getToken() ?? ""}
+            onConnected={() => { setTelegramConnected(true); void load(true); }}
+          />}
+        </div>
+        {!loading && !telegramConnected && (
+          <ol className="list-decimal pl-5 space-y-2 text-sm text-slate-300">
+            <li>Choose <strong>Link Telegram bot</strong>.</li>
+            <li>In Telegram, tap <strong>Start</strong>. Typing /start yourself skips the account link.</li>
+            <li>After the bot confirms your account, come back here to select a group.</li>
+          </ol>
+        )}
+        {telegramConnected && <TelegramGroupPicker token={getToken() ?? ""} telegramConnected />}
+        {telegramConnected && msgCount > 0 && <div className="flex flex-wrap gap-3 justify-between items-center text-sm">
+          <span className="text-slate-300">Last message received {formatTime(data!.messages[0].created_at)}</span>
+          <Link className="text-indigo-300 hover:underline" href="/dashboard/tasks">View tasks &rarr;</Link>
+        </div>}
+      </section>
+      <details className="rounded-2xl border border-white/10 bg-[#10131c]">
+        <summary className="cursor-pointer p-5 font-medium">Personal Telegram &amp; WhatsApp
+          <span className="mt-1 block text-sm font-normal text-slate-400">Link a device by QR code and choose individual chats.</span>
+        </summary>
+        <PersonalChatsHub token={getToken() ?? ""} onChanged={() => void load(true)}/>
+      </details>
+      <details className="rounded-2xl border border-white/10 bg-[#10131c]">
+        <summary className="cursor-pointer p-5 font-medium">Recent Telegram activity
+          <span className="block text-sm font-normal text-slate-400 mt-1">{msgCount} messages &middot; {taskCount} tasks &middot; {memCount} memories</span>
+        </summary>
       {/* Three Columns */}
       <FadeUp delay={0.14}>
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
@@ -492,6 +372,7 @@ export default function TelegramDashboardPage() {
         </div>
       </FadeUp>
 
+      </details>
       <VideoModal
         open={guideOpen}
         onClose={() => setGuideOpen(false)}

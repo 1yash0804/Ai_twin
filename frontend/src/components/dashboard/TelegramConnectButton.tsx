@@ -154,7 +154,7 @@ export function TelegramConnectButton({
 
       {link && !error && (
         <p className="text-[11px] text-stone-400 dark:text-zinc-500 font-medium">
-          Tap <strong>Start</strong> in Telegram — we&apos;ll detect it automatically.
+          <a href={link} target="_blank" rel="noopener noreferrer" className="underline text-indigo-300">Open Telegram again</a>
         </p>
       )}
       {error && (

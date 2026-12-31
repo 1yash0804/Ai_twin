@@ -315,7 +315,7 @@ export default function MemoryPage() {
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-white">
-              Client Memory
+              Memories
             </h1>
             <p className="text-sm text-slate-400 mt-1">
               Long-term preferences, goals, and facts — explore as cards or in

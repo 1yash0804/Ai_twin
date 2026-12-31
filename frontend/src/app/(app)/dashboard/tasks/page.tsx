@@ -161,7 +161,7 @@ export default function TasksPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
-  const [viewMode, setViewMode] = useState<"kanban" | "table">("kanban");
+  const [viewMode, setViewMode] = useState<"kanban" | "table">("table");
   const [filter, setFilter] = useState<
     "all" | "needs_review" | "pending" | "done"
   >("all");
@@ -204,6 +204,10 @@ export default function TasksPage() {
   };
 
   useEffect(() => {
+    if (window.location.hash === "#new") {
+      setShowModal(true);
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+    }
     void loadTasks();
   }, []);
 
@@ -335,7 +339,7 @@ export default function TasksPage() {
     },
     {
       key: "pending",
-      title: "Active Commitments",
+      title: "Active Tasks",
       accent: "border-t-amber-400",
       dot: "bg-amber-400",
       items: baseFiltered.filter((t) => t.status === "pending"),
@@ -350,13 +354,13 @@ export default function TasksPage() {
   ];
 
   return (
-    <div className="min-h-full p-6 lg:p-8 space-y-7">
+    <div className="mx-auto max-w-6xl p-4 sm:p-8 space-y-5">
       {/* Header */}
       <FadeUp>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-3xl font-semibold tracking-tight text-white">
-              Commitments
+              Tasks
             </h1>
             <p className="text-sm text-slate-400 mt-1">
               Tasks and deadlines extracted from your Telegram &amp; WhatsApp
@@ -377,7 +381,7 @@ export default function TasksPage() {
                 }`}
               >
                 <Kanban size={13} />
-                Kanban
+                Board
               </button>
               <button
                 type="button"
@@ -389,7 +393,7 @@ export default function TasksPage() {
                 }`}
               >
                 <Table2 size={13} />
-                Table
+                List
               </button>
             </div>
 
@@ -461,7 +465,7 @@ export default function TasksPage() {
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search commitments..."
+                placeholder="Search tasks..."
                 className="bg-transparent outline-none text-xs text-white placeholder-slate-500 w-44"
               />
               {searchQuery && (
@@ -683,7 +687,7 @@ export default function TasksPage() {
               <div className="py-20 text-center space-y-2">
                 <Zap size={20} className="text-amber-400/60 mx-auto" />
                 <p className="text-sm font-medium text-slate-300">
-                  No commitments yet
+                  No tasks yet
                 </p>
                 <p className="text-xs text-slate-500">
                   Create one manually or connect Telegram/WhatsApp to extract
@@ -693,29 +697,7 @@ export default function TasksPage() {
             )}
 
             {!loading && shown.length > 0 && (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-white/10">
-                      {[
-                        "Task",
-                        "Source",
-                        "Due Date",
-                        "Priority",
-                        "Confidence",
-                        "Status",
-                        "",
-                      ].map((h) => (
-                        <th
-                          key={h}
-                          className="px-6 py-3.5 text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/[0.06]">
+              <ul className="divide-y divide-white/10">
                     {shown.map((task) => {
                       const src = (task.source ?? "manual").toLowerCase();
                       const prio =
@@ -728,85 +710,26 @@ export default function TasksPage() {
                         SOURCE[src as keyof typeof SOURCE] ?? SOURCE.manual;
 
                       return (
-                        <tr
-                          key={task.id}
-                          className="group hover:bg-white/[0.03] transition-colors"
-                        >
-                          <td className="px-6 py-4 max-w-xs">
-                            <p
-                              className={`text-sm font-medium leading-snug ${
-                                task.status === "done"
-                                  ? "line-through text-slate-500"
-                                  : "text-white"
-                              }`}
-                            >
-                              {task.title ?? task.description}
+                        <li key={task.id} className="flex flex-col gap-4 sm:flex-row sm:items-center justify-between p-5">
+                          <div className="min-w-0 space-y-2">
+                            <p className={task.status === "done" ? "line-through text-slate-400 break-words" : "font-medium break-words"}>
+                              {task.title || task.description}
                             </p>
-                            {task.title && task.description && (
-                              <p className="text-xs text-slate-400 mt-1 line-clamp-1">
-                                {task.description}
-                              </p>
-                            )}
-                            <span className="inline-flex items-center gap-1 mt-1.5 text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400">
-                              {task.id < 0 ? (
-                                <>
-                                  <Lock size={9} className="text-emerald-400" />{" "}
-                                  Local Vault
-                                </>
-                              ) : (
-                                `#${task.id}`
-                              )}
-                            </span>
-                          </td>
-
-                          <td className="px-6 py-4">
-                            <span
-                              className={`px-2 py-0.5 rounded-md border text-[9px] font-mono uppercase tracking-wider ${srcCls}`}
-                            >
-                              {src}
-                            </span>
-                          </td>
-
-                          <td className="px-6 py-4">
-                            <span className="text-xs font-mono text-slate-300">
-                              {task.due_date ?? (
-                                <span className="text-slate-600">—</span>
-                              )}
-                            </span>
-                          </td>
-
-                          <td className="px-6 py-4">
-                            <span
-                              className={`flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-md border text-[10px] font-mono uppercase tracking-wider ${prio.pill}`}
-                            >
-                              <span
-                                className={`w-1.5 h-1.5 rounded-full ${prio.dot}`}
-                              />
-                              {prio.label}
-                            </span>
-                          </td>
-
-                          <td className="px-6 py-4">
-                            {task.source === "manual" ? (
-                              <span className="text-[10px] font-mono text-slate-600">
-                                —
-                              </span>
-                            ) : (
-                              <ConfidenceBar score={task.confidence_score} />
-                            )}
-                          </td>
-
-                          <td className="px-6 py-4">
-                            <span
-                              className={`flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-md border text-[10px] font-mono uppercase tracking-wider ${stat.pill}`}
-                            >
-                              {stat.icon}
-                              {stat.label}
-                            </span>
-                          </td>
-
-                          <td className="px-6 py-4 text-right">
-                            <div className="flex items-center justify-end gap-1.5">
+                            <div className="flex items-center flex-wrap gap-2 text-xs">
+                              {task.due_date && <span className="text-amber-200 mr-1">{task.due_date}</span>}
+                              <span className={"rounded-md border px-2 py-1 capitalize " + srcCls}>{src}</span>
+                              <span className={"rounded-md border px-2 py-1 " + stat.pill}>{stat.label}</span>
+                              {task.priority === "high" && <span className={"rounded-md border px-2 py-1 " + prio.pill}>High priority</span>}
+                              {task.id < 0 && <span>Local vault</span>}
+                            </div>
+                            <details className="text-sm text-slate-400">
+                              <summary className="cursor-pointer">Details</summary>
+                              <p className="my-2 break-words">{task.description}</p>
+                              <p>Priority {prio.label}</p>
+                              {src !== "manual" && <ConfidenceBar score={task.confidence_score}/>}
+                            </details>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => handleToggleStatus(task)}
@@ -817,9 +740,10 @@ export default function TasksPage() {
                                     ? "Reopen task"
                                     : "Mark done"
                                 }
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                                className="inline-flex gap-2 items-center text-sm px-3 py-2 rounded-lg bg-indigo-400/15 text-indigo-200 hover:bg-indigo-400/30"
                               >
-                                <Check size={15} strokeWidth={2.5} />
+                                <Check size={15}/>
+                                {task.status === "needs_review" ? "Approve" : task.status === "done" ? "Reopen" : "Mark done"}
                               </button>
                               {task.due_date && (
                                 <a
@@ -841,13 +765,10 @@ export default function TasksPage() {
                                 <Trash2 size={14} strokeWidth={2.2} />
                               </button>
                             </div>
-                          </td>
-                        </tr>
+                        </li>
                       );
                     })}
-                  </tbody>
-                </table>
-              </div>
+              </ul>
             )}
           </div>
         </FadeUp>
@@ -874,7 +795,7 @@ export default function TasksPage() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-white">
-                  New Commitment
+                  New task
                 </h2>
                 <button
                   type="button"

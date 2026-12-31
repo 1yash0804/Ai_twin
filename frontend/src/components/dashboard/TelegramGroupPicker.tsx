@@ -180,14 +180,14 @@ export function TelegramGroupPicker({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-white">
-                Active Extraction Chats
+                Your groups
               </h2>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">
                 {activeCount}/{chats.length} active
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 truncate">
-              Choose which Telegram groups TwinLabs reads in the background.
+            <p className="text-xs text-slate-400">
+              Turn off a group to pause new messages.
             </p>
           </div>
         </div>
@@ -215,7 +215,7 @@ export function TelegramGroupPicker({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-[#070708] text-xs font-semibold hover:bg-zinc-200 transition-colors disabled:opacity-60"
           >
             <Plus size={13} />
-            {openingPicker ? "Opening..." : "Add Groups on Telegram"}
+            {openingPicker ? "Opening..." : "Select groups"}
             <ExternalLink size={11} className="opacity-70" />
           </button>
         </div>
@@ -228,6 +228,9 @@ export function TelegramGroupPicker({
         </div>
       )}
 
+      {waitingForGroup && <p role="status" className="px-5 pt-4 text-sm text-sky-200">
+        Confirm the group in Telegram. If it stays missing, send /link in that group and click Sync.
+      </p>}
       <div className="p-5">
         {loading ? (
           <div className="space-y-2.5 animate-pulse">
@@ -246,9 +249,9 @@ export function TelegramGroupPicker({
                 : "Connect Telegram, then pick your groups"}
             </p>
             <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-              Click <strong className="text-zinc-200">+ Add Groups on Telegram</strong>{" "}
-              above to open Telegram&apos;s chat picker and select which groups
-              TwinLabs should extract from.
+              Choose <strong>Select groups</strong>, pick a group in Telegram and tap <strong>Add Bot</strong>.
+              Only add the bot where members agree to AI processing.
+              If Telegram posts /start automatically, return here and wait for the group to appear.
             </p>
           </div>
         ) : (
@@ -280,7 +283,7 @@ export function TelegramGroupPicker({
                           isExtracting ? "text-emerald-400" : "text-slate-500"
                         }
                       >
-                        {isExtracting ? "Extracting" : "Paused"}
+                        {isExtracting ? "On" : "Paused"}
                       </span>
                     </p>
                   </div>
@@ -289,7 +292,7 @@ export function TelegramGroupPicker({
                     type="button"
                     role="switch"
                     aria-checked={isExtracting}
-                    aria-label={`Toggle extraction for ${
+                    aria-label={`Read messages from ${
                       chat.chat_title || `Group ${chat.chat_id}`
                     }`}
                     disabled={isBusy}
@@ -312,6 +315,11 @@ export function TelegramGroupPicker({
           </div>
         )}
       </div>
+      {activeCount > 0 && <details className="px-5 pb-5 text-sm text-slate-300">
+        <summary className="cursor-pointer text-indigo-300">How do I test a group?</summary>
+        <p className="mt-2 leading-6">Send a message like &ldquo;I will finish the report tomorrow by 5 PM&rdquo; in the group.
+          Then open Tasks. The bot can save a task without replying. If nothing appears, check the group is on and the bot can read ordinary messages.</p>
+      </details>}
     </section>
   );
 }

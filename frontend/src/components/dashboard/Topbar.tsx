@@ -19,6 +19,11 @@ import { DASHBOARD_NAV_ITEMS } from "./Sidebar";
 import { triggerCommandPalette } from "./CommandPalette";
 
 export default function Topbar() {
+  const path = usePathname();
+  return <Navigation key={path}/>;
+}
+
+function Navigation() {
   const router = useRouter();
   const pathname = usePathname();
   const username = getUsernameFromToken(getToken()) ?? "User";
@@ -34,10 +39,7 @@ export default function Topbar() {
     router.push("/login");
   };
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setBellOpen(false);
-  }, [pathname]);
+
 
   useEffect(() => {
     if (!bellOpen) return;
@@ -88,7 +90,7 @@ export default function Topbar() {
           >
             <span className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-400 truncate">
               <Search className="w-4 h-4 text-indigo-400 shrink-0" />
-              <span className="truncate">Search commitments, memories...</span>
+              <span className="truncate">Search tasks and memories</span>
             </span>
             <kbd className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-slate-400 shrink-0">
               Ctrl K
@@ -107,7 +109,7 @@ export default function Topbar() {
               aria-label="Notifications"
             >
               <Bell className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
-              <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-emerald-400" />
+
             </button>
 
             <AnimatePresence>
